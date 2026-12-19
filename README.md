@@ -2,10 +2,13 @@
 
 自动监控各家大模型的新名字、新版本，发现新东西就推送到 Telegram（也支持 Discord），附一张可以直接发推的卡片图。
 
-## 现在在盯什么（不需要任何 key）
+## 现在在盯什么
+
+不需要 key 的：
 
 | 来源 | 盯什么 | 文件 |
 |---|---|---|
+| LMArena | 竞技场里所有模型，包括匿名代号（boss-bandit、inkling 这类）。每个新检查点都推，带公司和检查点创建时间 | `tracker/sources/arena.py` |
 | OpenRouter | 新上架的模型，带价格和上下文长度；匿名测试模型（stealth / cloaked）单独标出 | `tracker/sources/openrouter.py` |
 | models.dev | 开源的全网模型目录，覆盖几十家平台（含 Groq、Together、Fireworks、DeepInfra 等小众平台），任何一家第一次列出某个模型就推 | `tracker/sources/modelsdev.py` |
 | Hugging Face | 70 多个官方账号的新仓库：美国、欧洲、中国、韩国、印度的大小模型公司，加上图像、视频、语音模型公司 | `tracker/sources/huggingface.py` |
@@ -13,13 +16,22 @@
 | SDK 源码 | OpenAI、Anthropic、Google 官方 SDK 里的模型名列表 | `tracker/sources/sdk_files.py` |
 | npm | 30 个安装包：Claude Code、Codex、Gemini CLI、Qwen Code、GitHub Copilot CLI、OpenCode、Kilo、Cline，以及 Vercel AI SDK 里各家平台的包。每出新版就下载下来扫一遍模型名 | `tracker/sources/npm_packages.py` |
 
+需要你自己的 key 的（填了哪家查哪家，没填自动跳过）：
+
+| 来源 | 要填的 Secret 名字 | 文件 |
+|---|---|---|
+| Google Cloud 计费价格目录（Gemini API 和 Vertex AI 的价格条目，新模型常常先出现在这里） | `GOOGLE_CLOUD_API_KEY` | `tracker/sources/gcp_billing.py` |
+| 各家 API 的模型列表 | `OPENAI_API_KEY` `ANTHROPIC_API_KEY` `GEMINI_API_KEY` `XAI_API_KEY` `MISTRAL_API_KEY` `DEEPSEEK_API_KEY` `MOONSHOT_API_KEY` `ZHIPU_API_KEY` `DASHSCOPE_API_KEY` `GROQ_API_KEY` `TOGETHER_API_KEY` `FIREWORKS_API_KEY` `CEREBRAS_API_KEY` | `tracker/sources/apis.py` |
+
+SpaceXSI 的接口地址如果不是 `https://api.x.ai/v1/models`，在 Settings → Secrets and variables → Actions → **Variables** 里加一个 `XAI_MODELS_URL` 填正确地址。
+
 要加或减监控对象，改 `tracker/config.py` 里的列表就行。
 
 ## 怎么运行
 
-- GitHub Actions 每 30 分钟自动跑一次（`.github/workflows/tracker.yml`）。
+- GitHub Actions 每 5 分钟自动跑一次（GitHub 允许的最快频率，高峰期可能晚几分钟），配置在 `.github/workflows/tracker.yml`。
 - **第一次运行只记录现有的东西当基准，不推送。** 之后只推送新出现的。
-- 记录存在 `state/` 文件夹，机器人自己提交，不用管。
+- 已经看到过的东西记在 GitHub Actions 的**私有缓存**里，不在仓库文件里。仓库公开也看不到你的发现。缓存万一丢了，下一次运行会重新记基准，不会刷屏。
 - 同一个模型名在好几个 SDK、安装包和平台里出现，只推第一次看到的那次。
 - 以后往名单里加新账号、新仓库、新安装包，第一次只记基准，不会把旧东西当新消息推。
 - 某个来源突然冒出 80 条以上新东西（一般是对方改了格式），只发一条提醒，不刷屏。
@@ -50,8 +62,8 @@ python -m tracker.run --test --dry # 只生成一张测试卡片
 
 ## 速度和费用
 
-私有仓库每月有 2000 分钟免费 Actions 额度。每 30 分钟一次大约用 1500 分钟，够用。
-想更快（比如每 10 分钟），可以把仓库改成公开（公开仓库不限分钟，Token 仍然加密，但别人能看到你在盯什么），或者以后租一台小服务器。
+每 5 分钟一次，私有仓库的免费额度（每月 2000 分钟）几天就用完。**把仓库设为公开**就不限分钟：Settings → General → 最下面 Danger Zone → Change visibility → Public。
+公开后别人能看到代码和监控清单，看不到你的 Token、key 和发现记录。
 
 ## 发帖提醒
 

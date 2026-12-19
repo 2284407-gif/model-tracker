@@ -15,8 +15,8 @@ import traceback
 from . import config, notify
 from .util import company_of, fmt_et
 
-SOURCES = ["openrouter", "modelsdev", "apis", "gcp_billing", "huggingface", "github_prs",
-           "sdk_files", "npm_packages"]
+SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
+           "github_prs", "sdk_files", "npm_packages"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
@@ -28,6 +28,7 @@ ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev", "apis"}
 FLOOD_LIMITS = {"gcp_billing": 600, "modelsdev": 300}
 
 SOURCE_LABEL = {
+    "arena": "LMArena",
     "openrouter": "OpenRouter API",
     "modelsdev": "models.dev",
     "apis": "official API",
@@ -57,7 +58,7 @@ def save(name, data):
 def build_alerts(source, new_items):
     groups = {}
     for it in new_items:
-        company, color = company_of(it["id"] + " " + it.get("group", ""))
+        company, color = company_of(it["id"] + " " + it.get("org", "") + " " + it.get("group", ""))
         groups.setdefault((it["title"], company, color), []).append(it)
     alerts = []
     for (title, company, color), items in sorted(groups.items()):
