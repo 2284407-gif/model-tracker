@@ -163,8 +163,48 @@ def probe_gcp():
                                          (k.get("category") or {}).get("resourceGroup", "")))
 
 
+def probe_channels():
+    """Where do the VS Code-style apps look for updates, and is there an insider channel?"""
+    import json, tarfile, urllib.request
+    from .sources import apps
+    def get(u):
+        try:
+            b = http_get(u, {"User-Agent": BROWSER_UA}, timeout=30, retries=1)
+            print("  %s -> %s" % (u, b[:400].decode("utf-8", "replace").replace("\n", " ")))
+        except Exception as e:
+            print("  %s -> ERR %s" % (u, str(e)[:120]))
+    body = apps._page("https://antigravity.google/download")
+    links = sorted(set(re.findall(r'https://[^"\'\s<>]+\.(?:tar\.gz|deb|dmg|exe|zip|rpm)', body)))
+    print("### antigravity links"); [print("  ", l) for l in links]
+    print("  other urls:", sorted(set(re.findall(r'https://[a-z0-9.-]+(?:/[^"\'\s<>]{0,60})?', body)))[:60])
+    lin = [l for l in links if "linux" in l and l.endswith(".tar.gz")]
+    if lin:
+        req = urllib.request.Request(lin[0], headers={"User-Agent": BROWSER_UA})
+        with urllib.request.urlopen(req, timeout=300) as r, tarfile.open(fileobj=r, mode="r|gz") as tar:
+            for m in tar:
+                if m.name.endswith("resources/app/product.json"):
+                    pj = json.load(tar.extractfile(m))
+                    for k in sorted(pj):
+                        v = pj[k]
+                        if isinstance(v, (str, int, bool)) and len(str(v)) < 200:
+                            print("  product.%s = %s" % (k, v))
+                    upd = pj.get("updateUrl")
+                    if upd:
+                        for q in ("stable", "insider", "insiders", "next", "beta", pj.get("quality")):
+                            get("%s/api/update/linux-x64/%s/latest" % (upd.rstrip("/"), q))
+                    break
+    print("### cursor")
+    for t in ("stable", "latest", "early-access", "nightly"):
+        get("https://www.cursor.com/api/download?platform=linux-x64&releaseTrack=" + t)
+    print("### windsurf")
+    for u in ("https://windsurf-stable.codeium.com/api/update/linux-x64/next/latest",
+              "https://windsurf-next.codeium.com/api/update/linux-x64/next/latest",
+              "https://windsurf-stable.codeium.com/api/update/linux-x64/insider/latest"):
+        get(u)
+
+
 if __name__ == "__main__":
     if sys.argv[1:]:
         probe_urls(sys.argv[1:])
     else:
-        probe_gcp()
+        probe_channels()
