@@ -21,6 +21,10 @@ Alert title: {title}
 Items:
 {items}
 
+Check the "skip" list first: if any of it applies, answer "skip" even when the name is new to you.
+Your training may not know recent models, so not recognising a name only counts for a new base
+model name, never for a speed/size variant of a known family or a code change.
+
 Decide:
 - "post": worth a post. An unreleased or just-surfaced model name or codename from a real lab,
   a stealth/anonymous model, a new Arena checkpoint, a price list or feature for something not
@@ -32,8 +36,10 @@ Decide:
 - "skip": junk. IDs with a random-looking short suffix (o7-2z, gpt-5-x9); a bare family plus
   generation number for a generation that already exists (gemini-2, gpt-4) which is usually a
   placeholder in code. Community fine-tunes, merges or quantizations; a model released weeks ago
-  showing up in one more app or catalogue; a renamed or speed variant of a known model;
-  bug-fix, performance or test pull requests; developer, error or CSS strings; placeholders,
+  showing up in one more app or catalogue; a renamed or speed variant of a known model (-highspeed, -fast, -lightning, -turbo of an existing
+  version);
+  pull requests that add kernels, hardware support, routes, fixes, speed-ups or tests for a model
+  (the model name in them is usually already out); developer, error or CSS strings; placeholders,
   random strings, docs pages.
 
 Reply with JSON only:
