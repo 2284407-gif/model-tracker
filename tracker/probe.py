@@ -207,6 +207,7 @@ if __name__ == "__main__":
     if sys.argv[1:]:
         probe_urls(sys.argv[1:])
     else:
-        for u in ("https://antigravity.google/cli/install.sh",):
-            print("###", u)
-            print(http_get(u, {"User-Agent": BROWSER_UA}, timeout=30).decode("utf-8", "replace")[:4000])
+        from . import features
+        sample = {"jetski.dictation.native_audio", "computer-live-window-tab-dismiss",
+                  "monaco-editor-hover-row", "tengu_voice_mode_enabled", "react-dom-root-container"}
+        print("gemini summary:", features.summarize("Antigravity", "1.0", "1.1", sample))
