@@ -59,7 +59,7 @@ _NOISE = re.compile(
     r"(^claude-(code|desktop|ai-|team|export|prompt))|"
     r"(-(models|series|limits|price|pricing|family|overview|docs|guide|card|changelog|notes|changes|updates?|migration|deprecations?|announcement)$)|"
     r"(-and-)|(^ring-)|(^step-(forward|backward|back|over|into|out|in|up|down|by)\b)|"
-    r"(^command-(?!a\b|a-|r\b|r-|r7b))",
+    r"(^command-(?!a\b|a-|r\b|r-|r7b))|(^o\d+-[a-z0-9]{1,2}$)",
     re.IGNORECASE,
 )
 # Words that make a dash-segment look like a model tier or codename.

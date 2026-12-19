@@ -108,7 +108,13 @@ def summarize(app, old, new, strings):
             text = res["candidates"][0]["content"]["parts"][0]["text"]
             items = json.loads(text)
         except Exception as e:
-            print("  ! feature summary with %s failed: %s" % (model, str(e)[:120]))
+            why = ""
+            if hasattr(e, "read"):
+                try:
+                    why = json.loads(e.read()).get("error", {}).get("message", "")
+                except Exception:
+                    pass
+            print("  ! feature summary with %s failed: %s %s" % (model, str(e)[:80], why[:300]))
             continue
         out = []
         for it in items if isinstance(items, list) else []:

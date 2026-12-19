@@ -24,7 +24,7 @@ MAX_DOWNLOAD = 2 * 1024 ** 3
 # Downloads stop for this run after this many seconds; the rest wait for the next run.
 TIME_BUDGET = 6 * 60
 # Raise this to re-scan every app once (to build the feature-string lists).
-FEATURES_VERSION = 1
+FEATURES_VERSION = 2
 MARKETPLACE = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery"
 
 
@@ -35,9 +35,14 @@ def _page(url):
 
 
 def _cursor():
-    # "latest" is Cursor's early-access track; it is never behind stable
+    # "latest" is Cursor's early-access track; it is never behind stable. It only gives an
+    # AppImage (a compressed binary that scans badly), so use the .deb of the same build.
     j = json.loads(_page("https://www.cursor.com/api/download?platform=linux-x64&releaseTrack=latest"))
-    return "Cursor", j["version"], j.get("debUrl") or j["downloadUrl"]
+    deb = j.get("debUrl")
+    if not deb and j.get("commitSha"):
+        deb = ("https://downloads.cursor.com/production/%s/linux/x64/deb/amd64/deb/cursor_%s_amd64.deb"
+               % (j["commitSha"], j["version"]))
+    return "Cursor", j["version"], deb or j["downloadUrl"]
 
 
 def _windsurf():
@@ -239,10 +244,12 @@ ORG = {"antigravity": "Google", "antigravity-ide": "Google", "windsurf-next": "W
 
 def _feature_items(cur, key, label, old_ver, ver, url, feats):
     """Compare this version's feature strings with the last version's and add alert items."""
+    if not feats:
+        return  # nothing readable (e.g. a compressed binary): keep the last list
     before = features.load(key)
     features.save(key, feats)
-    if before is None or not old_ver or not feats:
-        return  # first scan of this app: baseline only
+    if not before or not old_ver or old_ver == ver:
+        return  # first scan of this app, or a re-scan: baseline only
     added = feats - before
     print("  %s: %d new feature strings" % (label, len(added)))
     if not added:
