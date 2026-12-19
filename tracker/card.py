@@ -3,7 +3,7 @@
 Same layout as before (company tag, headline, Discovered pills, item list,
 round company mark on the right, avatar footer). Styling: a dark backdrop lit
 by the company colour, a glass card with a glowing edge bar, Inter and
-JetBrains Mono. Drawn on a 1600-wide grid and exported 3200 px wide.
+JetBrains Mono. Drawn on a 1200-wide grid and exported 3200 px wide, at least 16:9.
 """
 import re
 import io
@@ -20,7 +20,7 @@ BG = (9, 10, 13)
 CARD = (20, 22, 28)
 TEXT = (244, 245, 247)
 MUTED = (150, 156, 167)
-W = 1600            # layout grid width
+W = 1200            # layout grid width
 OUT_W = 3200        # exported width in pixels
 SCALE = OUT_W / W
 
@@ -136,6 +136,10 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
     details = [_wrap(tmp, d_, f_detail, item_w)[:3] if d_ else [] for _, d_ in items]
     h = pad + u(40) + len(head_lines) * u(60) + u(30) + u(60) + (u(44) if subline else 0)
     h += sum(u(50) + max(1, len(dl)) * u(28) for dl in details) + (u(40) if more else 0) + u(140)
+    # at least 16:9; the extra height goes above and below the content, footer stays at the bottom
+    target = max(h, OUT_W * 9 // 16)
+    dy = (target - h) // 2
+    h = target
     size = (OUT_W, h)
 
     # backdrop: near-black lit by the company colour
@@ -154,7 +158,7 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
     ImageDraw.Draw(glass).rounded_rectangle((x0, y0, x1, y1), radius=rad, fill=CARD + (205,))
     img.alpha_composite(glass)
     # a little of the company colour inside the card, behind the mark
-    inside = _glow(size, (x1 - u(130), y0 + u(150)), u(260), accent, 0.35)
+    inside = _glow(size, (x1 - u(130), y0 + u(150) + dy), u(260), accent, 0.35)
     cmask = Image.new("L", size, 0)
     ImageDraw.Draw(cmask).rounded_rectangle((x0, y0, x1, y1), radius=rad, fill=255)
     inside.putalpha(Image.composite(inside.getchannel("A"), Image.new("L", size, 0), cmask))
@@ -183,7 +187,7 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
     ImageDraw.Draw(bmask).rounded_rectangle((0, 0, bw - 1, y1 - y0 - 1), radius=u(5), fill=255)
     img.paste(bar, (x0, y0), bmask)
 
-    x, y = x0 + inner, y0 + u(36)
+    x, y = x0 + inner, y0 + u(36) + dy
 
     # company tag
     tag = "@" + company
@@ -233,7 +237,7 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
         y += u(40)
 
     # big company mark on the right: glow, ring, shaded disc, logo
-    cx, cy, r = x1 - u(130), y0 + u(150), u(70)
+    cx, cy, r = x1 - u(130), y0 + u(150) + dy, u(70)
     base = img.convert("RGBA")
     base.alpha_composite(_glow(size, (cx, cy), r * 1.9, accent, 0.5))
     img = base.convert("RGB")
