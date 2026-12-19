@@ -3,7 +3,7 @@
 Same layout as before (company tag, headline, Discovered pills, item list,
 round company mark on the right, avatar footer). Styling: a dark backdrop lit
 by the company colour, a glass card with a glowing edge bar, Inter and
-JetBrains Mono. Drawn on a 1200-wide grid and exported 3200 px wide.
+JetBrains Mono. Drawn on a 1600-wide grid and exported 3200 px wide.
 """
 import re
 import io
@@ -20,7 +20,7 @@ BG = (9, 10, 13)
 CARD = (20, 22, 28)
 TEXT = (244, 245, 247)
 MUTED = (150, 156, 167)
-W = 1200            # layout grid width
+W = 1600            # layout grid width
 OUT_W = 3200        # exported width in pixels
 SCALE = OUT_W / W
 
