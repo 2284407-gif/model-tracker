@@ -1,27 +1,32 @@
 {
 "github_prs": {
-"count": 62,
+"count": 57,
 "fails": 0,
-"last_ok": "19 Dec 2026 · 02:47 ET"
+"last_ok": "19 Dec 2026 · 03:06 ET"
 },
 "huggingface": {
-"count": 1533,
+"count": 3035,
 "fails": 0,
-"last_ok": "19 Dec 2026 · 02:47 ET"
+"last_ok": "19 Dec 2026 · 03:06 ET"
+},
+"modelsdev": {
+"count": 10304,
+"fails": 0,
+"last_ok": "19 Dec 2026 · 03:06 ET"
 },
 "npm_packages": {
-"count": 684,
+"count": 2557,
 "fails": 0,
-"last_ok": "19 Dec 2026 · 02:49 ET"
+"last_ok": "19 Dec 2026 · 03:12 ET"
 },
 "openrouter": {
 "count": 478,
 "fails": 0,
-"last_ok": "19 Dec 2026 · 02:47 ET"
+"last_ok": "19 Dec 2026 · 03:06 ET"
 },
 "sdk_files": {
 "count": 289,
 "fails": 0,
-"last_ok": "19 Dec 2026 · 02:47 ET"
+"last_ok": "19 Dec 2026 · 03:06 ET"
 }
 }

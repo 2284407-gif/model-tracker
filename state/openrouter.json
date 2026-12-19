@@ -2492,7 +2492,7 @@
 "group": "OpenRouter",
 "id": "openrouter/auto",
 "name": "Auto Router",
-"title": "New model on OpenRouter",
+"title": "Stealth model on OpenRouter",
 "url": "https://openrouter.ai/openrouter/auto"
 },
 "openrouter/auto-beta": {
@@ -2500,7 +2500,7 @@
 "group": "OpenRouter",
 "id": "openrouter/auto-beta",
 "name": "Auto Router (Beta)",
-"title": "New model on OpenRouter",
+"title": "Stealth model on OpenRouter",
 "url": "https://openrouter.ai/openrouter/auto-beta"
 },
 "openrouter/auto-code": {
@@ -2508,7 +2508,7 @@
 "group": "OpenRouter",
 "id": "openrouter/auto-code",
 "name": "Auto Code",
-"title": "New model on OpenRouter",
+"title": "Stealth model on OpenRouter",
 "url": "https://openrouter.ai/openrouter/auto-code"
 },
 "openrouter/bodybuilder": {
@@ -2516,7 +2516,7 @@
 "group": "OpenRouter",
 "id": "openrouter/bodybuilder",
 "name": "Body Builder (beta)",
-"title": "New model on OpenRouter",
+"title": "Stealth model on OpenRouter",
 "url": "https://openrouter.ai/openrouter/bodybuilder"
 },
 "openrouter/free": {
@@ -2524,7 +2524,7 @@
 "group": "OpenRouter",
 "id": "openrouter/free",
 "name": "Free Models Router",
-"title": "New model on OpenRouter",
+"title": "Stealth model on OpenRouter",
 "url": "https://openrouter.ai/openrouter/free"
 },
 "openrouter/fusion": {
@@ -2532,7 +2532,7 @@
 "group": "OpenRouter",
 "id": "openrouter/fusion",
 "name": "OpenRouter: Fusion",
-"title": "New model on OpenRouter",
+"title": "Stealth model on OpenRouter",
 "url": "https://openrouter.ai/openrouter/fusion"
 },
 "openrouter/pareto-code": {
@@ -2540,7 +2540,7 @@
 "group": "OpenRouter",
 "id": "openrouter/pareto-code",
 "name": "Pareto Code Router",
-"title": "New model on OpenRouter",
+"title": "Stealth model on OpenRouter",
 "url": "https://openrouter.ai/openrouter/pareto-code"
 },
 "particle-ai/particle-1": {
@@ -2816,7 +2816,7 @@
 "url": "https://openrouter.ai/qwen/qwen3.5-397b-a17b"
 },
 "qwen/qwen3.5-9b": {
-"detail": "$0.085 in · $0.125 out per 1M · 262K context",
+"detail": "$0.053 in · $0.077 out per 1M · 262K context",
 "group": "OpenRouter",
 "id": "qwen/qwen3.5-9b",
 "name": "Qwen: Qwen3.5-9B",

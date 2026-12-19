@@ -1,0 +1,458 @@
+{
+"BerriAI/litellm#59833": {
+"detail": "#59833 · merged · deepseek-v4.1-flash-1214, qwen4-35b-a3b",
+"group": "BerriAI/litellm",
+"id": "feat(cost-map): add wandb Qwen4-35B-A3B and DeepSeek-V4.1-Flash-1214",
+"name": "feat(cost-map): add wandb Qwen4-35B-A3B and DeepSeek-V4.1-Flash-1214",
+"title": "Model PR · BerriAI/litellm",
+"url": "https://github.com/BerriAI/litellm/pull/59833"
+},
+"BerriAI/litellm#59834": {
+"detail": "#59834 · merged",
+"group": "BerriAI/litellm",
+"id": "feat(cost-map): add runwayml muse_image_2",
+"name": "feat(cost-map): add runwayml muse_image_2",
+"title": "Model PR · BerriAI/litellm",
+"url": "https://github.com/BerriAI/litellm/pull/59834"
+},
+"BerriAI/litellm#59837": {
+"detail": "#59837 · merged",
+"group": "BerriAI/litellm",
+"id": "feat(anthropic): add Claude subscription routing and account failover",
+"name": "feat(anthropic): add Claude subscription routing and account failover",
+"title": "Model PR · BerriAI/litellm",
+"url": "https://github.com/BerriAI/litellm/pull/59837"
+},
+"InternLM/lmdeploy#5334": {
+"detail": "#5334 · merged · glm-5.3-flash",
+"group": "InternLM/lmdeploy",
+"id": "feat(megamoe): support DP4 + EP4 for GLM-5.3-Flash on SM90",
+"name": "feat(megamoe): support DP4 + EP4 for GLM-5.3-Flash on SM90",
+"title": "Model PR · InternLM/lmdeploy",
+"url": "https://github.com/InternLM/lmdeploy/pull/5334"
+},
+"InternLM/lmdeploy#5377": {
+"detail": "#5377 · open · glm-5.3-flash",
+"group": "InternLM/lmdeploy",
+"id": "feat(ascend): support GLM-5.3-Flash text generation with ModelSlim W8A8",
+"name": "feat(ascend): support GLM-5.3-Flash text generation with ModelSlim W8A8",
+"title": "Model PR · InternLM/lmdeploy",
+"url": "https://github.com/InternLM/lmdeploy/pull/5377"
+},
+"MoonshotAI/kimi-cli#2632": {
+"detail": "#2632 · merged",
+"group": "MoonshotAI/kimi-cli",
+"id": "chore(release): bump kimi-cli to 1.50.0",
+"name": "chore(release): bump kimi-cli to 1.50.0",
+"title": "Model PR · MoonshotAI/kimi-cli",
+"url": "https://github.com/MoonshotAI/kimi-cli/pull/2632"
+},
+"MoonshotAI/kimi-cli#2660": {
+"detail": "#2660 · merged",
+"group": "MoonshotAI/kimi-cli",
+"id": "chore(release): bump kimi-cli to 1.51.0",
+"name": "chore(release): bump kimi-cli to 1.51.0",
+"title": "Model PR · MoonshotAI/kimi-cli",
+"url": "https://github.com/MoonshotAI/kimi-cli/pull/2660"
+},
+"NVIDIA/TensorRT-LLM#24313": {
+"detail": "#24313 · open · nemotron-3.5-lightning, qwen3.8-27b",
+"group": "NVIDIA/TensorRT-LLM",
+"id": "[None][doc] Add RTX PRO 6000 curated configs for Nemotron-3.5-Lightning and Qwen3.8-27B NVFP4",
+"name": "[None][doc] Add RTX PRO 6000 curated configs for Nemotron-3.5-Lightning and Qwen3.8-27B NVFP4",
+"title": "Model PR · NVIDIA/TensorRT-LLM",
+"url": "https://github.com/NVIDIA/TensorRT-LLM/pull/24313"
+},
+"NVIDIA/TensorRT-LLM#24332": {
+"detail": "#24332 · open",
+"group": "NVIDIA/TensorRT-LLM",
+"id": "[None][feat] Add tanh-clamped ReLU2 to CuTe DSL MoE for Mistral 5 Flash",
+"name": "[None][feat] Add tanh-clamped ReLU2 to CuTe DSL MoE for Mistral 5 Flash",
+"title": "Model PR · NVIDIA/TensorRT-LLM",
+"url": "https://github.com/NVIDIA/TensorRT-LLM/pull/24332"
+},
+"QwenLM/qwen-code#21368": {
+"detail": "#21368 · open",
+"group": "QwenLM/qwen-code",
+"id": "feat(serve): support tools.executionSandbox in qwen serve",
+"name": "feat(serve): support tools.executionSandbox in qwen serve",
+"title": "Model PR · QwenLM/qwen-code",
+"url": "https://github.com/QwenLM/qwen-code/pull/21368"
+},
+"RooCodeInc/Roo-Code#12310": {
+"detail": "#12310 · open",
+"group": "RooCodeInc/Roo-Code",
+"id": "test(bedrock): add test for Opus 4.7 adaptive thinking support (#12288)",
+"name": "test(bedrock): add test for Opus 4.7 adaptive thinking support (#12288)",
+"title": "Model PR · RooCodeInc/Roo-Code",
+"url": "https://github.com/RooCodeInc/Roo-Code/pull/12310"
+},
+"charmbracelet/crush#4810": {
+"detail": "#4810 · merged",
+"group": "charmbracelet/crush",
+"id": "chore: add mistral provider",
+"name": "chore: add mistral provider",
+"title": "Model PR · charmbracelet/crush",
+"url": "https://github.com/charmbracelet/crush/pull/4810"
+},
+"comfyanonymous/ComfyUI#18515": {
+"detail": "#18515 · merged",
+"group": "comfyanonymous/ComfyUI",
+"id": "[Partner Nodes] feat(Google): add Gemini Decision 2 model",
+"name": "[Partner Nodes] feat(Google): add Gemini Decision 2 model",
+"title": "Model PR · comfyanonymous/ComfyUI",
+"url": "https://github.com/Comfy-Org/ComfyUI/pull/18515"
+},
+"comfyanonymous/ComfyUI#18531": {
+"detail": "#18531 · open",
+"group": "comfyanonymous/ComfyUI",
+"id": "feat(qwen4): add 12GB st16 GPU slab cache, split-layer CUDA Graphs, zero-copy MADV_RANDOM async PLE, and BF16 split-KV GQA",
+"name": "feat(qwen4): add 12GB st16 GPU slab cache, split-layer CUDA Graphs, zero-copy MADV_RANDOM async PLE, and BF16 split-KV GQA",
+"title": "Model PR · comfyanonymous/ComfyUI",
+"url": "https://github.com/Comfy-Org/ComfyUI/pull/18531"
+},
+"comfyanonymous/ComfyUI#18553": {
+"detail": "#18553 · open",
+"group": "comfyanonymous/ComfyUI",
+"id": "[Partner Nodes] feat(Meta): add Muse Video 2 nodes and Muse Image 2",
+"name": "[Partner Nodes] feat(Meta): add Muse Video 2 nodes and Muse Image 2",
+"title": "Model PR · comfyanonymous/ComfyUI",
+"url": "https://github.com/Comfy-Org/ComfyUI/pull/18553"
+},
+"comfyanonymous/ComfyUI#18565": {
+"detail": "#18565 · merged",
+"group": "comfyanonymous/ComfyUI",
+"id": "[Partner Nodes] feat(ByteDance): add Seedance 2.6 model",
+"name": "[Partner Nodes] feat(ByteDance): add Seedance 2.6 model",
+"title": "Model PR · comfyanonymous/ComfyUI",
+"url": "https://github.com/Comfy-Org/ComfyUI/pull/18565"
+},
+"comfyanonymous/ComfyUI#18573": {
+"detail": "#18573 · open",
+"group": "comfyanonymous/ComfyUI",
+"id": "[Partner Nodes] feat(Gemini-LLM): add Gemini Helium to the Gemini text node",
+"name": "[Partner Nodes] feat(Gemini-LLM): add Gemini Helium to the Gemini text node",
+"title": "Model PR · comfyanonymous/ComfyUI",
+"url": "https://github.com/Comfy-Org/ComfyUI/pull/18573"
+},
+"ggml-org/llama.cpp#35153": {
+"detail": "#35153 · merged · muse-glimmer",
+"group": "ggml-org/llama.cpp",
+"id": "muse-glimmer : support Glimmer 1.5 vision and video (mtmd + converter)",
+"name": "muse-glimmer : support Glimmer 1.5 vision and video (mtmd + converter)",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35153"
+},
+"ggml-org/llama.cpp#35154": {
+"detail": "#35154 · open · muse-glimmer",
+"group": "ggml-org/llama.cpp",
+"id": "muse-glimmer / kv-cache : add --cache-type-k-swa / --cache-type-v-swa",
+"name": "muse-glimmer / kv-cache : add --cache-type-k-swa / --cache-type-v-swa",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35154"
+},
+"googleapis/js-genai#2288": {
+"detail": "#2288 · merged",
+"group": "googleapis/js-genai",
+"id": "docs: refresh discovery docstrings and Gemini platform support notes",
+"name": "docs: refresh discovery docstrings and Gemini platform support notes",
+"title": "Model PR · googleapis/js-genai",
+"url": "https://github.com/googleapis/js-genai/pull/2288"
+},
+"googleapis/python-genai#3551": {
+"detail": "#3551 · merged",
+"group": "googleapis/python-genai",
+"id": "docs: refresh discovery docstrings and Gemini platform support notes",
+"name": "docs: refresh discovery docstrings and Gemini platform support notes",
+"title": "Model PR · googleapis/python-genai",
+"url": "https://github.com/googleapis/python-genai/pull/3551"
+},
+"huggingface/diffusers#15601": {
+"detail": "#15601 · open · qwen-image",
+"group": "huggingface/diffusers",
+"id": "[LoRA] Don't add the transformer. prefix twice to Z-Image and Qwen-Image LoRAs with .alpha keys",
+"name": "[LoRA] Don't add the transformer. prefix twice to Z-Image and Qwen-Image LoRAs with .alpha keys",
+"title": "Model PR · huggingface/diffusers",
+"url": "https://github.com/huggingface/diffusers/pull/15601"
+},
+"huggingface/diffusers#15614": {
+"detail": "#15614 · open · qwen-image",
+"group": "huggingface/diffusers",
+"id": "[RoPE] Add opt-in DIFFUSERS_USE_REAL_ROPE real-valued RoPE path for Qwen-Image and Z-Image",
+"name": "[RoPE] Add opt-in DIFFUSERS_USE_REAL_ROPE real-valued RoPE path for Qwen-Image and Z-Image",
+"title": "Model PR · huggingface/diffusers",
+"url": "https://github.com/huggingface/diffusers/pull/15614"
+},
+"huggingface/transformers#52217": {
+"detail": "#52217 · open",
+"group": "huggingface/transformers",
+"id": "[`Mistral 5 Nemochonk`] Add models",
+"name": "[`Mistral 5 Nemochonk`] Add models",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52217"
+},
+"huggingface/transformers#52262": {
+"detail": "#52262 · open",
+"group": "huggingface/transformers",
+"id": "Support Muse Glimmer 1.5 vision and video (use_ij_pos_encoding, video_compression_ratio)",
+"name": "Support Muse Glimmer 1.5 vision and video (use_ij_pos_encoding, video_compression_ratio)",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52262"
+},
+"ml-explore/mlx-lm#2140": {
+"detail": "#2140 · open",
+"group": "ml-explore/mlx-lm",
+"id": "Add Qwen4 MoE",
+"name": "Add Qwen4 MoE",
+"title": "Model PR · ml-explore/mlx-lm",
+"url": "https://github.com/ml-explore/mlx-lm/pull/2140"
+},
+"ml-explore/mlx-lm#2141": {
+"detail": "#2141 · open",
+"group": "ml-explore/mlx-lm",
+"id": "Add image input to Qwen4 MoE",
+"name": "Add image input to Qwen4 MoE",
+"title": "Model PR · ml-explore/mlx-lm",
+"url": "https://github.com/ml-explore/mlx-lm/pull/2141"
+},
+"ml-explore/mlx-lm#2165": {
+"detail": "#2165 · merged",
+"group": "ml-explore/mlx-lm",
+"id": "Add Apertus 1.5 (text) support",
+"name": "Add Apertus 1.5 (text) support",
+"title": "Model PR · ml-explore/mlx-lm",
+"url": "https://github.com/ml-explore/mlx-lm/pull/2165"
+},
+"ml-explore/mlx-lm#2203": {
+"detail": "#2203 · open",
+"group": "ml-explore/mlx-lm",
+"id": "Add NemoChonk (Mistral 5) text model support",
+"name": "Add NemoChonk (Mistral 5) text model support",
+"title": "Model PR · ml-explore/mlx-lm",
+"url": "https://github.com/ml-explore/mlx-lm/pull/2203"
+},
+"ml-explore/mlx-lm#2204": {
+"detail": "#2204 · open · lfm3-vl",
+"group": "ml-explore/mlx-lm",
+"id": "Add LFM3-VL loading",
+"name": "Add LFM3-VL loading",
+"title": "Model PR · ml-explore/mlx-lm",
+"url": "https://github.com/ml-explore/mlx-lm/pull/2204"
+},
+"ollama/ollama#20649": {
+"detail": "#20649 · merged",
+"group": "ollama/ollama",
+"id": "mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import",
+"name": "mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20649"
+},
+"ollama/ollama#20680": {
+"detail": "#20680 · merged · muse-glimmer-1.5",
+"group": "ollama/ollama",
+"id": "Add muse-glimmer-1.5",
+"name": "Add muse-glimmer-1.5",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20680"
+},
+"openai/openai-agents-python#6816": {
+"detail": "#6816 · merged · gpt-live",
+"group": "openai/openai-agents-python",
+"id": "docs: add camera-assisted clothing stock checks to the GPT-Live example",
+"name": "docs: add camera-assisted clothing stock checks to the GPT-Live example",
+"title": "Model PR · openai/openai-agents-python",
+"url": "https://github.com/openai/openai-agents-python/pull/6816"
+},
+"openai/openai-node#3307": {
+"detail": "#3307 · open",
+"group": "openai/openai-node",
+"id": "feat(api): add model family and API source cost filters",
+"name": "feat(api): add model family and API source cost filters",
+"title": "Model PR · openai/openai-node",
+"url": "https://github.com/openai/openai-node/pull/3307"
+},
+"sgl-project/sglang#59586": {
+"detail": "#59586 · open · kimi-k3",
+"group": "sgl-project/sglang",
+"id": "[Feat] [NPU] kimi-k3: Support KDA TP subgroups for Ascend PD decode",
+"name": "[Feat] [NPU] kimi-k3: Support KDA TP subgroups for Ascend PD decode",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59586"
+},
+"sgl-project/sglang#59609": {
+"detail": "#59609 · open",
+"group": "sgl-project/sglang",
+"id": "[Feat] qwen3_5: Support --language-model-only for dense and MoE checkpoints",
+"name": "[Feat] qwen3_5: Support --language-model-only for dense and MoE checkpoints",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59609"
+},
+"sst/models.dev#17190": {
+"detail": "#17190 · merged",
+"group": "sst/models.dev",
+"id": "fix(google-vertex): add reasoning effort levels to DeepSeek V4.1 Flash MaaS models",
+"name": "fix(google-vertex): add reasoning effort levels to DeepSeek V4.1 Flash MaaS models",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17190"
+},
+"sst/models.dev#17191": {
+"detail": "#17191 · merged",
+"group": "sst/models.dev",
+"id": "feat(github-copilot): add Gemini Helium",
+"name": "feat(github-copilot): add Gemini Helium",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17191"
+},
+"sst/models.dev#17192": {
+"detail": "#17192 · open",
+"group": "sst/models.dev",
+"id": "feat(google-vertex): add Gemini Helium",
+"name": "feat(google-vertex): add Gemini Helium",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17192"
+},
+"sst/models.dev#17194": {
+"detail": "#17194 · open",
+"group": "sst/models.dev",
+"id": "fix(wandb): add DeepSeek V4.1 reasoning effort",
+"name": "fix(wandb): add DeepSeek V4.1 reasoning effort",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17194"
+},
+"sst/models.dev#17196": {
+"detail": "#17196 · merged",
+"group": "sst/models.dev",
+"id": "feat(opencode): add Gemini Helium",
+"name": "feat(opencode): add Gemini Helium",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17196"
+},
+"sst/models.dev#17197": {
+"detail": "#17197 · merged",
+"group": "sst/models.dev",
+"id": "opencode: add Muse Ember 1.1 to Zen",
+"name": "opencode: add Muse Ember 1.1 to Zen",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17197"
+},
+"sst/models.dev#17240": {
+"detail": "#17240 · merged",
+"group": "sst/models.dev",
+"id": "cloudflare-ai-gateway: add Gemini Helium",
+"name": "cloudflare-ai-gateway: add Gemini Helium",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17240"
+},
+"sst/models.dev#17243": {
+"detail": "#17243 · merged · glm-5.3",
+"group": "sst/models.dev",
+"id": "feat(opencode): add GLM-5.3 Fast and Kimi K3.1 Pro Fast to Zen",
+"name": "feat(opencode): add GLM-5.3 Fast and Kimi K3.1 Pro Fast to Zen",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17243"
+},
+"sst/models.dev#17244": {
+"detail": "#17244 · open",
+"group": "sst/models.dev",
+"id": "Add Compute Cheap as a provider for DeepSeek V4.1 Flash 1214 Abliterated",
+"name": "Add Compute Cheap as a provider for DeepSeek V4.1 Flash 1214 Abliterated",
+"title": "Model PR · sst/models.dev",
+"url": "https://github.com/anomalyco/models.dev/pull/17244"
+},
+"sst/opencode#73426": {
+"detail": "#73426 · merged",
+"group": "sst/opencode",
+"id": "docs(console): add GLM 5.3 Fast and Kimi K3.1 Pro Fast to Zen",
+"name": "docs(console): add GLM 5.3 Fast and Kimi K3.1 Pro Fast to Zen",
+"title": "Model PR · sst/opencode",
+"url": "https://github.com/anomalyco/opencode/pull/73426"
+},
+"vercel/ai#26459": {
+"detail": "#26459 · merged",
+"group": "vercel/ai",
+"id": "feat(google): add Gemini Helium and automatic video processing support",
+"name": "feat(google): add Gemini Helium and automatic video processing support",
+"title": "Model PR · vercel/ai",
+"url": "https://github.com/vercel/ai/pull/26459"
+},
+"vercel/ai#26460": {
+"detail": "#26460 · merged",
+"group": "vercel/ai",
+"id": "feat(google): add Gemini Helium and automatic video processing support",
+"name": "feat(google): add Gemini Helium and automatic video processing support",
+"title": "Model PR · vercel/ai",
+"url": "https://github.com/vercel/ai/pull/26460"
+},
+"vercel/ai#26461": {
+"detail": "#26461 · merged",
+"group": "vercel/ai",
+"id": "feat(google): add Gemini Helium and automatic video processing support",
+"name": "feat(google): add Gemini Helium and automatic video processing support",
+"title": "Model PR · vercel/ai",
+"url": "https://github.com/vercel/ai/pull/26461"
+},
+"vercel/ai#26473": {
+"detail": "#26473 · merged",
+"group": "vercel/ai",
+"id": "feat(bytedance): add Seedance 2.6 and 2.5 video models, 4K resolution mapping, and mov output",
+"name": "feat(bytedance): add Seedance 2.6 and 2.5 video models, 4K resolution mapping, and mov output",
+"title": "Model PR · vercel/ai",
+"url": "https://github.com/vercel/ai/pull/26473"
+},
+"vercel/ai#26474": {
+"detail": "#26474 · merged",
+"group": "vercel/ai",
+"id": "Backport: feat(bytedance): add Seedance 2.6 and 2.5 video models, 4K resolution mapping, and mov output (release-v6.0)",
+"name": "Backport: feat(bytedance): add Seedance 2.6 and 2.5 video models, 4K resolution mapping, and mov output (release-v6.0)",
+"title": "Model PR · vercel/ai",
+"url": "https://github.com/vercel/ai/pull/26474"
+},
+"vllm-project/vllm#75706": {
+"detail": "#75706 · open",
+"group": "vllm-project/vllm",
+"id": "[Spec Decode][Model] Support adaptive verification and draft early exit for Nemotron Shortcut",
+"name": "[Spec Decode][Model] Support adaptive verification and draft early exit for Nemotron Shortcut",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75706"
+},
+"vllm-project/vllm#75714": {
+"detail": "#75714 · open",
+"group": "vllm-project/vllm",
+"id": "[XPU][Model][SpecDecode] Enable Qwen4Exp DFlash/DSpark on Intel XPU",
+"name": "[XPU][Model][SpecDecode] Enable Qwen4Exp DFlash/DSpark on Intel XPU",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75714"
+},
+"vllm-project/vllm#75716": {
+"detail": "#75716 · merged",
+"group": "vllm-project/vllm",
+"id": "[Model] Rename Mistral Large 5 to Mistral 5",
+"name": "[Model] Rename Mistral Large 5 to Mistral 5",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75716"
+},
+"vllm-project/vllm#75729": {
+"detail": "#75729 · merged · qwen3-vl",
+"group": "vllm-project/vllm",
+"id": "[Bugfix][Model] Fix mixed images and prompt embeddings in Qwen3-VL and Cohere Compass",
+"name": "[Bugfix][Model] Fix mixed images and prompt embeddings in Qwen3-VL and Cohere Compass",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75729"
+},
+"vllm-project/vllm#75758": {
+"detail": "#75758 · open",
+"group": "vllm-project/vllm",
+"id": "[Model] Gemma 4: allow weight offloading of per-layer embeddings",
+"name": "[Model] Gemma 4: allow weight offloading of per-layer embeddings",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75758"
+},
+"xai-org/xai-sdk-python#262": {
+"detail": "#262 · open · grok-4.7",
+"group": "xai-org/xai-sdk-python",
+"id": "Add grok-4.7 to ChatModel",
+"name": "Add grok-4.7 to ChatModel",
+"title": "Model PR · xai-org/xai-sdk-python",
+"url": "https://github.com/xai-org/xai-sdk-python/pull/262"
+}
+}
