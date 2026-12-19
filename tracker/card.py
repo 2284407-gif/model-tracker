@@ -3,7 +3,8 @@
 Same layout as before (company tag, headline, Discovered pills, item list,
 round company mark on the right, avatar footer). Styling: a dark backdrop lit
 by the company colour, a glass card with a glowing edge bar, Inter and
-JetBrains Mono. Drawn on a 1200-wide grid and exported 3200 px wide, at least 16:9.
+JetBrains Mono. Exported 3200 px wide and at least 16:9; the layout grid shrinks (text grows)
+until short alerts fill the card.
 """
 import re
 import io
@@ -20,13 +21,13 @@ BG = (9, 10, 13)
 CARD = (20, 22, 28)
 TEXT = (244, 245, 247)
 MUTED = (150, 156, 167)
-W = 1200            # layout grid width
+W = 1000            # widest layout grid (a smaller grid = bigger text)
 OUT_W = 3200        # exported width in pixels
 SCALE = OUT_W / W
 
 
-def _font(name, size):
-    return ImageFont.truetype(os.path.join(FONT_DIR, name), int(round(size * SCALE)))
+def _font(name, size, sc=SCALE):
+    return ImageFont.truetype(os.path.join(FONT_DIR, name), int(round(size * sc)))
 
 
 def _hex(c):
@@ -112,33 +113,74 @@ def _vgrad(size, top, bottom):
     return col.resize(size, Image.BILINEAR)
 
 
-def render(company, color, headline, items, discovered, source, brand, more=0, subline=""):
-    """items: list of (name, detail). Returns PNG bytes."""
-    def u(v):  # layout units -> pixels
-        return int(round(v * SCALE))
+def _fonts(sc):
+    return {
+        "tag": _font("Inter-SemiBold.otf", 22, sc),
+        "meta": _font("Inter-Medium.otf", 22, sc),
+        "meta_b": _font("Inter-SemiBold.otf", 22, sc),
+        "item": _font("Inter-SemiBold.otf", 34, sc),
+        "detail": _font("JetBrainsMono-Regular.ttf", 20, sc),
+        "brand": _font("Inter-SemiBold.otf", 22, sc),
+    }
 
-    f_tag = _font("Inter-SemiBold.otf", 22)
-    f_head = _font("InterDisplay-Bold.otf", 48)
-    f_meta = _font("Inter-Medium.otf", 22)
-    f_meta_b = _font("Inter-SemiBold.otf", 22)
-    f_item = _font("Inter-SemiBold.otf", 34)
-    f_detail = _font("JetBrainsMono-Regular.ttf", 20)
-    f_brand = _font("Inter-SemiBold.otf", 22)
+
+def _measure(grid, headline, items, subline, more):
+    """Natural height in pixels on a layout grid this wide, plus what drawing needs."""
+    sc = OUT_W / grid
+
+    def u(v):
+        return int(round(v * sc))
+    f = _fonts(sc)
+    tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    text_w = u(grid - 2 * 40) - u(48) * 2 - u(200)
+    hs = 48                      # shrink a long headline before wrapping it
+    while hs > 38 and tmp.textlength(headline, font=_font("InterDisplay-Bold.otf", hs, sc)) > text_w:
+        hs -= 2
+    f_head = _font("InterDisplay-Bold.otf", hs, sc)
+    head_lines = _wrap(tmp, headline, f_head, text_w)[:2]
+    item_w = text_w + u(150)
+    details = [_wrap(tmp, d_, f["detail"], item_w)[:3] if d_ else [] for _, d_ in items]
+    h = u(56) + u(40) + len(head_lines) * u(60) + u(30) + u(60) + (u(44) if subline else 0)
+    h += sum(u(50) + max(1, len(dl)) * u(28) for dl in details) + (u(40) if more else 0) + u(140)
+    return h, f, f_head, head_lines, details, text_w, item_w
+
+
+def render(company, color, headline, items, discovered, source, brand, more=0, subline=""):
+    """items: list of (name, detail). Returns PNG bytes.
+
+    Picks the layout grid so the content fills a 16:9 card: short alerts get
+    bigger text, long ones keep the base size and the card grows taller."""
+    grid = W
+    target = OUT_W * 9 // 16
+    h = _measure(grid, headline, items, subline, more)[0]
+    for _ in range(3):
+        if h >= target * 0.97 or grid <= 760:
+            break
+        grid = max(760, int(grid * h / target))
+        h = _measure(grid, headline, items, subline, more)[0]
+    while h > target and grid < W:      # overshot: back off a little
+        grid = min(W, grid + 20)
+        h = _measure(grid, headline, items, subline, more)[0]
+    return _draw(grid, company, color, headline, items, discovered, source, brand, more, subline)
+
+
+def _draw(grid, company, color, headline, items, discovered, source, brand, more, subline):
+    sc = OUT_W / grid
+
+    def u(v):  # layout units -> pixels
+        return int(round(v * sc))
+
+    h, f, f_head, head_lines, details, text_w, item_w = _measure(grid, headline, items, subline, more)
+    f_tag, f_meta, f_meta_b = f["tag"], f["meta"], f["meta_b"]
+    f_item, f_detail, f_brand = f["item"], f["detail"], f["brand"]
     accent = _hex(color)
     light = _bright(accent)
 
-    pad, inner = u(56), u(48)
-    text_w = u(W - 2 * 40) - inner * 2 - u(200)
-
+    inner = u(48)
     tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    head_lines = _wrap(tmp, headline, f_head, text_w)[:2]
-    item_w = text_w + u(150)
-    details = [_wrap(tmp, d_, f_detail, item_w)[:3] if d_ else [] for _, d_ in items]
-    h = pad + u(40) + len(head_lines) * u(60) + u(30) + u(60) + (u(44) if subline else 0)
-    h += sum(u(50) + max(1, len(dl)) * u(28) for dl in details) + (u(40) if more else 0) + u(140)
-    # at least 16:9; the extra height goes above and below the content, footer stays at the bottom
+    # at least 16:9; spare height mostly goes under the content, footer stays at the bottom
     target = max(h, OUT_W * 9 // 16)
-    dy = (target - h) // 2
+    dy = int((target - h) * 0.3)
     h = target
     size = (OUT_W, h)
 
@@ -255,7 +297,7 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
         logo = logo.resize((ls, ls), Image.LANCZOS)
         img.paste(logo, (int(cx - ls / 2), int(cy - ls / 2)), logo)
     else:
-        d.text((cx, cy), company[:1].upper(), font=_font("InterDisplay-Bold.otf", 72),
+        d.text((cx, cy), company[:1].upper(), font=_font("InterDisplay-Bold.otf", 72, sc),
                fill=(255, 255, 255, 255), anchor="mm")
 
     # footer
