@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from ..util import fmt_et, http_get
 
 NAME = "arena"
-PAGES = ["https://lmarena.ai/?mode=direct", "https://lmarena.ai/code"]
+PAGES = [("Text Arena", "https://lmarena.ai/?mode=direct"), ("Code Arena", "https://lmarena.ai/code")]
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/140.0 Safari/537.36")
 
@@ -39,8 +39,9 @@ def _uuid_time(u):
 
 
 def collect(prev):
+    prev = prev or {}
     cur, errors = {}, []
-    for page in PAGES:
+    for arena, page in PAGES:
         try:
             body = http_get(page, {"User-Agent": BROWSER_UA, "Accept": "text/html"}).decode(
                 "utf-8", "replace")
@@ -54,20 +55,27 @@ def collect(prev):
             org = _nearest(_ORG, text, m.start()) or ""
             if not uid or len(name) < 2:
                 continue
-            created = _uuid_time(uid)
-            prov = _nearest(_PROV, text, m.start()) or ""
-            cur[uid] = {
-                "id": name.lower(),
-                "name": name,
-                "detail": " · ".join(x for x in (
-                    org or "unknown org",
-                    ("checkpoint " + fmt_et(created)) if created else "",
-                    prov, uid[:8]) if x),
-                "url": "https://lmarena.ai",
-                "group": "LMArena",
-                "org": org,
-                "title": "New Arena checkpoint",
-            }
+            if uid in cur:
+                if arena not in cur[uid]["arenas"]:
+                    cur[uid]["arenas"].append(arena)
+                continue
+            cur[uid] = {"id": name.lower(), "name": name, "org": org, "arenas": [arena],
+                        "prov": _nearest(_PROV, text, m.start()) or "", "url": "https://lmarena.ai",
+                        "group": "LMArena", "title": "New Arena checkpoint"}
     if not cur:
         raise RuntimeError("; ".join(errors) or "no models found on arena page")
+    # the checkpoint this one replaces: the newest earlier id with the same name
+    older = {}
+    for uid, v in prev.items():
+        if uid not in cur:
+            older.setdefault(v.get("name"), []).append(uid)
+    for uid, v in cur.items():
+        created = _uuid_time(uid)
+        before = sorted(older.get(v["name"], []))
+        parts = [v["org"] or "unknown org", " + ".join(v.pop("arenas")),
+                 ("built " + fmt_et(created)) if created else "", "id " + uid]
+        if before:
+            parts.append("previous " + before[-1])
+        v["detail"] = " · ".join(x for x in parts if x)
+        v.pop("prov", None)
     return cur

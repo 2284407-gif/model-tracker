@@ -97,7 +97,8 @@ def useful(source, it, seen):
     text = name + " " + str(it.get("id", ""))
     cores = {core(m) for m in mentions(text)} | {core(m) for m in it.get("mentions", [])}
     if source == "arena":
-        return _novel(cores, seen) if cores else True  # anonymous codename: always news
+        seen |= cores
+        return True  # every new checkpoint is news, including a new build of a known name
     if source == "openrouter":
         if "stealth" in it.get("title", "").lower():
             return True
