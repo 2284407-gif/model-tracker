@@ -8,7 +8,7 @@ import tarfile
 import urllib.request
 
 from .. import config
-from ..util import UA, extract_model_ids, get_json
+from ..util import UA, get_json, scan_stream
 
 NAME = "npm_packages"
 
@@ -36,15 +36,8 @@ def _scan_tarball(url, binary):
                 f = tar.extractfile(member)
                 if f is None:
                     continue
-                tail = ""
-                while True:
-                    block = f.read(CHUNK)
-                    if not block:
-                        break
-                    text = tail + block.decode("latin-1")
-                    is_text = name.endswith(TEXT_EXT)
-                    found |= extract_model_ids(text, mode="text" if is_text else "binary")
-                    tail = text[-96:]
+                is_text = name.endswith(TEXT_EXT)
+                scan_stream(f, "text" if is_text else "binary", found, CHUNK)
     return found
 
 

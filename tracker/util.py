@@ -86,6 +86,30 @@ def _model_like(suffix, binary=False):
     return any(s in _TIER or _SEG_OK.match(s) for s in segs)
 
 
+def _literals():
+    out = []
+    for f in config.MODEL_ID_FAMILIES:
+        out += ["o%d" % d for d in range(1, 10)] if f == "o[1-9]" else [f]
+    return sorted(out, key=len, reverse=True)
+
+
+# Cheap first pass for large files: the full pattern is slow on hundreds of MB,
+# so only the short windows where a family name is followed by "-" are checked.
+_PRE = re.compile("(?:%s)[0-9.]*-" % "|".join(_literals()))
+
+
+def _candidate_windows(text):
+    low = text.lower()
+    spans = []
+    for m in _PRE.finditer(low):
+        s, e = max(0, m.start() - 1), m.start() + 100
+        if spans and s <= spans[-1][1]:
+            spans[-1][1] = e
+        else:
+            spans.append([s, e])
+    return "\n".join(text[s:e] for s, e in spans)
+
+
 def extract_model_ids(text, mode="text"):
     """Return model-like IDs found in text (lower case).
 
@@ -94,6 +118,8 @@ def extract_model_ids(text, mode="text"):
     mode="binary": compiled programs; every dash-segment must look clean.
     """
     out = set()
+    if len(text) > 200_000:
+        text = _candidate_windows(text)
     for m in _ID_RE.finditer(text):
         fam, suffix = m.group(1).lower(), m.group(2).lower().rstrip(".-")
         s = fam + "-" + suffix
@@ -109,6 +135,27 @@ def extract_model_ids(text, mode="text"):
             continue  # "llama4-scout": a versioned family name is enough in text
         out.add(s)
     return out
+
+
+_ID_CHARS = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-/")
+
+
+def scan_stream(fileobj, mode, found, chunk=8 * 1024 * 1024):
+    """Model IDs from a large file read in chunks. Each chunk is cut between
+    words so an ID split across two chunks is never read as a shorter one."""
+    tail = ""
+    while True:
+        block = fileobj.read(chunk)
+        if not block:
+            found |= extract_model_ids(tail, mode=mode)
+            return found
+        text = tail + (block.decode("latin-1") if isinstance(block, bytes) else block)
+        cut = max(0, len(text) - 96)
+        stop = max(0, cut - 300)
+        while cut > stop and text[cut - 1] in _ID_CHARS:
+            cut -= 1
+        found |= extract_model_ids(text[:cut], mode=mode)
+        tail = text[cut:]
 
 
 COMPANIES = [

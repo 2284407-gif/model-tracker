@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 
 from .. import config
-from ..util import BROWSER_UA, extract_model_ids, http_get
+from ..util import BROWSER_UA, http_get, scan_stream
 
 NAME = "apps"
 TEXT_EXT = (".js", ".mjs", ".cjs", ".json", ".asar", ".html", ".txt", ".yaml", ".yml", ".md")
@@ -123,15 +123,7 @@ def _scan_stream(name, size, fileobj, found):
     is_text = name.lower().endswith(TEXT_EXT)
     if not is_text and size < 1_000_000:
         return  # icons, small assets
-    mode = "text" if is_text else "binary"
-    tail = ""
-    while True:
-        block = fileobj.read(CHUNK)
-        if not block:
-            break
-        text = tail + block.decode("latin-1")
-        found |= extract_model_ids(text, mode=mode)
-        tail = text[-96:]
+    scan_stream(fileobj, "text" if is_text else "binary", found, CHUNK)
 
 
 def _scan_tar(fileobj, mode, found):
