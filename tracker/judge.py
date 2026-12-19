@@ -43,16 +43,19 @@ def judge(alert, today):
                       for i in alert["items"][:12])
     if alert.get("subline"):
         items = alert["subline"] + "\n" + items
-    body = json.dumps({
-        "contents": [{"parts": [{"text": _PROMPT.format(
-            today=today, source=alert["source"], title=alert["headline"], items=items)}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.1},
-    }).encode()
-    for model in ("gemini-flash-latest", "gemini-2.5-flash"):
+    prompt = _PROMPT.format(today=today, source=alert["source"], title=alert["headline"], items=items)
+    tries = [(m, search) for search in (True, False)
+             for m in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest")]
+    for model, search in tries:
+        cfg = {"contents": [{"parts": [{"text": prompt if search else prompt.replace(
+            "Use Google Search to check", "From what you know, judge")}]}],
+               "generationConfig": {"temperature": 0.1}}
+        if search:
+            cfg["tools"] = [{"google_search": {}}]
         req = urllib.request.Request(
             "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model,
-            data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            data=json.dumps(cfg).encode(),
+            headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 res = json.loads(r.read())
@@ -63,5 +66,12 @@ def judge(alert, today):
             if verdict in ("post", "look", "skip"):
                 return verdict, str(out.get("reason", ""))[:80]
         except Exception as e:
-            print("  ! judge with %s failed: %s" % (model, str(e)[:120]))
+            why = ""
+            if hasattr(e, "read"):
+                try:
+                    why = json.loads(e.read()).get("error", {}).get("message", "")
+                except Exception:
+                    pass
+            print("  ! judge with %s%s failed: %s %s" % (model, " + search" if search else "",
+                                                       str(e)[:60], why[:160]))
     return None
