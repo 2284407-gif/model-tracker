@@ -31,6 +31,8 @@ def _multipart(fields, files):
 
 def _caption(alert):
     lines = ["<b>%s</b>" % html.escape(alert["headline"])]
+    if alert.get("verdict"):
+        lines.insert(0, html.escape(alert["verdict"]))
     if alert.get("subline"):
         lines.append(html.escape(alert["subline"]))
     for it in alert["items"]:
@@ -73,6 +75,8 @@ def discord(alert, png):
         for it in alert["items"])
     if alert.get("more"):
         desc += "\n+ %d more" % alert["more"]
+    if alert.get("verdict"):
+        desc = alert["verdict"] + "\n" + desc
     embed = {
         "title": alert["headline"][:250],
         "description": desc[:4000],

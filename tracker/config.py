@@ -156,7 +156,7 @@ CATALOGS = [
     ("Novita", "https://api.novita.ai/v3/openai/models", "openai", False),
     ("NVIDIA NIM", "https://integrate.api.nvidia.com/v1/models", "openai", False),
     ("SambaNova", "https://api.sambanova.ai/v1/models", "openai", True),
-    ("Featherless", "https://api.featherless.ai/v1/models", "openai", False),
+    # Featherless dropped: it lists community fine-tunes from Hugging Face, not lab models
 ]
 
 # VS Code extensions (Marketplace IDs). Each new version is downloaded and scanned.

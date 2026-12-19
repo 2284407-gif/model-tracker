@@ -18,7 +18,7 @@ VARIANT = set("""
 input output tokens token cached cache batch instruct it chat base hf gguf awq gptq fp8
 fp4 nvfp4 int4 int8 w4a16 w8a8 bnb mlx onnx 4bit 8bit amd rocm latest default preview exp
 experimental high low medium max xhigh minimal none fast us eu global wm thinking reasoning
-non nonreasoning online free beta stable dev customtools tee
+non nonreasoning online free beta stable dev customtools tee highspeed lightning
 """.split())
 _DATE = re.compile(r"^(20\d\d\d{2,4}|\d{4}|\d{6}|\d{8})$")
 _QUANT = re.compile(r"^(q\d.*|\d+bit|bf16|f16|fp16|w\d+a\d+|exl\d.*|mlx.*|bnb.*)$")
@@ -91,9 +91,18 @@ def _novel(cores, seen):
     return bool(fresh)
 
 
+# Community remixes of someone else's model: never a new model from a lab.
+_COMMUNITY = re.compile(
+    r"(?i)(abliterated|uncensored|merge[ds]?\b|-gguf|gguf\b|lora\b|finetuned?|fine-tuned?|"
+    r"distill(ed)?-|heretic|huihui|roleplay|\brp\b|nsfw|-exl\d|quantized|-awq|-gptq|mlx-community|"
+    r"bartowski|unsloth|thebloke|lmstudio-community|nousresearch/hermes)")
+
+
 def useful(source, it, seen):
     """True if the item should be sent. Adds what it names to `seen`."""
     name = it.get("name", "")
+    if _COMMUNITY.search(name + " " + str(it.get("id", ""))) and not it.get("always"):
+        return False
     text = name + " " + str(it.get("id", ""))
     cores = {core(m) for m in mentions(text)} | {core(m) for m in it.get("mentions", [])}
     if it.get("always"):

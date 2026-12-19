@@ -207,7 +207,18 @@ if __name__ == "__main__":
     if sys.argv[1:]:
         probe_urls(sys.argv[1:])
     else:
-        from .sources import api_probe
-        for k, v in api_probe.collect({}).items():
-            if not v.get("silent"):
-                print("FOUND", k, "|", v.get("detail"))
+        from .judge import judge
+        from .util import fmt_et
+        tests = [
+            ("OpenRouter API", "New model on OpenRouter", [("Muse Glimmer 1.5", "$0.30 in · $1.20 out per 1M · 1M context")]),
+            ("app download", "New model ID in Kilo Code 7.10.0", [("minimax-m2.1-highspeed", "Kilo Code 7.10.0")]),
+            ("GitHub PRs", "Model PR · vllm-project/vllm", [("[ROCm][MiniMax-M3.1] Add amd_kernels routes for single-node TP4/TP1 serving", "#75777 · open")]),
+            ("web app code", "New text in Gemini web app", [("Deferred NetJet stylesheet template has no stylesheet link.", "Gemini web app")]),
+            ("SDK source", "New model ID in SDK · google-gemini/gemini-cli", [("gemini-2", "models.ts"), ("gemini-3", "models.ts")]),
+            ("app download", "New model ID in Cursor 3.35.11", [("o7-2z", "Cursor 3.35.11"), ("o7-99", "Cursor 3.35.11")]),
+            ("web app code", "New model ID in Kimi web app", [("kimi-k3.2-flash", "Kimi web app")]),
+            ("LMArena", "New Arena checkpoint", [("muse-spark-1.3-max", "Meta · Text Arena + Code Arena · built 15 Dec 2026")]),
+        ]
+        for src, head, items in tests:
+            a = {"source": src, "headline": head, "items": [{"name": n, "detail": d} for n, d in items]}
+            print("TEST", head, items[0][0], "->", judge(a, fmt_et()))

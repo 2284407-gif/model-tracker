@@ -106,6 +106,18 @@ def render_png(alert):
 
 
 def deliver(alert, dry, n=[0]):
+    if alert.get("company") != "Tracker":  # health and flood notices always go out
+        from .judge import judge
+        v = judge(alert, fmt_et())
+        if v:
+            verdict, reason = v
+            print("JUDGE %s: %s" % (verdict, reason))
+            if verdict == "skip":
+                print("SKIPPED [%s] %s" % (alert["company"], alert["headline"]))
+                for it in alert["items"]:
+                    print("   -", it["name"], "|", it.get("detail", ""))
+                return
+            alert["verdict"] = ("🔥 值得发：" if verdict == "post" else "👀 可以看看：") + reason
     png = render_png(alert)
     print("ALERT [%s] %s" % (alert["company"], alert["headline"]))
     for it in alert["items"]:
