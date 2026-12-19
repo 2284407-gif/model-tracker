@@ -3,7 +3,7 @@
 # Hugging Face organisations: every new public model repo is reported.
 HF_ORGS = [
     "Qwen", "deepseek-ai", "zai-org", "moonshotai", "MiniMaxAI", "mistralai",
-    "nvidia", "google", "meta-llama", "facebook", "microsoft", "openai", "xai-org",
+    "nvidia", "google", "meta-models", "meta-llama", "facebook", "microsoft", "openai", "xai-org",
     "ibm-granite", "allenai", "stepfun-ai", "baidu", "tencent", "ByteDance-Seed",
     "LiquidAI", "CohereLabs", "apple", "PrimeIntellect", "inclusionAI", "XiaomiMiMo",
     "black-forest-labs", "Lightricks", "HuggingFaceTB", "ai21labs", "internlm",

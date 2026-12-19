@@ -139,8 +139,16 @@ def main(argv=None):
             if name in ID_SOURCES:
                 seen |= {v["id"] for v in cur.values() if not v.get("silent")}
         else:
+            # A target added to config later (new org, repo, package) starts with
+            # a quiet baseline instead of reporting everything it already has.
+            known_groups = {v.get("group") for v in prev.values()}
+            quiet = [v for k, v in cur.items() if k not in prev and v.get("group") not in known_groups]
+            if quiet:
+                print("  new targets, baselined quietly: %s" % sorted({v["group"] for v in quiet}))
+                if name in ID_SOURCES:
+                    seen |= {v["id"] for v in quiet}
             new = [dict(v, key=k) for k, v in cur.items()
-                   if k not in prev and not v.get("silent")]
+                   if k not in prev and not v.get("silent") and v.get("group") in known_groups]
             if name in ID_SOURCES:
                 fresh, ids = [], set()
                 for it in new:
