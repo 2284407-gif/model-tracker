@@ -1,0 +1,128 @@
+"""Decide which new items are worth a message.
+
+The rule of thumb: an item is sent only if it names a model nobody has seen
+yet, or it is something that is news by itself (an anonymous Arena codename, a
+stealth model, a launch post, new interface text for a named feature).
+
+"Seen" is kept as model "cores": the ID without dates, quantisation tags,
+effort levels and other variant words, with dots written as dashes, so
+gpt-6.3-astra-2026-12-19, gpt-6-3-astra-max and GPT 6.3 Astra are all the same
+model as gpt-6.3-astra.
+"""
+import re
+
+from . import config
+from .util import _TIER, extract_model_ids
+
+VARIANT = set("""
+input output tokens token cached cache batch instruct it chat base hf gguf awq gptq fp8
+fp4 nvfp4 int4 int8 w4a16 w8a8 bnb mlx onnx 4bit 8bit amd rocm latest default preview exp
+experimental high low medium max xhigh minimal none fast us eu global wm thinking reasoning
+non nonreasoning online free beta stable dev customtools tee
+""".split())
+_DATE = re.compile(r"^(20\d\d\d{2,4}|\d{4}|\d{6}|\d{8})$")
+_QUANT = re.compile(r"^(q\d.*|\d+bit|bf16|f16|fp16|w\d+a\d+|exl\d.*|mlx.*|bnb.*)$")
+_FAM = re.compile(r"^(?:%s)(?:\d+(?:\.\d+)?)?$" % "|".join(config.MODEL_ID_FAMILIES))
+_TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9.]*|\d[\w.]*")
+
+# Pull requests that tune or fix an existing model are not news.
+_PR_NOISE = re.compile(
+    r"(?i)\b(rocm|kernel|kernels|fix|fixes|bug|perf|optimi[sz]e|refactor|test|tests|bench|"
+    r"ci|doc|docs|lora|quant|quantization|fp8|fp4|nvfp4|cuda|triton|cleanup|revert|typo|"
+    r"chore|tp\d|ep\d|dp\d|serving|routes?|speed ?up|faster|memory|cache)\b|\[(misc|ci|doc|"
+    r"bugfix|perf|kernel|rocm|hardware|amd|xpu|cpu|tpu)\]")
+# Posts and release notes that announce something.
+_LAUNCH = re.compile(
+    r"(?i)\b(introduc\w*|launch\w*|announc\w*|now available|available (?:now|today|in)|"
+    r"rolling out|roll out|releas\w*|preview|beta|new model|meet\b|early access|waitlist|"
+    r"coming soon|is here|open[- ]source[sd]?)\b")
+# Interface text worth a look: names a product or feature, or sounds like a launch.
+_UI_KEYWORDS = re.compile(
+    r"(?i)\b(new|beta|preview|coming soon|try|introducing|early access|waitlist|labs|"
+    r"experimental|upgrade|model|agent|agents|mode|research|voice|video|canvas|memory|"
+    r"connector|subscription|plan)\b")
+
+
+def core(mid):
+    s = mid.lower().strip().rsplit("/", 1)[-1]
+    s = re.sub(r"-20\d\d-\d\d-\d\d$", "", s)
+    s = re.sub(r"(?<=\d)\.(?=\d)", "-", s)
+    s = s.replace("_", "-").replace(" ", "-")
+    segs = [x for x in s.split("-") if x]
+    while len(segs) > 2 and (segs[-1] in VARIANT or _DATE.match(segs[-1]) or _QUANT.match(segs[-1])):
+        segs.pop()
+    return "-".join(segs)
+
+
+def mentions(text):
+    """Model names in free text: 'GPT 6.3 Astra', 'MiniMax-M3.1', 'qwen4-72b'."""
+    out = set(extract_model_ids(" %s " % text, mode="text"))
+    toks = _TOKEN.findall(text)
+    for i, t in enumerate(toks):
+        if not _FAM.match(t.lower()):
+            continue
+        parts = [t.lower()]
+        for nxt in toks[i + 1:i + 4]:
+            n = nxt.lower().rstrip(".")
+            if re.match(r"^[a-z]?\d", n) or n in _TIER:
+                parts.append(n)
+            else:
+                break
+        if len(parts) > 1 and any(re.search(r"\d", p) for p in parts):
+            out.add("-".join(parts))
+    return out
+
+
+def cores_of(source, it):
+    if it.get("silent"):
+        return set()
+    text = " ".join(str(it.get(k) or "") for k in ("name", "id"))
+    found = {core(m) for m in mentions(text)} | {core(m) for m in it.get("mentions", [])}
+    mid = it.get("id", "")
+    if mid and not mid.startswith(("text:", "post:")) and " " not in mid and source not in (
+            "github_prs", "gcp_billing", "news"):
+        found.add(core(mid))
+    return {c for c in found if c}
+
+
+def _novel(cores, seen):
+    fresh = [c for c in cores if c not in seen]
+    seen |= set(cores)
+    return bool(fresh)
+
+
+def useful(source, it, seen):
+    """True if the item should be sent. Adds what it names to `seen`."""
+    name = it.get("name", "")
+    text = name + " " + str(it.get("id", ""))
+    cores = {core(m) for m in mentions(text)} | {core(m) for m in it.get("mentions", [])}
+    if source == "arena":
+        return _novel(cores, seen) if cores else True  # anonymous codename: always news
+    if source == "openrouter":
+        if "stealth" in it.get("title", "").lower():
+            return True
+        cores.add(core(it["id"]))
+        return _novel(cores, seen)
+    if source == "github_prs":
+        if _PR_NOISE.search(name):
+            seen |= cores
+            return False
+        return bool(cores) and _novel(cores, seen)
+    if source == "gcp_billing":
+        return bool(cores) and _novel(cores, seen)
+    if source == "news":
+        if it.get("group", "").endswith("releases"):
+            return bool(cores) and _novel(cores, seen)  # app updates: only new model names
+        novel = _novel(cores, seen) if cores else False
+        return novel or bool(_LAUNCH.search(name))
+    if source == "web_apps" and str(it.get("id", "")).startswith("text:"):
+        if cores and _novel(cores, seen):
+            return True
+        proper = re.search(r"\s[A-Z][a-z]", name)  # a named feature ("Deep Research")
+        return bool(proper or _UI_KEYWORDS.search(name))
+    if source == "huggingface":
+        cores.add(core(it["id"]))
+        return _novel(cores, seen)
+    # model ID sources: the model itself must be new
+    cores.add(core(it.get("id", "")))
+    return _novel({c for c in cores if c}, seen)

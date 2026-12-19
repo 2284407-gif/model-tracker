@@ -10,6 +10,7 @@ import re
 import urllib.parse
 
 from .. import config
+from ..filters import mentions
 from ..util import BROWSER_UA, http_get
 
 NAME = "news"
@@ -27,7 +28,10 @@ def _feed(body):
         link = (re.search(r"<link[^>]*href=\"([^\"]+)\"", block, flags=re.I)
                 or re.search(r"<link>(.*?)</link>", block, flags=re.S | re.I))
         if title:
-            yield _clean(title.group(1)), _clean(link.group(1)) if link else ""
+            body = re.search(r"<(?:content|description|summary)[^>]*>(.*?)</(?:content|description|summary)>",
+                             block, flags=re.S | re.I)
+            yield (_clean(title.group(1)), _clean(link.group(1)) if link else "",
+                   _clean(body.group(1))[:20000] if body else "")
 
 
 def _links(page, body, pattern):
@@ -39,14 +43,14 @@ def _links(page, body, pattern):
         text = _clean(inner)
         if len(text) < 4:
             text = urllib.parse.urlparse(url).path.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
-        yield text[:140], url
+        yield text[:140], url, ""
 
 
 def _headings(page, body):
     for tag, inner in re.findall(r"<(h[23])\b[^>]*>(.*?)</\1>", body, flags=re.S | re.I):
         text = _clean(inner)
         if 4 <= len(text) <= 140:
-            yield text, page
+            yield text, page, ""
 
 
 def collect(prev):
@@ -65,13 +69,17 @@ def collect(prev):
         else:
             posts = _headings(url, body)
         n = 0
-        for title, link in posts:
+        for title, link, content in posts:
             key = "%s:%s" % (label, link if kind != "headings" else title.lower())
             if key in cur:
                 continue
             n += 1
             cur[key] = {"id": "post:" + key, "name": title, "detail": label, "url": link or url,
                         "group": label, "org": label, "title": "New post · %s" % label}
+            if content:
+                found = sorted(mentions(content))[:20]
+                if found:
+                    cur[key]["mentions"] = found
         if n == 0:
             errors.append("%s: no posts found" % label)
     if errors:

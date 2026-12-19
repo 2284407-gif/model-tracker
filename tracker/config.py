@@ -105,7 +105,7 @@ BRAND = "Tracker by Anika"
 
 # Bump this whenever the lists or matching rules change in a way that makes old
 # items look new. The next run then re-baselines everything without alerts.
-RULES_VERSION = 2
+RULES_VERSION = 3
 
 # Public web pages scanned for model IDs: official model and pricing docs,
 # Chinese platforms, gateways, leaderboards and download pages.

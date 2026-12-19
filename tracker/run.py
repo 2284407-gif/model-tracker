@@ -14,7 +14,7 @@ import sys
 import time
 import traceback
 
-from . import config, notify
+from . import config, filters, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
@@ -139,6 +139,13 @@ def main(argv=None):
         print("rules changed: this run records everything without alerts")
     health = load("_health") or {}
     seen = set(load("_seen_ids") or [])
+    seen_core = set(load("_seen_core") or [])
+    if not seen_core:
+        # first run with filtering: learn every model already on record
+        for src in SOURCES:
+            for v in (load(src) or {}).values():
+                seen_core |= filters.cores_of(src, v)
+        print("learned %d known models" % len(seen_core))
     for name in only:
         print("== %s" % name)
         mod = importlib.import_module("tracker.sources." + name)
@@ -190,7 +197,12 @@ def main(argv=None):
                         ids.add(it["id"])
                 new = fresh
                 seen |= ids
-            print("  %d items, %d new" % (len(cur), len(new)))
+            useful = [it for it in new if filters.useful(name, it, seen_core)]
+            print("  %d items, %d new, %d worth sending" % (len(cur), len(new), len(useful)))
+            for it in new:
+                if it not in useful:
+                    print("   skip:", it["name"][:100])
+            new = useful
             if quiet:
                 for it in new[:30]:
                     print("   quiet:", it["name"], "|", it.get("detail", ""))
@@ -207,11 +219,15 @@ def main(argv=None):
                     deliver(alert, a.dry)
             merged = dict(prev)
             merged.update(cur)
+        for k, v in cur.items():
+            if prev is None or k not in prev:
+                seen_core |= filters.cores_of(name, v)
         if not a.dry:
             save(name, merged)
     if not a.dry:
         save("_health", health)
         save("_seen_ids", sorted(seen))
+        save("_seen_core", sorted(seen_core))
         if not a.only:
             save("_rules", config.RULES_VERSION)
     return 0
