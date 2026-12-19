@@ -9,7 +9,9 @@ import argparse
 import importlib
 import json
 import os
+import signal
 import sys
+import time
 import traceback
 
 from . import config, notify
@@ -21,6 +23,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
 FAIL_ALERT_AFTER = 6
+# A source that hangs is stopped after this many seconds so the others still run.
+SOURCE_TIMEOUT = {"apps": 15 * 60}
+DEFAULT_TIMEOUT = 5 * 60
+
+
+def _timeout(signum, frame):
+    raise TimeoutError("source took too long")
 # Sources that report bare model IDs: an ID already seen in any of them is not
 # reported again (the same model shows up in several SDKs and packages).
 ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev", "apis", "web_pages", "catalogs", "apps"}
@@ -132,9 +141,15 @@ def main(argv=None):
         print("== %s" % name)
         mod = importlib.import_module("tracker.sources." + name)
         prev = load(name)
+        t0 = time.time()
+        signal.signal(signal.SIGALRM, _timeout)
+        signal.alarm(SOURCE_TIMEOUT.get(name, DEFAULT_TIMEOUT))
         try:
             cur = mod.collect(prev)
+            signal.alarm(0)
+            print("  (%ds)" % (time.time() - t0))
         except Exception as e:
+            signal.alarm(0)
             traceback.print_exc()
             h = health.setdefault(name, {"fails": 0})
             h["fails"] += 1

@@ -23,7 +23,7 @@ concurrency:
 jobs:
   track:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -45,6 +45,7 @@ jobs:
 
       - name: Check sources
         env:
+          PYTHONUNBUFFERED: "1"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -72,7 +73,7 @@ jobs:
           esac
 
       - name: Save state
-        if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe'
+        if: always() && github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe'
         uses: actions/cache/save@v4
         with:
           path: state

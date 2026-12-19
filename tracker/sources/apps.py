@@ -10,6 +10,7 @@ import re
 import shutil
 import tarfile
 import tempfile
+import time
 import urllib.request
 import zipfile
 
@@ -20,6 +21,8 @@ NAME = "apps"
 TEXT_EXT = (".js", ".mjs", ".cjs", ".json", ".asar", ".html", ".txt", ".yaml", ".yml", ".md")
 CHUNK = 8 * 1024 * 1024
 MAX_DOWNLOAD = 2 * 1024 ** 3
+# Downloads stop for this run after this many seconds; the rest wait for the next run.
+TIME_BUDGET = 6 * 60
 MARKETPLACE = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery"
 
 
@@ -212,6 +215,7 @@ def collect(prev):
     except Exception as e:
         errors.append("marketplace: %s" % str(e)[:80])
 
+    start, postponed = time.time(), []
     for key, label, ver, url in targets:
         vkey = "_version:" + key
         old = prev.get(vkey, {})
@@ -220,6 +224,13 @@ def collect(prev):
                 if k == vkey or k.startswith(key + ":"):
                     cur[k] = v
             continue
+        if time.time() - start > TIME_BUDGET:
+            postponed.append(label)
+            for k, v in prev.items():
+                if k == vkey or k.startswith(key + ":"):
+                    cur[k] = v
+            continue
+        t0 = time.time()
         try:
             ids = scan_url(url)
         except Exception as e:
@@ -228,7 +239,7 @@ def collect(prev):
             # give up on this version after 3 failed downloads (they can be large)
             cur[vkey] = {"id": old.get("id"), "ver": ver, "tries": tries, "silent": True, "group": key}
             continue
-        print("  scanned %s %s: %d model IDs" % (label, ver, len(ids)))
+        print("  scanned %s %s: %d model IDs in %ds" % (label, ver, len(ids), time.time() - t0))
         cur[vkey] = {"id": ver, "silent": True, "group": key}
         for mid in ids:
             cur["%s:%s" % (key, mid)] = {
@@ -239,6 +250,8 @@ def collect(prev):
                 "group": key,
                 "title": "New model ID in %s %s" % (label, ver),
             }
+    if postponed:
+        print("  time budget used, next run scans:", ", ".join(postponed))
     if errors:
         print("  app warnings:", "; ".join(errors))
     if not cur:
