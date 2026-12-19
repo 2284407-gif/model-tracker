@@ -7,7 +7,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-from .util import extract_model_ids
+from .util import extract_model_ids, http_get
 
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/140.0 Safari/537.36")
