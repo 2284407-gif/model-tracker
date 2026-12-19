@@ -1,4 +1,5 @@
 """Render a dark alert card (PNG) like the tracker cards people post on X."""
+import re
 import io
 import os
 
@@ -44,6 +45,17 @@ def _fit(draw, text, font, width):
     while text and draw.textlength(text + "…", font=font) > width:
         text = text[:-1]
     return text + "…"
+
+
+LOGOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "logos")
+
+
+def _logo(company):
+    """White company mark (from Simple Icons) if there is one, else None."""
+    path = os.path.join(LOGOS, re.sub(r"[^a-z0-9]", "", company.lower()) + ".png")
+    if not os.path.exists(path):
+        return None
+    return Image.open(path).convert("RGBA")
 
 
 def render(company, color, headline, items, discovered, source, brand, more=0):
@@ -108,10 +120,16 @@ def render(company, color, headline, items, discovered, source, brand, more=0):
     # big accent mark on the right
     cx, cy, r = x1 - 130 * s, y0 + 150 * s, 70 * s
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=accent)
-    initial = company[:1].upper()
-    f_big = _font("DejaVuSans-Bold.ttf", 72)
-    iw = d.textlength(initial, font=f_big)
-    d.text((cx - iw / 2, cy - 46 * s), initial, font=f_big, fill=(255, 255, 255))
+    logo = _logo(company)
+    if logo is not None:
+        size = int(r * 1.15)
+        logo = logo.resize((size, size), Image.LANCZOS)
+        img.paste(logo, (int(cx - size / 2), int(cy - size / 2)), logo)
+    else:
+        initial = company[:1].upper()
+        f_big = _font("DejaVuSans-Bold.ttf", 72)
+        iw = d.textlength(initial, font=f_big)
+        d.text((cx - iw / 2, cy - 46 * s), initial, font=f_big, fill=(255, 255, 255))
     # footer
     fy = y1 - 70 * s
     d.line((x, fy, x1 - inner, fy), fill=(63, 65, 71), width=s)
