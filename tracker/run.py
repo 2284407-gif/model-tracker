@@ -15,17 +15,18 @@ import traceback
 from . import config, notify
 from .util import company_of, fmt_et
 
-SOURCES = ["openrouter", "huggingface", "github_prs", "sdk_files", "npm_packages"]
+SOURCES = ["openrouter", "modelsdev", "huggingface", "github_prs", "sdk_files", "npm_packages"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
 FAIL_ALERT_AFTER = 6
 # Sources that report bare model IDs: an ID already seen in any of them is not
 # reported again (the same model shows up in several SDKs and packages).
-ID_SOURCES = {"sdk_files", "npm_packages"}
+ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev"}
 
 SOURCE_LABEL = {
     "openrouter": "OpenRouter API",
+    "modelsdev": "models.dev",
     "huggingface": "Hugging Face",
     "github_prs": "GitHub PRs",
     "sdk_files": "SDK source",

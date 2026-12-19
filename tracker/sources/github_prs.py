@@ -7,7 +7,13 @@ from ..util import extract_model_ids, get_json, github_headers
 NAME = "github_prs"
 
 _WORDS = re.compile(
-    r"(?<![a-z0-9])(%s)" % "|".join(config.MODEL_WORDS),
+    r"(?<![a-z0-9])(%s)(?![a-z])" % "|".join(config.MODEL_WORDS),
+    re.IGNORECASE,
+)
+# Only titles that add or launch something, not everyday bug fixes.
+_ACTION = re.compile(
+    r"(?<![a-z])(add|adds|added|adding|support|supports|new|introduce|introduces|enable|"
+    r"launch|release|register|implement|initial|bump|\[model\]|model:)(?![a-z])",
     re.IGNORECASE,
 )
 
@@ -24,7 +30,7 @@ def collect(prev):
             continue
         for pr in prs:
             title = (pr.get("title") or "").strip()
-            if not title or not _WORDS.search(title):
+            if not title or not _WORDS.search(title) or not _ACTION.search(title):
                 continue
             ids = sorted(extract_model_ids(title))
             state = "merged" if pr.get("merged_at") else pr.get("state", "")

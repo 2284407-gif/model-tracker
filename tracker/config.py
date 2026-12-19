@@ -2,30 +2,43 @@
 
 # Hugging Face organisations: every new public model repo is reported.
 HF_ORGS = [
-    "Qwen", "deepseek-ai", "zai-org", "moonshotai", "MiniMaxAI", "mistralai",
-    "nvidia", "google", "meta-models", "meta-llama", "facebook", "microsoft", "openai", "xai-org",
-    "ibm-granite", "allenai", "stepfun-ai", "baidu", "tencent", "ByteDance-Seed",
-    "LiquidAI", "CohereLabs", "apple", "PrimeIntellect", "inclusionAI", "XiaomiMiMo",
-    "black-forest-labs", "Lightricks", "HuggingFaceTB", "ai21labs", "internlm",
+    # US and Europe
+    "openai", "google", "meta-models", "meta-llama", "facebook", "microsoft", "nvidia",
+    "apple", "amazon", "xai-org", "mistralai", "ibm-granite", "allenai", "CohereLabs",
+    "ai21labs", "LiquidAI", "PrimeIntellect", "HuggingFaceTB", "NousResearch", "arcee-ai",
+    "deepcogito", "EssentialAI", "RekaAI", "Salesforce", "ServiceNow-AI", "Snowflake",
+    "perplexity-ai", "inceptionlabs", "Zyphra", "tiiuae", "swiss-ai", "jinaai",
+    # China
+    "Qwen", "deepseek-ai", "zai-org", "moonshotai", "MiniMaxAI", "stepfun-ai", "baidu",
+    "PaddlePaddle", "tencent", "Tencent-Hunyuan", "ByteDance", "ByteDance-Seed",
+    "bytedance-research", "XiaomiMiMo", "inclusionAI", "meituan-longcat", "rednote-hilab",
+    "Kwai-Klear", "Kwaipilot", "internlm", "OpenGVLab", "baichuan-inc", "01-ai", "openbmb",
+    "Skywork", "BAAI", "Alibaba-NLP",
+    # Korea, India
+    "LGAI-EXAONE", "upstage", "naver-hyperclovax", "kakaocorp", "sarvamai",
+    # image, video, audio
+    "black-forest-labs", "stabilityai", "Lightricks", "Wan-AI", "HiDream-ai", "fishaudio",
+    "ResembleAI", "kyutai", "canopylabs", "sesame", "nari-labs", "bosonai",
 ]
 
 # GitHub repositories whose new pull requests are checked for model names.
 # Inference engines and SDKs often add support days before a launch.
 GITHUB_PR_REPOS = [
-    "huggingface/transformers",
-    "vllm-project/vllm",
-    "ggml-org/llama.cpp",
-    "sgl-project/sglang",
-    "ollama/ollama",
-    "openai/codex",
-    "openai/openai-python",
-    "openai/openai-node",
-    "anthropics/anthropic-sdk-python",
-    "anthropics/anthropic-sdk-typescript",
-    "google-gemini/gemini-cli",
-    "googleapis/python-genai",
-    "googleapis/js-genai",
-    "xai-org/xai-sdk-python",
+    # inference engines and model libraries (support lands before launch)
+    "huggingface/transformers", "huggingface/diffusers", "vllm-project/vllm",
+    "ggml-org/llama.cpp", "sgl-project/sglang", "ollama/ollama", "ml-explore/mlx-lm",
+    "NVIDIA/TensorRT-LLM", "InternLM/lmdeploy", "comfyanonymous/ComfyUI",
+    # model catalogues and gateways
+    "sst/models.dev", "BerriAI/litellm", "vercel/ai",
+    # official SDKs and CLIs
+    "openai/codex", "openai/openai-python", "openai/openai-node",
+    "openai/openai-agents-python", "anthropics/anthropic-sdk-python",
+    "anthropics/anthropic-sdk-typescript", "anthropics/claude-agent-sdk-python",
+    "google-gemini/gemini-cli", "googleapis/python-genai", "googleapis/js-genai",
+    "xai-org/xai-sdk-python", "QwenLM/qwen-code", "MoonshotAI/kimi-cli",
+    # coding agents that add new models quickly
+    "sst/opencode", "cline/cline", "Kilo-Org/kilocode", "RooCodeInc/Roo-Code",
+    "continuedev/continue", "charmbracelet/crush",
 ]
 
 # Files that hold an official list of model IDs. New IDs in them are reported.
@@ -41,22 +54,31 @@ SDK_FILES = [
 
 # npm packages: each new version is downloaded and scanned for model IDs.
 NPM_PACKAGES = [
-    "@anthropic-ai/claude-code",
-    "@google/gemini-cli",
-    "@openai/codex",
-    "@anthropic-ai/sdk",
-    "openai",
-    "@google/genai",
-    "@qwen-code/qwen-code",
+    # official CLIs and SDKs
+    "@anthropic-ai/claude-code", "@google/gemini-cli", "@openai/codex",
+    "@anthropic-ai/sdk", "openai", "@google/genai", "@qwen-code/qwen-code",
+    "@mistralai/mistralai", "groq-sdk", "@github/copilot",
+    # Vercel AI SDK providers: each lists the model IDs of one provider
+    "@ai-sdk/openai", "@ai-sdk/anthropic", "@ai-sdk/google", "@ai-sdk/google-vertex",
+    "@ai-sdk/xai", "@ai-sdk/mistral", "@ai-sdk/deepseek", "@ai-sdk/moonshotai",
+    "@ai-sdk/alibaba", "@ai-sdk/amazon-bedrock", "@ai-sdk/togetherai", "@ai-sdk/fireworks",
+    "@ai-sdk/groq", "@ai-sdk/cerebras", "@ai-sdk/deepinfra", "@ai-sdk/perplexity",
+    "@ai-sdk/gateway",
+    # coding agents
+    "opencode-ai", "@kilocode/cli", "cline",
 ]
 
 # Words (regular expressions) that make a pull-request title worth reporting.
 MODEL_WORDS = [
     "gpt", "codex", "sora", "claude", "opus", "sonnet", "haiku", "fable", "mythos",
-    "gemini", "gemma", "veo", "imagen", "grok", r"llama[ -]?\d", "muse", "qwen", "qwq",
-    "deepseek", "glm", "kimi", "minimax", "mistral", "magistral", "devstral",
-    "codestral", "nemotron", "phi-", "granite", "olmo", "hunyuan", "ernie", "seed-",
-    "step-", "mimo", "lfm", "command-a", "jamba", "internlm", "intern-s",
+    "gemini", "gemma", "veo", "imagen", "nano.banana", "grok", r"llama[ -]?\d", "muse",
+    "qwen", "qwq", "deepseek", "glm", "kimi", "minimax", "hailuo", "mistral", "magistral",
+    "devstral", "codestral", "pixtral", "ministral", "voxtral", "nemotron", r"phi-?\d",
+    "granite", "olmo", "hunyuan", "ernie", "doubao", "seed-?oss", "seedance", "seedream",
+    r"step-?\d", "mimo", "longcat", "lfm", "command-a", "aya", "jamba", "internlm",
+    r"intern-?s\d", "internvl", "exaone", "hyperclova", "solar", "sarvam", "falcon",
+    "minicpm", "baichuan", "kling", r"wan ?\d", "flux", "ling-", "ring-", "kat-",
+    "reka", "sonar", "nova", "dots", "skywork", "apertus", "smollm", "cogito",
     "new model", "add model", "add support for",
 ]
 
@@ -64,7 +86,11 @@ MODEL_WORDS = [
 MODEL_ID_FAMILIES = [
     "gpt", "o[1-9]", "codex", "sora", "chatgpt", "claude", "gemini", "gemma", "veo",
     "imagen", "grok", "llama", "muse", "qwen", "qwq", "deepseek", "glm", "kimi",
-    "minimax", "mistral", "magistral", "devstral", "codestral", "nemotron", "phi",
+    "minimax", "hailuo", "mistral", "magistral", "devstral", "codestral", "pixtral",
+    "ministral", "voxtral", "nemotron", "phi", "granite", "olmo", "hunyuan", "ernie",
+    "doubao", "seedance", "seedream", "mimo", "longcat", "lfm", "jamba", "internlm",
+    "internvl", "exaone", "hyperclova", "sarvam", "falcon", "minicpm", "baichuan",
+    "kling", "flux", "sonar", "skywork", "apertus", "smollm", "cogito",
 ]
 
 # Telegram and Discord messages carry at most this many items each.

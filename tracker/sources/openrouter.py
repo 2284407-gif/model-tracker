@@ -19,6 +19,12 @@ def _per_million(v):
     return "$%s.%s" % (whole, frac)
 
 
+def _stealth(mid, m):
+    """Cloaked test models: listed under openrouter/ or described as stealth."""
+    text = " ".join(str(m.get(k) or "") for k in ("name", "description")).lower()
+    return mid.startswith("openrouter/") or "stealth" in text or "cloaked" in text
+
+
 def collect(prev):
     data = get_json("https://openrouter.ai/api/v1/models")["data"]
     cur = {}
@@ -41,6 +47,6 @@ def collect(prev):
             "detail": " · ".join(parts),
             "url": "https://openrouter.ai/" + mid,
             "group": "OpenRouter",
-            "title": "New model on OpenRouter",
+            "title": ("Stealth model on OpenRouter" if _stealth(mid, m) else "New model on OpenRouter"),
         }
     return cur
