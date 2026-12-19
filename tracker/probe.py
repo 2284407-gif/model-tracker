@@ -4,6 +4,7 @@ Sends nothing and saves nothing."""
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 from .util import extract_model_ids
@@ -12,66 +13,40 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/140.0 Safari/537.36")
 
 URLS = [
-    # official docs
-    "https://ai.google.dev/gemini-api/docs/models",
-    "https://ai.google.dev/gemini-api/docs/changelog",
-    "https://cloud.google.com/vertex-ai/generative-ai/docs/models",
-    "https://docs.claude.com/en/docs/about-claude/models/overview",
-    "https://platform.openai.com/docs/models",
-    "https://docs.x.ai/docs/models",
-    "https://docs.mistral.ai/getting-started/models/models_overview/",
-    "https://api-docs.deepseek.com/quick_start/pricing",
-    "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
-    "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure",
-    "https://console.groq.com/docs/models",
-    "https://inference-docs.cerebras.ai/models/overview",
-    "https://docs.perplexity.ai/getting-started/models",
-    "https://docs.cohere.com/docs/models",
-    # Chinese platforms
-    "https://help.aliyun.com/zh/model-studio/models",
-    "https://help.aliyun.com/zh/model-studio/newly-released-models",
-    "https://www.volcengine.com/docs/82379/1330310",
-    "https://docs.bigmodel.cn/cn/guide/start/model-overview",
-    "https://open.bigmodel.cn/pricing",
-    "https://platform.moonshot.cn/docs/pricing/chat",
-    "https://platform.minimaxi.com/document/Models",
-    "https://platform.stepfun.com/docs/llm/modeloverview",
-    "https://cloud.tencent.com/document/product/1729/104753",
-    "https://cloud.baidu.com/doc/qianfan-docs/s/7m95lyy43",
-    "https://siliconflow.cn/models",
-    # public model catalogs
-    "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "https://ai-gateway.vercel.sh/v1/models",
-    "https://router.huggingface.co/v1/models",
-    "https://api.deepinfra.com/models/list",
-    "https://llm.chutes.ai/v1/models",
-    "https://api.novita.ai/v3/openai/models",
-    "https://models.github.ai/catalog/models",
-    "https://integrate.api.nvidia.com/v1/models",
-    "https://api.sambanova.ai/v1/models",
-    "https://api.featherless.ai/v1/models",
-    "https://ollama.com/search?o=newest",
-    # leaderboards
-    "https://artificialanalysis.ai/leaderboards/models",
-    "https://artificialanalysis.ai/text-to-image/arena",
-    "https://www.designarena.ai/",
-    "https://www.designarena.ai/leaderboard",
-    "https://yupp.ai/leaderboard",
-    "https://lmarena.ai/?mode=direct&chat-modality=image",
-    "https://lmarena.ai/?mode=direct&chat-modality=video",
-    "https://lmarena.ai/?mode=direct&chat-modality=search",
-    # desktop app update feeds
-    "https://persistent.oaistatic.com/sidekick/public/sparkle_public_appcast.xml",
-    "https://claude.ai/download",
-    "https://www.cursor.com/api/download?platform=linux-x64&releaseTrack=stable",
-    "https://antigravity.google/download",
-    "https://windsurf-stable.codeium.com/api/update/linux-x64/stable/latest",
-    "https://www.trae.ai/download",
-    "https://kiro.dev/downloads/",
-    "https://open-vsx.org/api/anthropic/claude-code/latest",
-    "https://open-vsx.org/api/google/geminicodeassist/latest",
-    "https://open-vsx.org/api/openai/chatgpt/latest",
+    # official blogs, feeds and release notes
+    "https://openai.com/news/rss.xml",
+    "https://openai.com/news/",
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "https://www.anthropic.com/news",
+    "https://docs.claude.com/en/release-notes/overview",
+    "https://support.claude.com/en/articles/12138966-release-notes",
+    "https://blog.google/technology/ai/rss/",
+    "https://deepmind.google/blog/rss.xml",
+    "https://developers.googleblog.com/feeds/posts/default",
+    "https://x.ai/news",
+    "https://ai.meta.com/blog/",
+    "https://mistral.ai/news",
+    "https://api-docs.deepseek.com/",
+    "https://qwenlm.github.io/blog/index.xml",
+    "https://qwen.ai/research",
+    "https://z.ai/blog",
+    "https://www.moonshot.ai/",
+    "https://www.minimax.io/news",
+    "https://huggingface.co/blog/feed.xml",
+    "https://github.com/anthropics/claude-code/releases.atom",
+    "https://github.com/openai/codex/releases.atom",
+    "https://github.com/google-gemini/gemini-cli/releases.atom",
+    "https://seed.bytedance.com/en/blog",
+    "https://www.perplexity.ai/changelog",
+    "https://cursor.com/changelog",
 ]
+
+WEB_APPS = ["https://chatgpt.com/", "https://claude.ai/", "https://claude.ai/login",
+            "https://gemini.google.com/app", "https://aistudio.google.com/", "https://grok.com/",
+            "https://chat.qwen.ai/", "https://www.kimi.com/", "https://chat.deepseek.com/",
+            "https://www.meta.ai/", "https://www.perplexity.ai/", "https://chat.mistral.ai/chat",
+            "https://chat.z.ai/", "https://copilot.microsoft.com/", "https://agent.minimax.io/",
+            "https://www.doubao.com/chat/", "https://yuanbao.tencent.com/"]
 
 EXTENSIONS = ["GitHub.copilot-chat", "anthropic.claude-code", "Google.geminicodeassist",
               "openai.chatgpt", "saoudrizwan.claude-dev", "kilocode.Kilo-Code",
@@ -118,6 +93,37 @@ def probe_urls(urls):
             print("  head:", re.sub(r"\s+", " ", body[:200]))
 
 
+def probe_web_apps():
+    for url in WEB_APPS:
+        try:
+            st, ct, raw = fetch(url)
+        except Exception as e:
+            print("\n### APP %s -> ERROR %s" % (url, str(e)[:120]))
+            continue
+        body = raw.decode("utf-8", "replace")
+        srcs = re.findall(r'<script[^>]+src="([^"]+)"', body)
+        srcs += re.findall(r'<link[^>]+rel="modulepreload"[^>]+href="([^"]+)"', body)
+        srcs = list(dict.fromkeys(srcs))
+        print("\n### APP %s -> %s, %d bytes, %d scripts" % (url, st, len(body), len(srcs)))
+        print("  scripts:", srcs[:6])
+        total, dm, ids, refs = 0, 0, set(), set()
+        for src in srcs[:25]:
+            full = urllib.parse.urljoin(url, src)
+            try:
+                _, _, js = fetch(full)
+            except Exception as e:
+                print("  ! %s %s" % (full[:90], str(e)[:60]))
+                continue
+            t = js.decode("utf-8", "replace")
+            total += len(t)
+            dm += len(re.findall(r'defaultMessage:"', t))
+            ids |= extract_model_ids(t, mode="text")
+            refs |= set(re.findall(r'["\'(]((?:/|\./)?(?:assets|_next/static/chunks|static/js|cdn)[^"\'()]*?\.js)["\')]', t))
+        print("  js %d KB, defaultMessage %d, ids %d %s" % (total // 1024, dm, len(ids), sorted(ids)[:15]))
+        print("  chunk refs inside js:", len(refs), list(refs)[:4])
+        print("  head:", re.sub(r"\s+", " ", body[:160]))
+
+
 def probe_marketplace():
     body = {"filters": [{"criteria": [{"filterType": 7, "value": e} for e in EXTENSIONS]}],
             "flags": 0x1 | 0x2 | 0x10 | 0x200}
@@ -143,4 +149,4 @@ if __name__ == "__main__":
         probe_urls(sys.argv[1:])
     else:
         probe_urls(URLS)
-        probe_marketplace()
+        probe_web_apps()
