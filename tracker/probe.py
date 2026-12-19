@@ -144,9 +144,27 @@ def probe_marketplace():
                                  v["version"], v.get("lastUpdated")), files[:1])
 
 
+def probe_gcp():
+    import os
+    from .sources import gcp_billing as g
+    key = os.environ.get("GOOGLE_CLOUD_API_KEY")
+    if not key:
+        print("no GOOGLE_CLOUD_API_KEY")
+        return
+    svcs = [x for x in g._pages("services", key, "services")
+            if (x.get("displayName") or "").lower() in g.WANTED]
+    for svc in svcs:
+        skus = g._pages(svc["name"] + "/skus", key, "skus")
+        print("\n### GCP %s: %d skus" % (svc["displayName"], len(skus)))
+        hits = [k for k in skus if re.search(r"(?i)helium|gemini 3\.8 flash|gemini-3\.8-flash",
+                                             k.get("description", ""))]
+        for k in hits[:70]:
+            print("  %-95s | %s | %s" % (k["description"][:95], g._price(k),
+                                         (k.get("category") or {}).get("resourceGroup", "")))
+
+
 if __name__ == "__main__":
     if sys.argv[1:]:
         probe_urls(sys.argv[1:])
     else:
-        probe_urls(URLS)
-        probe_web_apps()
+        probe_gcp()
