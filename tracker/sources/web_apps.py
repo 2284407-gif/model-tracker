@@ -24,6 +24,13 @@ _CHUNK = re.compile(r'["\'(]((?:\./|/)?(?:assets|static/js|_next/static/chunks)/
 # interface text: 3 to 12 words, starts with a capital letter, plain letters
 _TEXT = re.compile(r'["\'`]([A-Z][a-z\'’]+(?: [A-Za-z][A-Za-z\'’-]*){2,11}[.!?…]?)["\'`]')
 _SKIP_TEXT = re.compile(r"(?i)lorem|copyright|all rights reserved|cookie|javascript|"
+                        # developer messages, not interface text
+                        r"stylesheet|template|config|component|callback|promise|undefined|"
+                        r"\bnull\b|instance|invalid|expected|deprecated|polyfill|render|element|"
+                        r"\bnode\b|module|payload|schema|handler|listener|iframe|\bdom\b|script|"
+                        r"function|argument|parameter|property|attribute|initiali|seriali|"
+                        r"\bparse|provider|\bhook\b|\bref\b|\bobject\b|\barray\b|boolean|"
+                        r"must be|should be|not supported|not implemented|not found|"
                         r"(?:^| )(?:the|of|and|to|a|in)(?: |$)(?:the|of|and|to|a|in)(?: |$)")
 
 
