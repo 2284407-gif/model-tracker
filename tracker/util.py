@@ -58,7 +58,8 @@ _NOISE = re.compile(
     r"(^gpt-?tokenizer)|(^phi-?node)|(^gemini-cli)|(^codex-(cli|app|exec|linux|mcp|api))|"
     r"(^claude-(code|desktop|ai-|team|export|prompt))|"
     r"(-(models|series|limits|price|pricing|family|overview|docs|guide|card|changelog|notes|changes|updates?|migration|deprecations?|announcement)$)|"
-    r"(-and-)",
+    r"(-and-)|(^ring-)|(^step-(forward|backward|back|over|into|out|in|up|down|by)\b)|"
+    r"(^command-(?!a\b|a-|r\b|r-|r7b))",
     re.IGNORECASE,
 )
 # Words that make a dash-segment look like a model tier or codename.
@@ -83,6 +84,9 @@ def _model_like(suffix, binary=False):
         return False
     if binary:
         return all(s in _TIER or _SEG_BIN.match(s) for s in segs)
+    words = [s for s in segs if s not in _TIER and not _SEG_OK.match(s)]
+    if len(words) >= 3 and len(words) == len(segs) - 1 and not re.search(r"\d+(\.\d+)?[bm]$|\d{4}", suffix):
+        return False  # "codex-selected-capability-root-v1": a code name, not a model
     return any(s in _TIER or _SEG_OK.match(s) for s in segs)
 
 
@@ -188,7 +192,7 @@ COMPANIES = [
     ("LG AI", "#a50034", r"exaone|lgai"),
     ("Perplexity", "#20808d", r"sonar|perplexity"),
     ("Black Forest Labs", "#6b7280", r"\bflux|black-forest"),
-    ("Kuaishou", "#ff4906", r"kling|kwai"),
+    ("Kuaishou", "#ff4906", r"kling|kwai|\bkat-"),
 ]
 
 

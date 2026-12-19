@@ -91,7 +91,7 @@ MODEL_ID_FAMILIES = [
     "doubao", "seedance", "seedream", "mimo", "longcat", "lfm", "jamba", "internlm",
     "internvl", "exaone", "hyperclova", "sarvam", "falcon", "minicpm", "baichuan",
     "kling", "flux", "sonar", "skywork", "apertus", "smollm", "cogito",
-    "wan", "nova", "step", "ling", "ring", "aya", "command", "molmo", "lyria", "seed",
+    "wan", "nova", "step", "ling", "aya", "command", "molmo", "lyria", "seed",
     "solar", "reka", "trinity", "kat",
 ]
 
@@ -169,4 +169,4 @@ VSCODE_EXTENSIONS = [
 ]
 
 # Desktop apps: each new version is downloaded and scanned (see sources/apps.py).
-DESKTOP_APPS = ["cursor", "windsurf", "antigravity", "kiro", "chatgpt-mac"]
+DESKTOP_APPS = ["cursor", "windsurf", "antigravity", "chatgpt-mac"]  # Kiro: no Linux build link yet
