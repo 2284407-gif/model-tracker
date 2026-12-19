@@ -7,7 +7,7 @@ from ..util import extract_model_ids, get_json, github_headers
 NAME = "github_prs"
 
 _WORDS = re.compile(
-    r"(?<![a-z0-9])(%s)" % "|".join(re.escape(w) for w in config.MODEL_WORDS),
+    r"(?<![a-z0-9])(%s)" % "|".join(config.MODEL_WORDS),
     re.IGNORECASE,
 )
 

@@ -50,10 +50,10 @@ NPM_PACKAGES = [
     "@qwen-code/qwen-code",
 ]
 
-# Words that make a pull-request title worth reporting.
+# Words (regular expressions) that make a pull-request title worth reporting.
 MODEL_WORDS = [
     "gpt", "codex", "sora", "claude", "opus", "sonnet", "haiku", "fable", "mythos",
-    "gemini", "gemma", "veo", "imagen", "grok", "llama", "muse", "qwen", "qwq",
+    "gemini", "gemma", "veo", "imagen", "grok", r"llama[ -]?\d", "muse", "qwen", "qwq",
     "deepseek", "glm", "kimi", "minimax", "mistral", "magistral", "devstral",
     "codestral", "nemotron", "phi-", "granite", "olmo", "hunyuan", "ernie", "seed-",
     "step-", "mimo", "lfm", "command-a", "jamba", "internlm", "intern-s",
