@@ -18,6 +18,8 @@
 | 网页 | 29 个公开页面：OpenAI、Claude、Gemini、Vertex、xAI、Mistral、DeepSeek、Azure、Groq、Cerebras、Perplexity 的模型和价格文档，阿里百炼、智谱、Kimi、MiniMax、百度千帆、硅基流动，Ollama 模型库，Artificial Analysis、Design Arena、Yupp 排行榜，Antigravity 下载页。页面上第一次出现某个模型名就推 | `tracker/sources/web_pages.py` |
 | 模型目录 | LiteLLM 价格表、Vercel AI Gateway、Hugging Face 推理平台、DeepInfra、Chutes、Novita、NVIDIA NIM、SambaNova、Featherless 的公开模型列表 | `tracker/sources/catalogs.py` |
 | 客户端和插件 | Cursor、Windsurf、Antigravity、Kiro、ChatGPT Mac 版，以及 Claude Code、Codex、Copilot、Gemini Code Assist、Cline、Kilo、通义灵码、MarsCode、Amazon Q、腾讯云 CodeBuddy、Qwen Code 的 VS Code 插件。每出新版就下载下来扫一遍模型名 | `tracker/sources/apps.py` |
+| 网页版前端代码 | ChatGPT、Gemini、AI Studio、Grok、Copilot、智谱 Z.ai、Kimi、MiniMax、豆包、元宝的网页代码。每次上线新版本，只下载新文件，找新出现的模型名和新的英文界面文字（新功能还没打开前，按钮和提示文字往往已经在代码里了） | `tracker/sources/web_apps.py` |
+| 官方博客和更新日志 | OpenAI、ChatGPT 更新日志、Anthropic、Claude 更新日志、Google AI、DeepMind、Google 开发者博客、xAI、Mistral、DeepSeek、Qwen、MiniMax、字节 Seed、Hugging Face，Claude Code、Codex、Gemini CLI 的版本发布，Cursor 更新日志 | `tracker/sources/news.py` |
 
 需要你自己的 key 的（填了哪家查哪家，没填自动跳过）：
 

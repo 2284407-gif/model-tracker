@@ -18,7 +18,7 @@ from . import config, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
-           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "apps"]
+           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "apps"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
@@ -32,9 +32,9 @@ def _timeout(signum, frame):
     raise TimeoutError("source took too long")
 # Sources that report bare model IDs: an ID already seen in any of them is not
 # reported again (the same model shows up in several SDKs and packages).
-ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev", "apis", "web_pages", "catalogs", "apps"}
+ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev", "apis", "web_pages", "catalogs", "apps", "web_apps"}
 # A new model can add dozens of price lines at once, so these get a higher limit.
-FLOOD_LIMITS = {"gcp_billing": 600, "modelsdev": 300, "catalogs": 300}
+FLOOD_LIMITS = {"gcp_billing": 600, "modelsdev": 300, "catalogs": 300, "web_apps": 400}
 
 SOURCE_LABEL = {
     "arena": "LMArena",
@@ -49,6 +49,8 @@ SOURCE_LABEL = {
     "web_pages": "web page",
     "catalogs": "model catalogue",
     "apps": "app download",
+    "web_apps": "web app code",
+    "news": "official blog",
 }
 
 
@@ -164,6 +166,8 @@ def main(argv=None):
 
         if prev is None:
             print("  first run: saved %d items as baseline, no alerts" % len(cur))
+            shown = [v["name"] for v in cur.values() if not v.get("silent")]
+            print("  sample:", shown[:: max(1, len(shown) // 15)][:15])
             merged = cur
             if name in ID_SOURCES:
                 seen |= {v["id"] for v in cur.values() if not v.get("silent")}

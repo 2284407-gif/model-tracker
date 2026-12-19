@@ -73,7 +73,7 @@ magnesium aluminum silicon phosphorus sulfur chlorine argon potassium calcium
 titanium iron cobalt nickel copper zinc gallium krypton silver tin iodine xenon
 platinum gold mercury lead radon uranium
 """.split())
-_SEG_OK = re.compile(r"^(\d+(\.\d+)*[a-z]{0,3}|v\d+(\.\d+)*|[a-z]\d+[a-z]?|r\d+)$")
+_SEG_OK = re.compile(r"^(\d+(\.\d+)*[a-z]{0,2}|v\d+(\.\d+)*|[a-z]\d+[a-z]?|r\d+)$")
 # Inside compiled programs strings run together, so every segment must be clean.
 _SEG_BIN = re.compile(r"^(\d+(\.\d+)*[a-z]{0,2}|[avrk]\d+(\.\d+)?[a-z]?|\d{6,8})$")
 

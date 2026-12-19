@@ -170,3 +170,41 @@ VSCODE_EXTENSIONS = [
 
 # Desktop apps: each new version is downloaded and scanned (see sources/apps.py).
 DESKTOP_APPS = ["cursor", "windsurf", "antigravity", "chatgpt-mac"]  # Kiro: no Linux build link yet
+
+# Web apps whose browser code is scanned on every deploy: (label, page, follow
+# chunk references inside the scripts one level deeper).
+WEB_APPS = [
+    ("ChatGPT", "https://chatgpt.com/", False),
+    ("Gemini", "https://gemini.google.com/app", False),
+    ("Google AI Studio", "https://aistudio.google.com/", False),
+    ("Grok", "https://grok.com/", False),
+    ("Microsoft Copilot", "https://copilot.microsoft.com/", False),
+    ("Z.ai GLM", "https://chat.z.ai/", True),
+    ("Kimi", "https://www.kimi.com/", True),
+    ("MiniMax Agent", "https://agent.minimax.io/", False),
+    ("Doubao", "https://www.doubao.com/chat/", False),
+    ("Yuanbao Tencent", "https://yuanbao.tencent.com/", False),
+]
+
+# Official blogs, release notes and changelogs: (label, url, kind, link pattern).
+NEWS = [
+    ("OpenAI news", "https://openai.com/news/rss.xml", "feed", ""),
+    ("ChatGPT release notes", "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "headings", ""),
+    ("Anthropic news", "https://www.anthropic.com/news", "links", r"^/news/[\w-]+/?$"),
+    ("Claude API release notes", "https://docs.claude.com/en/release-notes/overview", "headings", ""),
+    ("Claude app release notes", "https://support.claude.com/en/articles/12138966-release-notes", "headings", ""),
+    ("Google AI blog", "https://blog.google/technology/ai/rss/", "feed", ""),
+    ("Google DeepMind blog", "https://deepmind.google/blog/rss.xml", "feed", ""),
+    ("Google Developers blog", "https://developers.googleblog.com/feeds/posts/default", "feed", ""),
+    ("xAI news", "https://x.ai/news", "links", r"^/news/[\w-]+/?$"),
+    ("Mistral news", "https://mistral.ai/news", "links", r"^/news/[\w-]+/?$"),
+    ("DeepSeek news", "https://api-docs.deepseek.com/", "links", r"/news/news\d+"),
+    ("Qwen blog", "https://qwenlm.github.io/blog/index.xml", "feed", ""),
+    ("MiniMax news", "https://www.minimax.io/news", "links", r"^/news/[\w-]+/?$"),
+    ("ByteDance Seed blog", "https://seed.bytedance.com/en/blog", "links", r"/blog/[\w-]+"),
+    ("Hugging Face blog", "https://huggingface.co/blog/feed.xml", "feed", ""),
+    ("Claude Code releases", "https://github.com/anthropics/claude-code/releases.atom", "feed", ""),
+    ("Codex releases", "https://github.com/openai/codex/releases.atom", "feed", ""),
+    ("Gemini CLI releases", "https://github.com/google-gemini/gemini-cli/releases.atom", "feed", ""),
+    ("Cursor changelog", "https://cursor.com/changelog", "links", r"^/changelog/[\w.-]+/?$"),
+]
