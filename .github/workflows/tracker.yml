@@ -89,13 +89,19 @@ jobs:
             | xargs -r -n1 gh cache delete -R "$GITHUB_REPOSITORY" || true
 
       # GitHub's own timer often starts late or skips runs, so each run also
-      # starts the next one about 4 minutes after it finishes. Only one run can
-      # wait in the queue (see concurrency), so this never piles up. To pause the
-      # relay, set the repository variable RELAY to "off".
+      # starts the next one about 4 minutes after it finishes, unless a run is
+      # already waiting. To pause the relay, set the repository variable RELAY to "off".
       - name: Start the next run
-        if: always() && github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && vars.RELAY != 'off'
+        if: always() && vars.RELAY != 'off'
         env:
           GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event.inputs.mode }}
         run: |
-          sleep 240
-          gh workflow run tracker.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=run
+          if [ -z "$MODE" ] || [ "$MODE" = run ]; then sleep 240; fi
+          waiting=$(gh run list -R "$GITHUB_REPOSITORY" -w tracker.yml -L 20 --json status \
+            --jq '[.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested")] | length')
+          if [ "$waiting" = "0" ]; then
+            gh workflow run tracker.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=run
+          else
+            echo "a run is already waiting, not starting another"
+          fi
