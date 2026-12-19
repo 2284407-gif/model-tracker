@@ -2,18 +2,19 @@ name: tracker
 
 on:
   schedule:
-    # Every 30 minutes (UTC). GitHub may start scheduled runs a few minutes late.
-    - cron: "*/30 * * * *"
+    # Every 5 minutes (UTC), the shortest interval GitHub allows. Busy hours can delay runs.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = normal check, test = send one sample alert"
+        description: "run = normal check, test = send one sample alert, probe = inspect sites"
         type: choice
-        options: [run, test]
+        options: [run, test, probe]
         default: run
 
 permissions:
-  contents: write
+  contents: read
+  actions: write   # to prune old state caches
 
 concurrency:
   group: tracker
@@ -33,32 +34,55 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # The record of what has been seen lives in a private Actions cache, not in
+      # the repository, so it stays hidden even if the repository is public.
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: tracker-state-${{ github.run_id }}
+          restore-keys: tracker-state-
+
       - name: Check sources
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ github.token }}
+          GOOGLE_CLOUD_API_KEY: ${{ secrets.GOOGLE_CLOUD_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODELS_URL: ${{ vars.XAI_MODELS_URL }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+          FIREWORKS_API_KEY: ${{ secrets.FIREWORKS_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
         run: |
-          if [ "${{ github.event.inputs.mode }}" = "test" ]; then
-            python -m tracker.run --test
-          else
-            python -m tracker.run
-          fi
+          case "${{ github.event.inputs.mode }}" in
+            test)  python -m tracker.run --test ;;
+            probe) python -m tracker.probe ;;
+            *)     python -m tracker.run ;;
+          esac
 
       - name: Save state
-        if: github.event.inputs.mode != 'test'
+        if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe'
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: tracker-state-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Prune old state caches
+        if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "model-tracker-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state
-          if git diff --cached --quiet; then
-            echo "no state change"
-            exit 0
-          fi
-          git commit -q -m "state: update $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do
-            git pull -q --rebase && git push -q && exit 0
-            sleep 5
-          done
-          exit 1
+          gh cache list -R "$GITHUB_REPOSITORY" --key tracker-state- --limit 100 \
+            --sort created_at --order desc --json id --jq '.[5:][].id' \
+            | xargs -r -n1 gh cache delete -R "$GITHUB_REPOSITORY" || true

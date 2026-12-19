@@ -15,18 +15,23 @@ import traceback
 from . import config, notify
 from .util import company_of, fmt_et
 
-SOURCES = ["openrouter", "modelsdev", "huggingface", "github_prs", "sdk_files", "npm_packages"]
+SOURCES = ["openrouter", "modelsdev", "apis", "gcp_billing", "huggingface", "github_prs",
+           "sdk_files", "npm_packages"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
 FAIL_ALERT_AFTER = 6
 # Sources that report bare model IDs: an ID already seen in any of them is not
 # reported again (the same model shows up in several SDKs and packages).
-ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev"}
+ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev", "apis"}
+# A new model can add dozens of price lines at once, so these get a higher limit.
+FLOOD_LIMITS = {"gcp_billing": 600, "modelsdev": 300}
 
 SOURCE_LABEL = {
     "openrouter": "OpenRouter API",
     "modelsdev": "models.dev",
+    "apis": "official API",
+    "gcp_billing": "Google Cloud Billing",
     "huggingface": "Hugging Face",
     "github_prs": "GitHub PRs",
     "sdk_files": "SDK source",
@@ -159,7 +164,7 @@ def main(argv=None):
                 new = fresh
                 seen |= ids
             print("  %d items, %d new" % (len(cur), len(new)))
-            if len(new) > config.FLOOD_LIMIT:
+            if len(new) > FLOOD_LIMITS.get(name, config.FLOOD_LIMIT):
                 print("  flood guard: %d new items, re-baselining quietly" % len(new))
                 deliver({"headline": "%s changed a lot (%d new items)" % (name, len(new)),
                          "company": "Tracker", "color": "#f0b232",
