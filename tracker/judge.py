@@ -26,13 +26,21 @@ Decide:
   a stealth/anonymous model, a new Arena checkpoint, a price list or feature for something not
   announced yet, a real launch from a lab today.
 - "look": might matter but is weak or unclear.
-- "skip": junk. Community fine-tunes, merges or quantizations; a model released weeks ago
+  A model you do not recognise from a known lab (OpenAI, Google, Anthropic, Meta, xAI, DeepSeek,
+  Qwen, Moonshot, Zhipu, MiniMax, Mistral and so on) on OpenRouter, an official API or an Arena
+  is "post": new names are the whole point of this account.
+- "skip": junk. IDs with a random-looking short suffix (o7-2z, gpt-5-x9); a bare family plus
+  generation number for a generation that already exists (gemini-2, gpt-4) which is usually a
+  placeholder in code. Community fine-tunes, merges or quantizations; a model released weeks ago
   showing up in one more app or catalogue; a renamed or speed variant of a known model;
   bug-fix, performance or test pull requests; developer, error or CSS strings; placeholders,
   random strings, docs pages.
 
 Reply with JSON only:
 {{"verdict": "post|look|skip", "reason": "one short sentence in Simplified Chinese, at most 30 characters, saying what it is and why"}}"""
+
+
+_SEARCH = [True]  # turned off for the run once the search quota is used up
 
 
 def judge(alert, today):
@@ -44,9 +52,11 @@ def judge(alert, today):
     if alert.get("subline"):
         items = alert["subline"] + "\n" + items
     prompt = _PROMPT.format(today=today, source=alert["source"], title=alert["headline"], items=items)
-    tries = [(m, search) for search in (True, False)
+    tries = [(m, search) for search in ((True, False) if _SEARCH[0] else (False,))
              for m in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest")]
     for model, search in tries:
+        if search and not _SEARCH[0]:
+            continue
         cfg = {"contents": [{"parts": [{"text": prompt if search else prompt.replace(
             "Use Google Search to check", "From what you know, judge")}]}],
                "generationConfig": {"temperature": 0.1}}
@@ -72,6 +82,8 @@ def judge(alert, today):
                     why = json.loads(e.read()).get("error", {}).get("message", "")
                 except Exception:
                     pass
+            if search and "quota" in why.lower():
+                _SEARCH[0] = False
             print("  ! judge with %s%s failed: %s %s" % (model, " + search" if search else "",
                                                        str(e)[:60], why[:160]))
     return None
