@@ -15,6 +15,9 @@
 | GitHub PR | 30 多个仓库：transformers、vLLM、llama.cpp、SGLang、MLX、ComfyUI 等推理框架，models.dev、LiteLLM，各家官方 SDK 和 CLI，Cline、Kilo、Roo、OpenCode 等编程工具。只推标题里“新增/支持某模型”的 PR | `tracker/sources/github_prs.py` |
 | SDK 源码 | OpenAI、Anthropic、Google 官方 SDK 里的模型名列表 | `tracker/sources/sdk_files.py` |
 | npm | 30 个安装包：Claude Code、Codex、Gemini CLI、Qwen Code、GitHub Copilot CLI、OpenCode、Kilo、Cline，以及 Vercel AI SDK 里各家平台的包。每出新版就下载下来扫一遍模型名 | `tracker/sources/npm_packages.py` |
+| 网页 | 29 个公开页面：OpenAI、Claude、Gemini、Vertex、xAI、Mistral、DeepSeek、Azure、Groq、Cerebras、Perplexity 的模型和价格文档，阿里百炼、智谱、Kimi、MiniMax、百度千帆、硅基流动，Ollama 模型库，Artificial Analysis、Design Arena、Yupp 排行榜，Antigravity 下载页。页面上第一次出现某个模型名就推 | `tracker/sources/web_pages.py` |
+| 模型目录 | LiteLLM 价格表、Vercel AI Gateway、Hugging Face 推理平台、DeepInfra、Chutes、Novita、NVIDIA NIM、SambaNova、Featherless 的公开模型列表 | `tracker/sources/catalogs.py` |
+| 客户端和插件 | Cursor、Windsurf、Antigravity、Kiro、ChatGPT Mac 版，以及 Claude Code、Codex、Copilot、Gemini Code Assist、Cline、Kilo、通义灵码、MarsCode、Amazon Q、腾讯云 CodeBuddy、Qwen Code 的 VS Code 插件。每出新版就下载下来扫一遍模型名 | `tracker/sources/apps.py` |
 
 需要你自己的 key 的（填了哪家查哪家，没填自动跳过）：
 
@@ -68,3 +71,7 @@ python -m tracker.run --test --dry # 只生成一张测试卡片
 ## 发帖提醒
 
 代码里出现名字不等于已经发布。发帖写 spotted in code、showed up in 这类说法。
+
+## 改了规则以后
+
+改了 `tracker/config.py` 里的名单或者匹配规则，记得把 `RULES_VERSION` 加 1。下一次运行会把所有来源静默重新存底，不会把旧东西当新的推送。

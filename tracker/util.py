@@ -10,6 +10,8 @@ from zoneinfo import ZoneInfo
 from . import config
 
 UA = "model-tracker/1.0"
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/140.0 Safari/537.36")
 ET = ZoneInfo("America/New_York")
 
 
@@ -45,7 +47,7 @@ def github_headers():
 
 
 _ID_RE = re.compile(
-    r"(?<![A-Za-z0-9_./-])((?:%s)(?:\d+(?:\.\d+)?)?)-([a-z0-9][a-z0-9.\-]{0,48}[a-z0-9])(?![A-Za-z0-9_/])"
+    r"(?<![A-Za-z0-9_./-])((?:%s)(?:\d+(?:\.\d+)?)?)-([a-z0-9](?:[a-z0-9.\-]{0,48}[a-z0-9])?)(?![A-Za-z0-9_/])"
     % "|".join(config.MODEL_ID_FAMILIES),
     re.IGNORECASE,
 )
@@ -54,7 +56,9 @@ _NOISE = re.compile(
     r"(\.(js|ts|json|md|py|png|svg|txt|css|html|map|mjs|cjs|rs|gz|zip|exe)$)|"
     r"(-(test|tests|mock|example|placeholder|foo|bar|key|keys|server|client|error)$)|"
     r"(^gpt-?tokenizer)|(^phi-?node)|(^gemini-cli)|(^codex-(cli|app|exec|linux|mcp|api))|"
-    r"(^claude-(code|desktop|ai-|team|export|prompt))",
+    r"(^claude-(code|desktop|ai-|team|export|prompt))|"
+    r"(-(models|series|limits|price|pricing|family|overview|docs|guide|card|changelog|notes|changes|updates?|migration|deprecations?|announcement)$)|"
+    r"(-and-)",
     re.IGNORECASE,
 )
 # Words that make a dash-segment look like a model tier or codename.

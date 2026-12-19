@@ -16,16 +16,16 @@ from . import config, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
-           "github_prs", "sdk_files", "npm_packages"]
+           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "apps"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
 FAIL_ALERT_AFTER = 6
 # Sources that report bare model IDs: an ID already seen in any of them is not
 # reported again (the same model shows up in several SDKs and packages).
-ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev", "apis"}
+ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev", "apis", "web_pages", "catalogs", "apps"}
 # A new model can add dozens of price lines at once, so these get a higher limit.
-FLOOD_LIMITS = {"gcp_billing": 600, "modelsdev": 300}
+FLOOD_LIMITS = {"gcp_billing": 600, "modelsdev": 300, "catalogs": 300}
 
 SOURCE_LABEL = {
     "arena": "LMArena",
@@ -37,6 +37,9 @@ SOURCE_LABEL = {
     "github_prs": "GitHub PRs",
     "sdk_files": "SDK source",
     "npm_packages": "npm",
+    "web_pages": "web page",
+    "catalogs": "model catalogue",
+    "apps": "app download",
 }
 
 
@@ -119,6 +122,10 @@ def main(argv=None):
         return 0
 
     only = [s for s in a.only.split(",") if s] or SOURCES
+    # After a change to the watch lists or matching rules, re-baseline quietly once.
+    quiet = load("_rules") != config.RULES_VERSION
+    if quiet:
+        print("rules changed: this run records everything without alerts")
     health = load("_health") or {}
     seen = set(load("_seen_ids") or [])
     for name in only:
@@ -165,7 +172,10 @@ def main(argv=None):
                 new = fresh
                 seen |= ids
             print("  %d items, %d new" % (len(cur), len(new)))
-            if len(new) > FLOOD_LIMITS.get(name, config.FLOOD_LIMIT):
+            if quiet:
+                for it in new[:30]:
+                    print("   quiet:", it["name"], "|", it.get("detail", ""))
+            elif len(new) > FLOOD_LIMITS.get(name, config.FLOOD_LIMIT):
                 print("  flood guard: %d new items, re-baselining quietly" % len(new))
                 deliver({"headline": "%s changed a lot (%d new items)" % (name, len(new)),
                          "company": "Tracker", "color": "#f0b232",
@@ -183,6 +193,8 @@ def main(argv=None):
     if not a.dry:
         save("_health", health)
         save("_seen_ids", sorted(seen))
+        if not a.only:
+            save("_rules", config.RULES_VERSION)
     return 0
 
 

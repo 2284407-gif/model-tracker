@@ -91,6 +91,8 @@ MODEL_ID_FAMILIES = [
     "doubao", "seedance", "seedream", "mimo", "longcat", "lfm", "jamba", "internlm",
     "internvl", "exaone", "hyperclova", "sarvam", "falcon", "minicpm", "baichuan",
     "kling", "flux", "sonar", "skywork", "apertus", "smollm", "cogito",
+    "wan", "nova", "step", "ling", "ring", "aya", "command", "molmo", "lyria", "seed",
+    "solar", "reka", "trinity", "kat",
 ]
 
 # Telegram and Discord messages carry at most this many items each.
@@ -100,3 +102,71 @@ MAX_ITEMS_PER_MESSAGE = 12
 FLOOD_LIMIT = 80
 
 BRAND = "Tracker by Anika"
+
+# Bump this whenever the lists or matching rules change in a way that makes old
+# items look new. The next run then re-baselines everything without alerts.
+RULES_VERSION = 2
+
+# Public web pages scanned for model IDs: official model and pricing docs,
+# Chinese platforms, gateways, leaderboards and download pages.
+WEB_PAGES = [
+    # official model lists, pricing and changelogs
+    ("Gemini API docs", "https://ai.google.dev/gemini-api/docs/models"),
+    ("Gemini API changelog", "https://ai.google.dev/gemini-api/docs/changelog"),
+    ("Gemini API pricing", "https://ai.google.dev/gemini-api/docs/pricing"),
+    ("Vertex AI docs", "https://cloud.google.com/vertex-ai/generative-ai/docs/models"),
+    ("Vertex AI pricing", "https://cloud.google.com/vertex-ai/generative-ai/pricing"),
+    ("Claude docs", "https://docs.claude.com/en/docs/about-claude/models/overview"),
+    ("Claude pricing", "https://docs.claude.com/en/docs/about-claude/pricing"),
+    ("OpenAI docs", "https://platform.openai.com/docs/models"),
+    ("OpenAI pricing", "https://platform.openai.com/docs/pricing"),
+    ("OpenAI changelog", "https://platform.openai.com/docs/changelog"),
+    ("xAI docs", "https://docs.x.ai/docs/models"),
+    ("Mistral docs", "https://docs.mistral.ai/getting-started/models/models_overview/"),
+    ("DeepSeek docs", "https://api-docs.deepseek.com/quick_start/pricing"),
+    ("Azure AI Foundry", "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"),
+    ("Groq docs", "https://console.groq.com/docs/models"),
+    ("Cerebras docs", "https://inference-docs.cerebras.ai/models/overview"),
+    ("Perplexity docs", "https://docs.perplexity.ai/getting-started/models"),
+    # Chinese platforms
+    ("Alibaba Model Studio", "https://help.aliyun.com/zh/model-studio/models"),
+    ("Alibaba new models", "https://help.aliyun.com/zh/model-studio/newly-released-models"),
+    ("Zhipu docs", "https://docs.bigmodel.cn/cn/guide/start/model-overview"),
+    ("Moonshot pricing", "https://platform.moonshot.cn/docs/pricing/chat"),
+    ("MiniMax docs", "https://platform.minimaxi.com/document/Models"),
+    ("Baidu Qianfan", "https://cloud.baidu.com/doc/qianfan-docs/s/7m95lyy43"),
+    ("SiliconFlow", "https://siliconflow.cn/models"),
+    # model libraries and leaderboards
+    ("Ollama library", "https://ollama.com/search?o=newest"),
+    ("Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models"),
+    ("Design Arena", "https://www.designarena.ai/leaderboard"),
+    ("Yupp leaderboard", "https://yupp.ai/leaderboard"),
+    # download pages sometimes name models before launch
+    ("Antigravity download page", "https://antigravity.google/download"),
+]
+
+# Public model catalogues (JSON). "curated" ones report every entry; the others
+# also list community fine-tunes, so only known model families are reported.
+CATALOGS = [
+    ("LiteLLM price list", "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json", "litellm", True),
+    ("Vercel AI Gateway", "https://ai-gateway.vercel.sh/v1/models", "openai", True),
+    ("Hugging Face Inference Providers", "https://router.huggingface.co/v1/models", "openai", False),
+    ("DeepInfra", "https://api.deepinfra.com/models/list", "deepinfra", False),
+    ("Chutes", "https://llm.chutes.ai/v1/models", "openai", False),
+    ("Novita", "https://api.novita.ai/v3/openai/models", "openai", False),
+    ("NVIDIA NIM", "https://integrate.api.nvidia.com/v1/models", "openai", False),
+    ("SambaNova", "https://api.sambanova.ai/v1/models", "openai", True),
+    ("Featherless", "https://api.featherless.ai/v1/models", "openai", False),
+]
+
+# VS Code extensions (Marketplace IDs). Each new version is downloaded and scanned.
+VSCODE_EXTENSIONS = [
+    "anthropic.claude-code", "openai.chatgpt", "GitHub.copilot-chat",
+    "Google.geminicodeassist", "saoudrizwan.claude-dev", "kilocode.Kilo-Code",
+    "Alibaba-Cloud.tongyi-lingma", "MarsCode.marscode-extension",
+    "AmazonWebServices.amazon-q-vscode", "Tencent-Cloud.coding-copilot",
+    "qwenlm.qwen-code-vscode-ide-companion",
+]
+
+# Desktop apps: each new version is downloaded and scanned (see sources/apps.py).
+DESKTOP_APPS = ["cursor", "windsurf", "antigravity", "kiro", "chatgpt-mac"]
