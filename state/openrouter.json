@@ -1,0 +1,3826 @@
+{
+"aion-labs/aion-2.0": {
+"detail": "$0.80 in · $1.60 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "aion-labs/aion-2.0",
+"name": "AionLabs: Aion-2.0",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/aion-labs/aion-2.0"
+},
+"aion-labs/aion-3.0": {
+"detail": "$3.00 in · $6.00 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "aion-labs/aion-3.0",
+"name": "AionLabs: Aion-3.0",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/aion-labs/aion-3.0"
+},
+"aion-labs/aion-3.0-mini": {
+"detail": "$0.70 in · $1.40 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "aion-labs/aion-3.0-mini",
+"name": "AionLabs: Aion-3.0-Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/aion-labs/aion-3.0-mini"
+},
+"aion-labs/aion-3.5": {
+"detail": "$3.00 in · $6.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "aion-labs/aion-3.5",
+"name": "AionLabs: Aion 3.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/aion-labs/aion-3.5"
+},
+"aion-labs/aion-3.5-mini": {
+"detail": "$0.70 in · $1.40 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "aion-labs/aion-3.5-mini",
+"name": "AionLabs: Aion 3.5 Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/aion-labs/aion-3.5-mini"
+},
+"aion-labs/aion-rp-llama-3.1-8b": {
+"detail": "$0.80 in · $1.60 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "aion-labs/aion-rp-llama-3.1-8b",
+"name": "AionLabs: Aion-RP 1.0 (8B)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/aion-labs/aion-rp-llama-3.1-8b"
+},
+"amazon/ergo-1.0": {
+"detail": "$0.78 in · $2.34 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "amazon/ergo-1.0",
+"name": "Amazon Ergo",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/amazon/ergo-1.0"
+},
+"amazon/ergo-1.0:batch": {
+"detail": "$0.50 in · $1.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "amazon/ergo-1.0:batch",
+"name": "Amazon Ergo (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/amazon/ergo-1.0:batch"
+},
+"amazon/ergo-1.0:tee": {
+"detail": "$0.85 in · $2.65 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "amazon/ergo-1.0:tee",
+"name": "Amazon Ergo (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/amazon/ergo-1.0:tee"
+},
+"amazon/nova-2-lite-v1": {
+"detail": "$0.33 in · $2.75 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "amazon/nova-2-lite-v1",
+"name": "Amazon: Nova 2 Lite",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/amazon/nova-2-lite-v1"
+},
+"amazon/nova-lite-v1": {
+"detail": "$0.06 in · $0.24 out per 1M · 300K context",
+"group": "OpenRouter",
+"id": "amazon/nova-lite-v1",
+"name": "Amazon: Nova Lite 1.0",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/amazon/nova-lite-v1"
+},
+"amazon/nova-micro-v1": {
+"detail": "$0.035 in · $0.14 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "amazon/nova-micro-v1",
+"name": "Amazon: Nova Micro 1.0",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/amazon/nova-micro-v1"
+},
+"amazon/nova-pro-v1": {
+"detail": "$0.80 in · $3.20 out per 1M · 300K context",
+"group": "OpenRouter",
+"id": "amazon/nova-pro-v1",
+"name": "Amazon: Nova Pro 1.0",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/amazon/nova-pro-v1"
+},
+"anthropic/claude-fable-5": {
+"detail": "$10.00 in · $50.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-fable-5",
+"name": "Anthropic: Claude Fable 5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-fable-5"
+},
+"anthropic/claude-fable-5.1": {
+"detail": "$10.00 in · $50.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-fable-5.1",
+"name": "Anthropic: Claude Fable 5.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-fable-5.1"
+},
+"anthropic/claude-fable-5.1:batch": {
+"detail": "$5.00 in · $25.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-fable-5.1:batch",
+"name": "Anthropic: Claude Fable 5.1 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-fable-5.1:batch"
+},
+"anthropic/claude-fable-5.2": {
+"detail": "$8.00 in · $40.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-fable-5.2",
+"name": "Anthropic: Claude Fable 5.2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-fable-5.2"
+},
+"anthropic/claude-fable-5.2:batch": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-fable-5.2:batch",
+"name": "Anthropic: Claude Fable 5.2 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-fable-5.2:batch"
+},
+"anthropic/claude-fable-5:batch": {
+"detail": "$5.00 in · $25.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-fable-5:batch",
+"name": "Anthropic: Claude Fable 5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-fable-5:batch"
+},
+"anthropic/claude-haiku-4.5": {
+"detail": "$1.00 in · $5.00 out per 1M · 200K context",
+"group": "OpenRouter",
+"id": "anthropic/claude-haiku-4.5",
+"name": "Anthropic: Claude Haiku 4.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-haiku-4.5"
+},
+"anthropic/claude-haiku-4.5:batch": {
+"detail": "$0.50 in · $2.50 out per 1M · 200K context",
+"group": "OpenRouter",
+"id": "anthropic/claude-haiku-4.5:batch",
+"name": "Anthropic: Claude Haiku 4.5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-haiku-4.5:batch"
+},
+"anthropic/claude-haiku-5.5": {
+"detail": "$0.10 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-haiku-5.5",
+"name": "Anthropic: Claude Haiku 5.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-haiku-5.5"
+},
+"anthropic/claude-haiku-5.5:batch": {
+"detail": "$0.05 in · $0.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-haiku-5.5:batch",
+"name": "Anthropic: Claude Haiku 5.5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-haiku-5.5:batch"
+},
+"anthropic/claude-mythos-5": {
+"detail": "$10.00 in · $50.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-mythos-5",
+"name": "Anthropic: Claude Mythos 5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-mythos-5"
+},
+"anthropic/claude-mythos-5.1": {
+"detail": "$10.00 in · $50.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-mythos-5.1",
+"name": "Anthropic: Claude Mythos 5.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-mythos-5.1"
+},
+"anthropic/claude-mythos-5.2": {
+"detail": "$8.00 in · $40.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-mythos-5.2",
+"name": "Anthropic: Claude Mythos 5.2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-mythos-5.2"
+},
+"anthropic/claude-opus-4.1": {
+"detail": "$15.00 in · $75.00 out per 1M · 200K context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.1",
+"name": "Anthropic: Claude Opus 4.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.1"
+},
+"anthropic/claude-opus-4.1:batch": {
+"detail": "$7.50 in · $37.50 out per 1M · 200K context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.1:batch",
+"name": "Anthropic: Claude Opus 4.1 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.1:batch"
+},
+"anthropic/claude-opus-4.5": {
+"detail": "$5.00 in · $25.00 out per 1M · 200K context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.5",
+"name": "Anthropic: Claude Opus 4.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.5"
+},
+"anthropic/claude-opus-4.5:batch": {
+"detail": "$2.50 in · $12.50 out per 1M · 200K context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.5:batch",
+"name": "Anthropic: Claude Opus 4.5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.5:batch"
+},
+"anthropic/claude-opus-4.6": {
+"detail": "$5.00 in · $25.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.6",
+"name": "Anthropic: Claude Opus 4.6",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.6"
+},
+"anthropic/claude-opus-4.6:batch": {
+"detail": "$2.50 in · $12.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.6:batch",
+"name": "Anthropic: Claude Opus 4.6 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.6:batch"
+},
+"anthropic/claude-opus-4.7": {
+"detail": "$5.00 in · $25.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.7",
+"name": "Anthropic: Claude Opus 4.7",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.7"
+},
+"anthropic/claude-opus-4.7:batch": {
+"detail": "$2.50 in · $12.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.7:batch",
+"name": "Anthropic: Claude Opus 4.7 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.7:batch"
+},
+"anthropic/claude-opus-4.8": {
+"detail": "$5.00 in · $25.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.8",
+"name": "Anthropic: Claude Opus 4.8",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.8"
+},
+"anthropic/claude-opus-4.8:batch": {
+"detail": "$2.50 in · $12.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-4.8:batch",
+"name": "Anthropic: Claude Opus 4.8 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-4.8:batch"
+},
+"anthropic/claude-opus-5": {
+"detail": "$5.00 in · $25.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-5",
+"name": "Anthropic: Claude Opus 5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-5"
+},
+"anthropic/claude-opus-5.5": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-5.5",
+"name": "Anthropic: Claude Opus 5.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-5.5"
+},
+"anthropic/claude-opus-5.5:batch": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-5.5:batch",
+"name": "Anthropic: Claude Opus 5.5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-5.5:batch"
+},
+"anthropic/claude-opus-5:batch": {
+"detail": "$2.50 in · $12.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-opus-5:batch",
+"name": "Anthropic: Claude Opus 5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-opus-5:batch"
+},
+"anthropic/claude-sonnet-4.5": {
+"detail": "$3.00 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-sonnet-4.5",
+"name": "Anthropic: Claude Sonnet 4.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-sonnet-4.5"
+},
+"anthropic/claude-sonnet-4.6": {
+"detail": "$3.00 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-sonnet-4.6",
+"name": "Anthropic: Claude Sonnet 4.6",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-sonnet-4.6"
+},
+"anthropic/claude-sonnet-4.6:batch": {
+"detail": "$1.50 in · $7.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-sonnet-4.6:batch",
+"name": "Anthropic: Claude Sonnet 4.6 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-sonnet-4.6:batch"
+},
+"anthropic/claude-sonnet-5": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-sonnet-5",
+"name": "Anthropic: Claude Sonnet 5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-sonnet-5"
+},
+"anthropic/claude-sonnet-5.5": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-sonnet-5.5",
+"name": "Anthropic: Claude Sonnet 5.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
+},
+"anthropic/claude-sonnet-5.5:batch": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-sonnet-5.5:batch",
+"name": "Anthropic: Claude Sonnet 5.5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-sonnet-5.5:batch"
+},
+"anthropic/claude-sonnet-5:batch": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "anthropic/claude-sonnet-5:batch",
+"name": "Anthropic: Claude Sonnet 5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/anthropic/claude-sonnet-5:batch"
+},
+"baidu/ernie-5.5-flash-preview": {
+"detail": "$0.28 in · $1.13 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "baidu/ernie-5.5-flash-preview",
+"name": "Baidu: ERNIE-5.5-Flash-Preview",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
+},
+"baidu/ernie-light-dt-1.0-intl": {
+"detail": "$1.13 in · $3.94 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "baidu/ernie-light-dt-1.0-intl",
+"name": "Baidu: ERNIE-Light-DT-1.0",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/baidu/ernie-light-dt-1.0-intl"
+},
+"bytedance-seed/seed-2-1-turbo": {
+"detail": "$0.50 in · $2.50 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "bytedance-seed/seed-2-1-turbo",
+"name": "ByteDance Seed: Seed 2.1 Turbo",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/bytedance-seed/seed-2-1-turbo"
+},
+"bytedance-seed/seed-2.0-lite": {
+"detail": "$0.25 in · $2.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "bytedance-seed/seed-2.0-lite",
+"name": "ByteDance Seed: Seed-2.0-Lite",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/bytedance-seed/seed-2.0-lite"
+},
+"bytedance-seed/seed-2.0-mini": {
+"detail": "$0.10 in · $0.40 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "bytedance-seed/seed-2.0-mini",
+"name": "ByteDance Seed: Seed-2.0-Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/bytedance-seed/seed-2.0-mini"
+},
+"bytedance/ui-tars-1.5-7b": {
+"detail": "$0.10 in · $0.20 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "bytedance/ui-tars-1.5-7b",
+"name": "ByteDance: UI-TARS 7B ",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/bytedance/ui-tars-1.5-7b"
+},
+"cognitivecomputations/dolphin-mistral-24b-venice-edition": {
+"detail": "$0.20 in · $0.90 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+"name": "Venice: Uncensored",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/cognitivecomputations/dolphin-mistral-24b-venice-edition"
+},
+"cohere/command-a": {
+"detail": "$2.50 in · $10.00 out per 1M · 256K context",
+"group": "OpenRouter",
+"id": "cohere/command-a",
+"name": "Cohere: Command A",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/cohere/command-a"
+},
+"cohere/command-a-plus": {
+"detail": "$0.30 in · $1.50 out per 1M · 192K context",
+"group": "OpenRouter",
+"id": "cohere/command-a-plus",
+"name": "Cohere: Command A+",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/cohere/command-a-plus"
+},
+"cohere/command-r-08-2024": {
+"detail": "$0.15 in · $0.60 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "cohere/command-r-08-2024",
+"name": "Cohere: Command R (08-2024)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/cohere/command-r-08-2024"
+},
+"cohere/command-r-plus-08-2024": {
+"detail": "$2.50 in · $10.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "cohere/command-r-plus-08-2024",
+"name": "Cohere: Command R+ (08-2024)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/cohere/command-r-plus-08-2024"
+},
+"cohere/command-r7b-12-2024": {
+"detail": "$0.0375 in · $0.15 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "cohere/command-r7b-12-2024",
+"name": "Cohere: Command R7B (12-2024)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/cohere/command-r7b-12-2024"
+},
+"deepseek/deepseek-chat": {
+"detail": "$0.2574 in · $1.0287 out per 1M · 163K context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-chat",
+"name": "DeepSeek: DeepSeek V3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-chat"
+},
+"deepseek/deepseek-chat-v3-0324": {
+"detail": "$0.25 in · $1.00 out per 1M · 163K context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-chat-v3-0324",
+"name": "DeepSeek: DeepSeek V3 0324",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-chat-v3-0324"
+},
+"deepseek/deepseek-chat-v3.1": {
+"detail": "$0.25 in · $0.95 out per 1M · 163K context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-chat-v3.1",
+"name": "DeepSeek: DeepSeek V3.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-chat-v3.1"
+},
+"deepseek/deepseek-r1-0528": {
+"detail": "$0.50 in · $2.15 out per 1M · 163K context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-r1-0528",
+"name": "DeepSeek: R1 0528",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-r1-0528"
+},
+"deepseek/deepseek-v3.1-terminus": {
+"detail": "$0.27 in · $1.00 out per 1M · 163K context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v3.1-terminus",
+"name": "DeepSeek: DeepSeek V3.1 Terminus",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v3.1-terminus"
+},
+"deepseek/deepseek-v3.2": {
+"detail": "$0.26 in · $0.38 out per 1M · 163K context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v3.2",
+"name": "DeepSeek: DeepSeek V3.2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v3.2"
+},
+"deepseek/deepseek-v3.2-exp": {
+"detail": "$0.27 in · $0.41 out per 1M · 163K context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v3.2-exp",
+"name": "DeepSeek: DeepSeek V3.2 Exp",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v3.2-exp"
+},
+"deepseek/deepseek-v4-flash": {
+"detail": "$0.09 in · $0.18 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4-flash",
+"name": "DeepSeek: DeepSeek V4 Flash 0423",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4-flash"
+},
+"deepseek/deepseek-v4-flash-0731": {
+"detail": "$0.06 in · $0.18 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4-flash-0731",
+"name": "DeepSeek: DeepSeek V4 Flash 0731",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731"
+},
+"deepseek/deepseek-v4-flash-0731:batch": {
+"detail": "$0.048 in · $0.144 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4-flash-0731:batch",
+"name": "DeepSeek: DeepSeek V4 Flash 0731 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731:batch"
+},
+"deepseek/deepseek-v4-flash-vision-exp": {
+"detail": "$0.2156 in · $0.6468 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4-flash-vision-exp",
+"name": "DeepSeek: DeepSeek V4 Flash Vision Exp",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp"
+},
+"deepseek/deepseek-v4-pro": {
+"detail": "$0.8812 in · $1.5082 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4-pro",
+"name": "DeepSeek: DeepSeek V4 Pro 0423",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4-pro"
+},
+"deepseek/deepseek-v4-pro-0813": {
+"detail": "$0.66 in · $1.98 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4-pro-0813",
+"name": "DeepSeek: DeepSeek V4 Pro 0813",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813"
+},
+"deepseek/deepseek-v4.1-flash": {
+"detail": "$0.05 in · $0.48 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4.1-flash",
+"name": "DeepSeek: DeepSeek V4.1 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+},
+"deepseek/deepseek-v4.1-flash-1017": {
+"detail": "$0.10 in · $0.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4.1-flash-1017",
+"name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
+},
+"deepseek/deepseek-v4.1-flash-1017:batch": {
+"detail": "$0.035 in · $0.149 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4.1-flash-1017:batch",
+"name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017:batch"
+},
+"deepseek/deepseek-v4.1-flash-1017:tee": {
+"detail": "$0.30 in · $1.20 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4.1-flash-1017:tee",
+"name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017:tee"
+},
+"deepseek/deepseek-v4.1-flash-1214": {
+"detail": "$0.034 in · $0.75 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4.1-flash-1214",
+"name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
+},
+"deepseek/deepseek-v4.1-flash-1214:batch": {
+"detail": "$0.048 in · $0.19 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4.1-flash-1214:batch",
+"name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214:batch"
+},
+"deepseek/deepseek-v4.1-flash-1214:tee": {
+"detail": "$0.55 in · $1.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4.1-flash-1214:tee",
+"name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214:tee"
+},
+"deepseek/deepseek-v4.1-flash:batch": {
+"detail": "$0.05 in · $0.15 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "deepseek/deepseek-v4.1-flash:batch",
+"name": "DeepSeek: DeepSeek V4.1 Flash (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash:batch"
+},
+"elorian/glimpse": {
+"detail": "$0.60 in · $3.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "elorian/glimpse",
+"name": "Elorian: Glimpse",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/elorian/glimpse"
+},
+"fireworks/ember-1": {
+"detail": "$3.00 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "fireworks/ember-1",
+"name": "Fireworks: Ember-1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/fireworks/ember-1"
+},
+"google/gemini-2.5-flash-image": {
+"detail": "$0.30 in · $2.50 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "google/gemini-2.5-flash-image",
+"name": "Google: Nano Banana (Gemini 2.5 Flash Image)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-2.5-flash-image"
+},
+"google/gemini-2.5-flash-lite": {
+"detail": "$0.10 in · $0.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-2.5-flash-lite",
+"name": "Google: Gemini 2.5 Flash Lite",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-2.5-flash-lite"
+},
+"google/gemini-2.5-pro-preview": {
+"detail": "$1.25 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-2.5-pro-preview",
+"name": "Google: Gemini 2.5 Pro Preview 06-05",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-2.5-pro-preview"
+},
+"google/gemini-3-flash-preview": {
+"detail": "$0.50 in · $3.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3-flash-preview",
+"name": "Google: Gemini 3 Flash Preview",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3-flash-preview"
+},
+"google/gemini-3-flash-preview:batch": {
+"detail": "$0.25 in · $1.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3-flash-preview:batch",
+"name": "Google: Gemini 3 Flash Preview (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3-flash-preview:batch"
+},
+"google/gemini-3-pro-image": {
+"detail": "$2.00 in · $12.00 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "google/gemini-3-pro-image",
+"name": "Google: Nano Banana Pro (Gemini 3 Pro Image)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3-pro-image"
+},
+"google/gemini-3-pro-image-preview": {
+"detail": "$2.00 in · $12.00 out per 1M · 65K context",
+"group": "OpenRouter",
+"id": "google/gemini-3-pro-image-preview",
+"name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3-pro-image-preview"
+},
+"google/gemini-3.1-flash-image": {
+"detail": "$0.50 in · $3.00 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-flash-image",
+"name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-flash-image"
+},
+"google/gemini-3.1-flash-image-preview": {
+"detail": "$0.50 in · $3.00 out per 1M · 65K context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-flash-image-preview",
+"name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-flash-image-preview"
+},
+"google/gemini-3.1-flash-lite": {
+"detail": "$0.25 in · $1.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-flash-lite",
+"name": "Google: Gemini 3.1 Flash Lite",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-flash-lite"
+},
+"google/gemini-3.1-flash-lite-image": {
+"detail": "$0.25 in · $1.50 out per 1M · 65K context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-flash-lite-image",
+"name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-flash-lite-image"
+},
+"google/gemini-3.1-flash-lite-image:batch": {
+"detail": "$0.125 in · $0.75 out per 1M · 65K context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-flash-lite-image:batch",
+"name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-flash-lite-image:batch"
+},
+"google/gemini-3.1-flash-lite-preview": {
+"detail": "$0.25 in · $1.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-flash-lite-preview",
+"name": "Google: Gemini 3.1 Flash Lite Preview",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-flash-lite-preview"
+},
+"google/gemini-3.1-flash-lite:batch": {
+"detail": "$0.125 in · $0.75 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-flash-lite:batch",
+"name": "Google: Gemini 3.1 Flash Lite (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-flash-lite:batch"
+},
+"google/gemini-3.1-pro-preview": {
+"detail": "$2.00 in · $12.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-pro-preview",
+"name": "Google: Gemini 3.1 Pro Preview",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-pro-preview"
+},
+"google/gemini-3.1-pro-preview-customtools": {
+"detail": "$2.00 in · $12.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-pro-preview-customtools",
+"name": "Google: Gemini 3.1 Pro Preview Custom Tools",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-pro-preview-customtools"
+},
+"google/gemini-3.1-pro-preview:batch": {
+"detail": "$1.00 in · $6.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.1-pro-preview:batch",
+"name": "Google: Gemini 3.1 Pro Preview (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.1-pro-preview:batch"
+},
+"google/gemini-3.5-flash": {
+"detail": "$1.50 in · $9.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.5-flash",
+"name": "Google: Gemini 3.5 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.5-flash"
+},
+"google/gemini-3.5-flash-lite": {
+"detail": "$0.30 in · $2.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.5-flash-lite",
+"name": "Google: Gemini 3.5 Flash Lite",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.5-flash-lite"
+},
+"google/gemini-3.5-flash-lite:batch": {
+"detail": "$0.15 in · $1.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.5-flash-lite:batch",
+"name": "Google: Gemini 3.5 Flash Lite (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.5-flash-lite:batch"
+},
+"google/gemini-3.5-flash:batch": {
+"detail": "$0.75 in · $4.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.5-flash:batch",
+"name": "Google: Gemini 3.5 Flash (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.5-flash:batch"
+},
+"google/gemini-3.6-flash": {
+"detail": "$0.75 in · $3.75 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.6-flash",
+"name": "Google: Gemini 3.6 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.6-flash"
+},
+"google/gemini-3.6-flash:batch": {
+"detail": "$0.375 in · $1.875 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.6-flash:batch",
+"name": "Google: Gemini 3.6 Flash (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.6-flash:batch"
+},
+"google/gemini-3.7-flash": {
+"detail": "$0.75 in · $3.75 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.7-flash",
+"name": "Google: Gemini 3.7 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.7-flash"
+},
+"google/gemini-3.7-flash:batch": {
+"detail": "$0.375 in · $1.875 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.7-flash:batch",
+"name": "Google: Gemini 3.7 Flash (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.7-flash:batch"
+},
+"google/gemini-3.8-flash": {
+"detail": "$0.825 in · $4.125 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.8-flash",
+"name": "Google: Gemini 3.8 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.8-flash"
+},
+"google/gemini-3.8-flash:batch": {
+"detail": "$0.375 in · $1.875 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-3.8-flash:batch",
+"name": "Google: Gemini 3.8 Flash (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-3.8-flash:batch"
+},
+"google/gemini-4-argon": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-4-argon",
+"name": "Google: Gemini 4 Argon",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-4-argon"
+},
+"google/gemini-4-argon:batch": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-4-argon:batch",
+"name": "Google: Gemini 4 Argon (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-4-argon:batch"
+},
+"google/gemini-4-carbon": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-4-carbon",
+"name": "Google: Gemini 4 Carbon",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-4-carbon"
+},
+"google/gemini-4-carbon:batch": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-4-carbon:batch",
+"name": "Google: Gemini 4 Carbon (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-4-carbon:batch"
+},
+"google/gemini-4-hydrogen": {
+"detail": "$1.50 in · $7.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-4-hydrogen",
+"name": "Google: Gemini 4 Hydrogen",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-4-hydrogen"
+},
+"google/gemini-4-hydrogen:batch": {
+"detail": "$0.75 in · $3.75 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-4-hydrogen:batch",
+"name": "Google: Gemini 4 Hydrogen (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-4-hydrogen:batch"
+},
+"google/gemini-4-neon": {
+"detail": "$3.00 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-4-neon",
+"name": "Google: Gemini 4 Neon",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-4-neon"
+},
+"google/gemini-4-neon:batch": {
+"detail": "$1.50 in · $7.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-4-neon:batch",
+"name": "Google: Gemini 4 Neon (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-4-neon:batch"
+},
+"google/gemini-helium": {
+"detail": "$1.50 in · $7.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-helium",
+"name": "Google: Gemini Helium",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-helium"
+},
+"google/gemini-helium:batch": {
+"detail": "$0.75 in · $3.75 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "google/gemini-helium:batch",
+"name": "Google: Gemini Helium (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-helium:batch"
+},
+"google/gemini-nano-banana-2.1": {
+"detail": "$1.50 in · $7.50 out per 1M · 65K context",
+"group": "OpenRouter",
+"id": "google/gemini-nano-banana-2.1",
+"name": "Google: Nano Banana 2.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-nano-banana-2.1"
+},
+"google/gemini-nano-banana-2.1:batch": {
+"detail": "$0.75 in · $3.75 out per 1M · 65K context",
+"group": "OpenRouter",
+"id": "google/gemini-nano-banana-2.1:batch",
+"name": "Google: Nano Banana 2.1 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-nano-banana-2.1:batch"
+},
+"google/gemini-nano-banana-3": {
+"detail": "$1.50 in · $7.50 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "google/gemini-nano-banana-3",
+"name": "Google: Nano Banana 3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-nano-banana-3"
+},
+"google/gemini-omni-1.1-flash": {
+"detail": "$1.50 in · $9.00 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "google/gemini-omni-1.1-flash",
+"name": "Google: Gemini Omni 1.1 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-omni-1.1-flash"
+},
+"google/gemini-omni-1.2-flash": {
+"detail": "$1.50 in · $9.00 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "google/gemini-omni-1.2-flash",
+"name": "Google: Gemini Omni 1.2 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemini-omni-1.2-flash"
+},
+"google/gemma-2-27b-it": {
+"detail": "$0.65 in · $0.65 out per 1M · 8K context",
+"group": "OpenRouter",
+"id": "google/gemma-2-27b-it",
+"name": "Google: Gemma 2 27B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-2-27b-it"
+},
+"google/gemma-3-12b-it": {
+"detail": "$0.05 in · $0.15 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "google/gemma-3-12b-it",
+"name": "Google: Gemma 3 12B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-3-12b-it"
+},
+"google/gemma-3-27b-it": {
+"detail": "$0.08 in · $0.16 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "google/gemma-3-27b-it",
+"name": "Google: Gemma 3 27B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-3-27b-it"
+},
+"google/gemma-3-4b-it": {
+"detail": "$0.05 in · $0.10 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "google/gemma-3-4b-it",
+"name": "Google: Gemma 3 4B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-3-4b-it"
+},
+"google/gemma-4-26b-a4b-it": {
+"detail": "$0.0562 in · $0.1688 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "google/gemma-4-26b-a4b-it",
+"name": "Google: Gemma 4 26B A4B ",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-4-26b-a4b-it"
+},
+"google/gemma-4-26b-a4b-it:free": {
+"detail": "free · 262K context",
+"group": "OpenRouter",
+"id": "google/gemma-4-26b-a4b-it:free",
+"name": "Google: Gemma 4 26B A4B  (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free"
+},
+"google/gemma-4-26b-a4b-it:tee": {
+"detail": "$0.032 in · $0.117 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "google/gemma-4-26b-a4b-it:tee",
+"name": "Google: Gemma 4 26B A4B  (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:tee"
+},
+"google/gemma-4-31b-it": {
+"detail": "$0.20 in · $0.40 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "google/gemma-4-31b-it",
+"name": "Google: Gemma 4 31B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-4-31b-it"
+},
+"google/gemma-4-31b-it:free": {
+"detail": "free · 262K context",
+"group": "OpenRouter",
+"id": "google/gemma-4-31b-it:free",
+"name": "Google: Gemma 4 31B (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-4-31b-it:free"
+},
+"google/gemma-4-31b-it:tee": {
+"detail": "$0.096 in · $0.296 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "google/gemma-4-31b-it:tee",
+"name": "Google: Gemma 4 31B (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/gemma-4-31b-it:tee"
+},
+"google/lyria-3-clip-preview": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "google/lyria-3-clip-preview",
+"name": "Google: Lyria 3 Clip Preview",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/lyria-3-clip-preview"
+},
+"google/lyria-3-pro-preview": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "google/lyria-3-pro-preview",
+"name": "Google: Lyria 3 Pro Preview",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/lyria-3-pro-preview"
+},
+"google/lyria-4": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "google/lyria-4",
+"name": "Google: Lyria 4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/google/lyria-4"
+},
+"gryphe/mythomax-l2-13b": {
+"detail": "$0.08 in · $0.11 out per 1M · 4K context",
+"group": "OpenRouter",
+"id": "gryphe/mythomax-l2-13b",
+"name": "MythoMax 13B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/gryphe/mythomax-l2-13b"
+},
+"ibm-granite/granite-4.2-8b": {
+"detail": "$0.06 in · $0.15 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "ibm-granite/granite-4.2-8b",
+"name": "IBM: Granite 4.2 8B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/ibm-granite/granite-4.2-8b"
+},
+"inclusionai/ling-3.0-flash": {
+"detail": "$0.021 in · $0.063 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "inclusionai/ling-3.0-flash",
+"name": "inclusionAI: Ling 3.0 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/inclusionai/ling-3.0-flash"
+},
+"inclusionai/ling-3.1-flash": {
+"detail": "$0.075 in · $0.225 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "inclusionai/ling-3.1-flash",
+"name": "inclusionAI: Ling 3.1 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/inclusionai/ling-3.1-flash"
+},
+"inclusionai/ling-3.2-air": {
+"detail": "$0.50 in · $1.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "inclusionai/ling-3.2-air",
+"name": "inclusionAI: Ling 3.2 Air",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/inclusionai/ling-3.2-air"
+},
+"inclusionai/ling-3.2-flash": {
+"detail": "$0.30 in · $0.90 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "inclusionai/ling-3.2-flash",
+"name": "inclusionAI: Ling 3.2 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/inclusionai/ling-3.2-flash"
+},
+"inclusionai/lingsante-3.1-air-vl": {
+"detail": "$0.12 in · $0.36 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "inclusionai/lingsante-3.1-air-vl",
+"name": "inclusionAI: LingSante 3.1 Air VL",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl"
+},
+"inference-net/schematron-v2-small": {
+"detail": "$0.05 in · $0.23 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "inference-net/schematron-v2-small",
+"name": "Inference.net: Schematron V2 Small",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/inference-net/schematron-v2-small"
+},
+"inference-net/schematron-v2-turbo": {
+"detail": "$0.03 in · $0.15 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "inference-net/schematron-v2-turbo",
+"name": "Inference.net: Schematron V2 Turbo",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/inference-net/schematron-v2-turbo"
+},
+"juice/juice-1": {
+"detail": "$3.20 in · $17.60 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "juice/juice-1",
+"name": "MagicPath: Juice 1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/juice/juice-1"
+},
+"kt/midm-k-3.0-pro": {
+"detail": "$0.20 in · $0.80 out per 1M · 261K context",
+"group": "OpenRouter",
+"id": "kt/midm-k-3.0-pro",
+"name": "KT: Mi:dm K 3.0 Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/kt/midm-k-3.0-pro"
+},
+"liquid/lfm-2.5-24b-a2b": {
+"detail": "$0.05 in · $0.70 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "liquid/lfm-2.5-24b-a2b",
+"name": "LiquidAI: LFM2.5-24B-A2B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/liquid/lfm-2.5-24b-a2b"
+},
+"liquid/lfm-3-1.7b": {
+"detail": "$0.08 in · $0.20 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "liquid/lfm-3-1.7b",
+"name": "LiquidAI: LFM3-1.7B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/liquid/lfm-3-1.7b"
+},
+"liquid/lfm-3-1.7b:free": {
+"detail": "free · 262K context",
+"group": "OpenRouter",
+"id": "liquid/lfm-3-1.7b:free",
+"name": "LiquidAI: LFM3-1.7B (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/liquid/lfm-3-1.7b:free"
+},
+"meta-llama/llama-3.1-70b-instruct": {
+"detail": "$0.72 in · $0.72 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "meta-llama/llama-3.1-70b-instruct",
+"name": "Meta: Llama 3.1 70B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta-llama/llama-3.1-70b-instruct"
+},
+"meta-llama/llama-3.1-8b-instruct": {
+"detail": "$0.05 in · $0.08 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "meta-llama/llama-3.1-8b-instruct",
+"name": "Meta: Llama 3.1 8B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta-llama/llama-3.1-8b-instruct"
+},
+"meta-llama/llama-3.2-3b-instruct": {
+"detail": "$0.05 in · $0.33 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "meta-llama/llama-3.2-3b-instruct",
+"name": "Meta: Llama 3.2 3B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta-llama/llama-3.2-3b-instruct"
+},
+"meta-llama/llama-3.3-70b-instruct": {
+"detail": "$0.59 in · $0.79 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "meta-llama/llama-3.3-70b-instruct",
+"name": "Meta: Llama 3.3 70B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct"
+},
+"meta-llama/llama-4-maverick": {
+"detail": "$0.35 in · $1.00 out per 1M · 524K context",
+"group": "OpenRouter",
+"id": "meta-llama/llama-4-maverick",
+"name": "Meta: Llama 4 Maverick",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta-llama/llama-4-maverick"
+},
+"meta-llama/llama-4-scout": {
+"detail": "$0.10 in · $0.30 out per 1M · 1.2M context",
+"group": "OpenRouter",
+"id": "meta-llama/llama-4-scout",
+"name": "Meta: Llama 4 Scout",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta-llama/llama-4-scout"
+},
+"meta-llama/llama-guard-4-12b": {
+"detail": "$0.18 in · $0.18 out per 1M · 163K context",
+"group": "OpenRouter",
+"id": "meta-llama/llama-guard-4-12b",
+"name": "Meta: Llama Guard 4 12B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta-llama/llama-guard-4-12b"
+},
+"meta/muse-ember": {
+"detail": "$0.10 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "meta/muse-ember",
+"name": "Meta: Muse Ember",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-ember"
+},
+"meta/muse-ember-1.1": {
+"detail": "$0.07 in · $0.35 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "meta/muse-ember-1.1",
+"name": "Meta: Muse Ember 1.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-ember-1.1"
+},
+"meta/muse-glimmer-30b": {
+"detail": "$0.30 in · $1.20 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "meta/muse-glimmer-30b",
+"name": "Meta: Muse Glimmer 30B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-glimmer-30b"
+},
+"meta/muse-glimmer-30b:batch": {
+"detail": "$0.24 in · $0.96 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "meta/muse-glimmer-30b:batch",
+"name": "Meta: Muse Glimmer 30B (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-glimmer-30b:batch"
+},
+"meta/muse-spark-1.1": {
+"detail": "$1.25 in · $4.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "meta/muse-spark-1.1",
+"name": "Meta: Muse Spark 1.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-spark-1.1"
+},
+"meta/muse-spark-1.2": {
+"detail": "$1.25 in · $4.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "meta/muse-spark-1.2",
+"name": "Meta: Muse Spark 1.2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-spark-1.2"
+},
+"meta/muse-spark-1.3": {
+"detail": "$1.25 in · $4.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "meta/muse-spark-1.3",
+"name": "Meta: Muse Spark 1.3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-spark-1.3"
+},
+"meta/muse-spark-open": {
+"detail": "$1.25 in · $4.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "meta/muse-spark-open",
+"name": "Meta: Muse Spark Open",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-spark-open"
+},
+"meta/muse-wonder": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "meta/muse-wonder",
+"name": "Meta: Muse Wonder",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/meta/muse-wonder"
+},
+"microsoft/phi-4": {
+"detail": "$0.07 in · $0.14 out per 1M · 16K context",
+"group": "OpenRouter",
+"id": "microsoft/phi-4",
+"name": "Microsoft: Phi 4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/microsoft/phi-4"
+},
+"minimax/minimax-m2.5": {
+"detail": "$0.30 in · $1.20 out per 1M · 65K context",
+"group": "OpenRouter",
+"id": "minimax/minimax-m2.5",
+"name": "MiniMax: MiniMax M2.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/minimax/minimax-m2.5"
+},
+"minimax/minimax-m2.7": {
+"detail": "$0.60 in · $1.80 out per 1M · 196K context",
+"group": "OpenRouter",
+"id": "minimax/minimax-m2.7",
+"name": "MiniMax: MiniMax M2.7",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/minimax/minimax-m2.7"
+},
+"minimax/minimax-m3": {
+"detail": "$0.30 in · $1.20 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "minimax/minimax-m3",
+"name": "MiniMax: MiniMax M3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/minimax/minimax-m3"
+},
+"minimax/minimax-m3.1-flash": {
+"detail": "$0.15 in · $0.60 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "minimax/minimax-m3.1-flash",
+"name": "MiniMax: MiniMax M3.1 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/minimax/minimax-m3.1-flash"
+},
+"minimax/minimax-m3:batch": {
+"detail": "$0.224 in · $0.88 out per 1M · 524K context",
+"group": "OpenRouter",
+"id": "minimax/minimax-m3:batch",
+"name": "MiniMax: MiniMax M3 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/minimax/minimax-m3:batch"
+},
+"minimax/minimax-m4": {
+"detail": "$0.80 in · $3.10 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "minimax/minimax-m4",
+"name": "MiniMax: MiniMax M4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/minimax/minimax-m4"
+},
+"mistralai/codestral-2508": {
+"detail": "$0.30 in · $0.90 out per 1M · 256K context",
+"group": "OpenRouter",
+"id": "mistralai/codestral-2508",
+"name": "Mistral: Codestral 2508",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/codestral-2508"
+},
+"mistralai/codestral-2508:batch": {
+"detail": "$0.15 in · $0.45 out per 1M · 256K context",
+"group": "OpenRouter",
+"id": "mistralai/codestral-2508:batch",
+"name": "Mistral: Codestral 2508 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/codestral-2508:batch"
+},
+"mistralai/ministral-14b-2512": {
+"detail": "$0.20 in · $0.20 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/ministral-14b-2512",
+"name": "Mistral: Ministral 3 14B 2512",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/ministral-14b-2512"
+},
+"mistralai/ministral-3b-2512": {
+"detail": "$0.10 in · $0.10 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "mistralai/ministral-3b-2512",
+"name": "Mistral: Ministral 3 3B 2512",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/ministral-3b-2512"
+},
+"mistralai/ministral-8b-2512": {
+"detail": "$0.15 in · $0.15 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/ministral-8b-2512",
+"name": "Mistral: Ministral 3 8B 2512",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/ministral-8b-2512"
+},
+"mistralai/ministral-8b-2512:batch": {
+"detail": "$0.075 in · $0.075 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/ministral-8b-2512:batch",
+"name": "Mistral: Ministral 3 8B 2512 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/ministral-8b-2512:batch"
+},
+"mistralai/mistral-5-flash": {
+"detail": "$0.084 in · $0.24 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-5-flash",
+"name": "Mistral: Mistral 5 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-5-flash"
+},
+"mistralai/mistral-5-nano": {
+"detail": "$0.042 in · $0.12 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-5-nano",
+"name": "Mistral: Mistral 5 Nano",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-5-nano"
+},
+"mistralai/mistral-large-2512": {
+"detail": "$0.50 in · $1.50 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-large-2512",
+"name": "Mistral: Mistral Large 3 2512",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-large-2512"
+},
+"mistralai/mistral-large-2512:batch": {
+"detail": "$0.25 in · $0.75 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-large-2512:batch",
+"name": "Mistral: Mistral Large 3 2512 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-large-2512:batch"
+},
+"mistralai/mistral-large-4-0": {
+"detail": "$0.70 in · $2.10 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-large-4-0",
+"name": "Mistral: Mistral Large 4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-large-4-0"
+},
+"mistralai/mistral-medium-3-5": {
+"detail": "$1.50 in · $7.50 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-medium-3-5",
+"name": "Mistral: Mistral Medium 3.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-medium-3-5"
+},
+"mistralai/mistral-medium-3-5:batch": {
+"detail": "$0.75 in · $3.75 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-medium-3-5:batch",
+"name": "Mistral: Mistral Medium 3.5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-medium-3-5:batch"
+},
+"mistralai/mistral-nemo": {
+"detail": "$0.029 in · $0.03 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-nemo",
+"name": "Mistral: Mistral Nemo",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-nemo"
+},
+"mistralai/mistral-small-24b-instruct-2501": {
+"detail": "$0.05 in · $0.08 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-small-24b-instruct-2501",
+"name": "Mistral: Mistral Small 3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-small-24b-instruct-2501"
+},
+"mistralai/mistral-small-2603": {
+"detail": "$0.15 in · $0.60 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-small-2603",
+"name": "Mistral: Mistral Small 4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-small-2603"
+},
+"mistralai/mistral-small-2603:batch": {
+"detail": "$0.075 in · $0.30 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-small-2603:batch",
+"name": "Mistral: Mistral Small 4 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-small-2603:batch"
+},
+"mistralai/mistral-small-3.1-24b-instruct": {
+"detail": "$0.351 in · $0.555 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-small-3.1-24b-instruct",
+"name": "Mistral: Mistral Small 3.1 24B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-small-3.1-24b-instruct"
+},
+"mistralai/mistral-small-3.2-24b-instruct": {
+"detail": "$0.075 in · $0.20 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "mistralai/mistral-small-3.2-24b-instruct",
+"name": "Mistral: Mistral Small 3.2 24B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/mistral-small-3.2-24b-instruct"
+},
+"mistralai/pixtral-large-2502": {
+"detail": "$2.00 in · $6.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "mistralai/pixtral-large-2502",
+"name": "Mistral: Pixtral Large 2502",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/pixtral-large-2502"
+},
+"mistralai/voxtral-small-24b-2507": {
+"detail": "$0.10 in · $0.30 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "mistralai/voxtral-small-24b-2507",
+"name": "Mistral: Voxtral Small 24B 2507",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/mistralai/voxtral-small-24b-2507"
+},
+"moonshotai/kimi-k2.5": {
+"detail": "$0.50 in · $2.50 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "moonshotai/kimi-k2.5",
+"name": "MoonshotAI: Kimi K2.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/moonshotai/kimi-k2.5"
+},
+"moonshotai/kimi-k2.6": {
+"detail": "$0.65 in · $3.41 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "moonshotai/kimi-k2.6",
+"name": "MoonshotAI: Kimi K2.6",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/moonshotai/kimi-k2.6"
+},
+"moonshotai/kimi-k2.7-code": {
+"detail": "$0.63 in · $3.50 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "moonshotai/kimi-k2.7-code",
+"name": "MoonshotAI: Kimi K2.7 Code",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/moonshotai/kimi-k2.7-code"
+},
+"moonshotai/kimi-k3": {
+"detail": "$0.192 in · $15.90 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "moonshotai/kimi-k3",
+"name": "MoonshotAI: Kimi K3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/moonshotai/kimi-k3"
+},
+"moonshotai/kimi-k3.1-pro": {
+"detail": "$0.207 in · $8.10 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "moonshotai/kimi-k3.1-pro",
+"name": "MoonshotAI: Kimi K3.1 Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+},
+"moonshotai/kimi-k3.1-pro:batch": {
+"detail": "$0.372 in · $5.583 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "moonshotai/kimi-k3.1-pro:batch",
+"name": "MoonshotAI: Kimi K3.1 Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro:batch"
+},
+"moonshotai/kimi-k3:batch": {
+"detail": "$2.28 in · $11.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "moonshotai/kimi-k3:batch",
+"name": "MoonshotAI: Kimi K3 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/moonshotai/kimi-k3:batch"
+},
+"moonshotai/kimi-k3:tee": {
+"detail": "$1.85 in · $9.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "moonshotai/kimi-k3:tee",
+"name": "MoonshotAI: Kimi K3 (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/moonshotai/kimi-k3:tee"
+},
+"morph/morph-v3-fast": {
+"detail": "$0.80 in · $1.20 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "morph/morph-v3-fast",
+"name": "Morph: Morph V3 Fast",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/morph/morph-v3-fast"
+},
+"morph/morph-v3-large": {
+"detail": "$0.90 in · $1.90 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "morph/morph-v3-large",
+"name": "Morph: Morph V3 Large",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/morph/morph-v3-large"
+},
+"morph/morph-v3-large:batch": {
+"detail": "$0.45 in · $0.95 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "morph/morph-v3-large:batch",
+"name": "Morph: Morph V3 Large (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/morph/morph-v3-large:batch"
+},
+"motif-technologies/motif-3": {
+"detail": "$0.30 in · $1.20 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "motif-technologies/motif-3",
+"name": "Motif Technologies: Motif 3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/motif-technologies/motif-3"
+},
+"nex-agi/nex-ic": {
+"detail": "$0.60 in · $2.40 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "nex-agi/nex-ic",
+"name": "Nex AGI: Nex-IC",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nex-agi/nex-ic"
+},
+"nousresearch/hermes-4-405b": {
+"detail": "$1.00 in · $3.00 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "nousresearch/hermes-4-405b",
+"name": "Nous: Hermes 4 405B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nousresearch/hermes-4-405b"
+},
+"nvidia/nemotron-3-nano-30b-a3b": {
+"detail": "$0.06 in · $0.24 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3-nano-30b-a3b",
+"name": "NVIDIA: Nemotron 3 Nano 30B A3B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3-nano-30b-a3b"
+},
+"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+"detail": "free · 256K context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+"name": "NVIDIA: Nemotron 3 Nano Omni (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+},
+"nvidia/nemotron-3-super-120b-a12b": {
+"detail": "$0.075 in · $0.40 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3-super-120b-a12b",
+"name": "NVIDIA: Nemotron 3 Super",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3-super-120b-a12b"
+},
+"nvidia/nemotron-3-ultra-550b-a55b": {
+"detail": "$0.30 in · $1.20 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3-ultra-550b-a55b",
+"name": "NVIDIA: Nemotron 3 Ultra",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b"
+},
+"nvidia/nemotron-3-ultra-550b-a55b:free": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+"name": "NVIDIA: Nemotron 3 Ultra (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free"
+},
+"nvidia/nemotron-3.5-lightning": {
+"detail": "$0.02 in · $0.096 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3.5-lightning",
+"name": "NVIDIA: Nemotron 3.5 Lightning",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning"
+},
+"nvidia/nemotron-3.5-lightning:free": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3.5-lightning:free",
+"name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free"
+},
+"nvidia/nemotron-3.5-super-vl": {
+"detail": "$0.15 in · $0.47 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3.5-super-vl",
+"name": "NVIDIA: Nemotron 3.5 Super VL",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl"
+},
+"nvidia/nemotron-3.5-super-vl:free": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "nvidia/nemotron-3.5-super-vl:free",
+"name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free"
+},
+"nvidia/switchyard": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "nvidia/switchyard",
+"name": "NVIDIA: Switchyard",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/nvidia/switchyard"
+},
+"openai/gpt-4.1": {
+"detail": "$2.00 in · $8.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-4.1",
+"name": "OpenAI: GPT-4.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4.1"
+},
+"openai/gpt-4.1-mini": {
+"detail": "$0.40 in · $1.60 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-4.1-mini",
+"name": "OpenAI: GPT-4.1 Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4.1-mini"
+},
+"openai/gpt-4.1-mini:batch": {
+"detail": "$0.20 in · $0.80 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-4.1-mini:batch",
+"name": "OpenAI: GPT-4.1 Mini (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4.1-mini:batch"
+},
+"openai/gpt-4.1-nano": {
+"detail": "$0.10 in · $0.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-4.1-nano",
+"name": "OpenAI: GPT-4.1 Nano",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4.1-nano"
+},
+"openai/gpt-4.1:batch": {
+"detail": "$1.00 in · $4.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-4.1:batch",
+"name": "OpenAI: GPT-4.1 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4.1:batch"
+},
+"openai/gpt-4o": {
+"detail": "$2.50 in · $10.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-4o",
+"name": "OpenAI: GPT-4o",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4o"
+},
+"openai/gpt-4o-2024-05-13": {
+"detail": "$5.00 in · $15.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-4o-2024-05-13",
+"name": "OpenAI: GPT-4o (2024-05-13)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4o-2024-05-13"
+},
+"openai/gpt-4o-2024-08-06": {
+"detail": "$2.50 in · $10.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-4o-2024-08-06",
+"name": "OpenAI: GPT-4o (2024-08-06)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4o-2024-08-06"
+},
+"openai/gpt-4o-2024-11-20": {
+"detail": "$2.50 in · $10.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-4o-2024-11-20",
+"name": "OpenAI: GPT-4o (2024-11-20)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4o-2024-11-20"
+},
+"openai/gpt-4o-mini": {
+"detail": "$0.15 in · $0.60 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-4o-mini",
+"name": "OpenAI: GPT-4o-mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4o-mini"
+},
+"openai/gpt-4o-mini-2024-07-18": {
+"detail": "$0.15 in · $0.60 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-4o-mini-2024-07-18",
+"name": "OpenAI: GPT-4o-mini (2024-07-18)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4o-mini-2024-07-18"
+},
+"openai/gpt-4o-mini:batch": {
+"detail": "$0.075 in · $0.30 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-4o-mini:batch",
+"name": "OpenAI: GPT-4o-mini (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4o-mini:batch"
+},
+"openai/gpt-4o:batch": {
+"detail": "$1.25 in · $5.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-4o:batch",
+"name": "OpenAI: GPT-4o (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-4o:batch"
+},
+"openai/gpt-5": {
+"detail": "$1.25 in · $10.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5",
+"name": "OpenAI: GPT-5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5"
+},
+"openai/gpt-5-mini": {
+"detail": "$0.25 in · $2.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5-mini",
+"name": "OpenAI: GPT-5 Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5-mini"
+},
+"openai/gpt-5-nano": {
+"detail": "$0.05 in · $0.40 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5-nano",
+"name": "OpenAI: GPT-5 Nano",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5-nano"
+},
+"openai/gpt-5.1": {
+"detail": "$1.25 in · $10.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.1",
+"name": "OpenAI: GPT-5.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.1"
+},
+"openai/gpt-5.1-codex": {
+"detail": "$1.25 in · $10.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.1-codex",
+"name": "OpenAI: GPT-5.1-Codex",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.1-codex"
+},
+"openai/gpt-5.1-codex-max": {
+"detail": "$1.25 in · $10.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.1-codex-max",
+"name": "OpenAI: GPT-5.1-Codex-Max",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.1-codex-max"
+},
+"openai/gpt-5.1-codex-mini": {
+"detail": "$0.25 in · $2.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.1-codex-mini",
+"name": "OpenAI: GPT-5.1-Codex-Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.1-codex-mini"
+},
+"openai/gpt-5.1:batch": {
+"detail": "$0.625 in · $5.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.1:batch",
+"name": "OpenAI: GPT-5.1 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.1:batch"
+},
+"openai/gpt-5.2": {
+"detail": "$1.75 in · $14.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.2",
+"name": "OpenAI: GPT-5.2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.2"
+},
+"openai/gpt-5.2-chat": {
+"detail": "$1.75 in · $14.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.2-chat",
+"name": "OpenAI: GPT-5.2 Chat",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.2-chat"
+},
+"openai/gpt-5.2-codex": {
+"detail": "$1.75 in · $14.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.2-codex",
+"name": "OpenAI: GPT-5.2-Codex",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.2-codex"
+},
+"openai/gpt-5.2-pro": {
+"detail": "$21.00 in · $168 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.2-pro",
+"name": "OpenAI: GPT-5.2 Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.2-pro"
+},
+"openai/gpt-5.2-pro:batch": {
+"detail": "$10.50 in · $84.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.2-pro:batch",
+"name": "OpenAI: GPT-5.2 Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.2-pro:batch"
+},
+"openai/gpt-5.2:batch": {
+"detail": "$0.875 in · $7.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.2:batch",
+"name": "OpenAI: GPT-5.2 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.2:batch"
+},
+"openai/gpt-5.3-codex": {
+"detail": "$1.75 in · $14.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.3-codex",
+"name": "OpenAI: GPT-5.3-Codex",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.3-codex"
+},
+"openai/gpt-5.4": {
+"detail": "$2.50 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4",
+"name": "OpenAI: GPT-5.4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4"
+},
+"openai/gpt-5.4-image-2": {
+"detail": "$8.00 in · $15.00 out per 1M · 272K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4-image-2",
+"name": "OpenAI: GPT-5.4 Image 2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4-image-2"
+},
+"openai/gpt-5.4-mini": {
+"detail": "$0.75 in · $4.50 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4-mini",
+"name": "OpenAI: GPT-5.4 Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4-mini"
+},
+"openai/gpt-5.4-mini:batch": {
+"detail": "$0.375 in · $2.25 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4-mini:batch",
+"name": "OpenAI: GPT-5.4 Mini (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4-mini:batch"
+},
+"openai/gpt-5.4-nano": {
+"detail": "$0.20 in · $1.25 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4-nano",
+"name": "OpenAI: GPT-5.4 Nano",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4-nano"
+},
+"openai/gpt-5.4-nano:batch": {
+"detail": "$0.10 in · $0.625 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4-nano:batch",
+"name": "OpenAI: GPT-5.4 Nano (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4-nano:batch"
+},
+"openai/gpt-5.4-pro": {
+"detail": "$30.00 in · $180 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4-pro",
+"name": "OpenAI: GPT-5.4 Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4-pro"
+},
+"openai/gpt-5.4-pro:batch": {
+"detail": "$15.00 in · $90.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4-pro:batch",
+"name": "OpenAI: GPT-5.4 Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4-pro:batch"
+},
+"openai/gpt-5.4:batch": {
+"detail": "$1.25 in · $7.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.4:batch",
+"name": "OpenAI: GPT-5.4 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.4:batch"
+},
+"openai/gpt-5.5": {
+"detail": "$5.00 in · $30.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.5",
+"name": "OpenAI: GPT-5.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.5"
+},
+"openai/gpt-5.5-pro": {
+"detail": "$30.00 in · $180 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.5-pro",
+"name": "OpenAI: GPT-5.5 Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.5-pro"
+},
+"openai/gpt-5.5-pro:batch": {
+"detail": "$15.00 in · $90.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.5-pro:batch",
+"name": "OpenAI: GPT-5.5 Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.5-pro:batch"
+},
+"openai/gpt-5.5:batch": {
+"detail": "$2.50 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.5:batch",
+"name": "OpenAI: GPT-5.5 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.5:batch"
+},
+"openai/gpt-5.6-cyber": {
+"detail": "$12.50 in · $75.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-cyber",
+"name": "OpenAI: GPT-5.6 Cyber",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-cyber"
+},
+"openai/gpt-5.6-luna": {
+"detail": "$0.20 in · $1.20 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-luna",
+"name": "OpenAI: GPT-5.6 Luna",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-luna"
+},
+"openai/gpt-5.6-luna-pro": {
+"detail": "$0.20 in · $1.20 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-luna-pro",
+"name": "OpenAI: GPT-5.6 Luna Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-luna-pro"
+},
+"openai/gpt-5.6-luna-pro:batch": {
+"detail": "$0.10 in · $0.60 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-luna-pro:batch",
+"name": "OpenAI: GPT-5.6 Luna Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-luna-pro:batch"
+},
+"openai/gpt-5.6-luna:batch": {
+"detail": "$0.10 in · $0.60 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-luna:batch",
+"name": "OpenAI: GPT-5.6 Luna (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-luna:batch"
+},
+"openai/gpt-5.6-sol": {
+"detail": "$5.00 in · $30.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-sol",
+"name": "OpenAI: GPT-5.6 Sol",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-sol"
+},
+"openai/gpt-5.6-sol-pro": {
+"detail": "$5.00 in · $30.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-sol-pro",
+"name": "OpenAI: GPT-5.6 Sol Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-sol-pro"
+},
+"openai/gpt-5.6-sol-pro:batch": {
+"detail": "$2.50 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-sol-pro:batch",
+"name": "OpenAI: GPT-5.6 Sol Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-sol-pro:batch"
+},
+"openai/gpt-5.6-sol:batch": {
+"detail": "$2.50 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-sol:batch",
+"name": "OpenAI: GPT-5.6 Sol (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-sol:batch"
+},
+"openai/gpt-5.6-terra": {
+"detail": "$2.00 in · $12.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-terra",
+"name": "OpenAI: GPT-5.6 Terra",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-terra"
+},
+"openai/gpt-5.6-terra-pro": {
+"detail": "$2.00 in · $12.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-terra-pro",
+"name": "OpenAI: GPT-5.6 Terra Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-terra-pro"
+},
+"openai/gpt-5.6-terra-pro:batch": {
+"detail": "$1.00 in · $6.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-terra-pro:batch",
+"name": "OpenAI: GPT-5.6 Terra Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-terra-pro:batch"
+},
+"openai/gpt-5.6-terra:batch": {
+"detail": "$1.00 in · $6.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-5.6-terra:batch",
+"name": "OpenAI: GPT-5.6 Terra (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-5.6-terra:batch"
+},
+"openai/gpt-6-astra": {
+"detail": "$10.00 in · $50.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-astra",
+"name": "OpenAI: GPT-6 Astra",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-astra"
+},
+"openai/gpt-6-astra-pro": {
+"detail": "$10.00 in · $50.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-astra-pro",
+"name": "OpenAI: GPT-6 Astra Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-astra-pro"
+},
+"openai/gpt-6-astra-pro:batch": {
+"detail": "$5.00 in · $25.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-astra-pro:batch",
+"name": "OpenAI: GPT-6 Astra Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-astra-pro:batch"
+},
+"openai/gpt-6-astra:batch": {
+"detail": "$5.00 in · $25.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-astra:batch",
+"name": "OpenAI: GPT-6 Astra (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-astra:batch"
+},
+"openai/gpt-6-luna": {
+"detail": "$0.10 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-luna",
+"name": "OpenAI: GPT-6 Luna",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-luna"
+},
+"openai/gpt-6-luna-pro": {
+"detail": "$0.10 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-luna-pro",
+"name": "OpenAI: GPT-6 Luna Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-luna-pro"
+},
+"openai/gpt-6-luna-pro:batch": {
+"detail": "$0.05 in · $0.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-luna-pro:batch",
+"name": "OpenAI: GPT-6 Luna Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-luna-pro:batch"
+},
+"openai/gpt-6-luna:batch": {
+"detail": "$0.05 in · $0.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-luna:batch",
+"name": "OpenAI: GPT-6 Luna (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-luna:batch"
+},
+"openai/gpt-6-sol": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-sol",
+"name": "OpenAI: GPT-6 Sol",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-sol"
+},
+"openai/gpt-6-sol-pro": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-sol-pro",
+"name": "OpenAI: GPT-6 Sol Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-sol-pro"
+},
+"openai/gpt-6-sol-pro:batch": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-sol-pro:batch",
+"name": "OpenAI: GPT-6 Sol Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-sol-pro:batch"
+},
+"openai/gpt-6-sol:batch": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6-sol:batch",
+"name": "OpenAI: GPT-6 Sol (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6-sol:batch"
+},
+"openai/gpt-6.1-sol": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.1-sol",
+"name": "OpenAI: GPT-6.1 Sol",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.1-sol"
+},
+"openai/gpt-6.1-sol-pro": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.1-sol-pro",
+"name": "OpenAI: GPT-6.1 Sol Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.1-sol-pro"
+},
+"openai/gpt-6.1-sol-pro:batch": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.1-sol-pro:batch",
+"name": "OpenAI: GPT-6.1 Sol Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.1-sol-pro:batch"
+},
+"openai/gpt-6.1-sol:batch": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.1-sol:batch",
+"name": "OpenAI: GPT-6.1 Sol (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.1-sol:batch"
+},
+"openai/gpt-6.1-terra": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.1-terra",
+"name": "OpenAI: GPT-6.1 Terra",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.1-terra"
+},
+"openai/gpt-6.1-terra-pro": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.1-terra-pro",
+"name": "OpenAI: GPT-6.1 Terra Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.1-terra-pro"
+},
+"openai/gpt-6.1-terra-pro:batch": {
+"detail": "$0.50 in · $2.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.1-terra-pro:batch",
+"name": "OpenAI: GPT-6.1 Terra Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.1-terra-pro:batch"
+},
+"openai/gpt-6.1-terra:batch": {
+"detail": "$0.50 in · $2.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.1-terra:batch",
+"name": "OpenAI: GPT-6.1 Terra (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.1-terra:batch"
+},
+"openai/gpt-6.2-astra": {
+"detail": "$8.00 in · $40.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.2-astra",
+"name": "OpenAI: GPT-6.2 Astra",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.2-astra"
+},
+"openai/gpt-6.2-astra-pro": {
+"detail": "$8.00 in · $40.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.2-astra-pro",
+"name": "OpenAI: GPT-6.2 Astra Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.2-astra-pro"
+},
+"openai/gpt-6.2-astra-pro:batch": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.2-astra-pro:batch",
+"name": "OpenAI: GPT-6.2 Astra Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.2-astra-pro:batch"
+},
+"openai/gpt-6.2-astra:batch": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.2-astra:batch",
+"name": "OpenAI: GPT-6.2 Astra (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.2-astra:batch"
+},
+"openai/gpt-6.2-sol": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.2-sol",
+"name": "OpenAI: GPT-6.2 Sol",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.2-sol"
+},
+"openai/gpt-6.2-sol-pro": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.2-sol-pro",
+"name": "OpenAI: GPT-6.2 Sol Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.2-sol-pro"
+},
+"openai/gpt-6.2-sol-pro:batch": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.2-sol-pro:batch",
+"name": "OpenAI: GPT-6.2 Sol Pro (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.2-sol-pro:batch"
+},
+"openai/gpt-6.2-sol:batch": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.2-sol:batch",
+"name": "OpenAI: GPT-6.2 Sol (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.2-sol:batch"
+},
+"openai/gpt-6.3-astra": {
+"detail": "$8.00 in · $40.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.3-astra",
+"name": "OpenAI: GPT-6.3 Astra",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.3-astra"
+},
+"openai/gpt-6.3-astra:batch": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openai/gpt-6.3-astra:batch",
+"name": "OpenAI: GPT-6.3 Astra (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-6.3-astra:batch"
+},
+"openai/gpt-audio": {
+"detail": "$2.50 in · $10.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-audio",
+"name": "OpenAI: GPT Audio",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-audio"
+},
+"openai/gpt-audio-mini": {
+"detail": "$0.60 in · $2.40 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openai/gpt-audio-mini",
+"name": "OpenAI: GPT Audio Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-audio-mini"
+},
+"openai/gpt-chat-latest": {
+"detail": "$5.00 in · $30.00 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "openai/gpt-chat-latest",
+"name": "OpenAI: GPT Chat Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-chat-latest"
+},
+"openai/gpt-oss-120b": {
+"detail": "$0.037 in · $0.17 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "openai/gpt-oss-120b",
+"name": "OpenAI: gpt-oss-120b",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-oss-120b"
+},
+"openai/gpt-oss-120b:batch": {
+"detail": "$0.0296 in · $0.136 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "openai/gpt-oss-120b:batch",
+"name": "OpenAI: gpt-oss-120b (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-oss-120b:batch"
+},
+"openai/gpt-oss-20b": {
+"detail": "$0.03 in · $0.13 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "openai/gpt-oss-20b",
+"name": "OpenAI: gpt-oss-20b",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-oss-20b"
+},
+"openai/gpt-oss-20b:batch": {
+"detail": "$0.024 in · $0.112 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "openai/gpt-oss-20b:batch",
+"name": "OpenAI: gpt-oss-20b (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-oss-20b:batch"
+},
+"openai/gpt-oss-safeguard-20b": {
+"detail": "$0.17 in · $0.36 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "openai/gpt-oss-safeguard-20b",
+"name": "OpenAI: gpt-oss-safeguard-20b",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openai/gpt-oss-safeguard-20b"
+},
+"openrouter/auto": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 1.9M context",
+"group": "OpenRouter",
+"id": "openrouter/auto",
+"name": "Auto Router",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openrouter/auto"
+},
+"openrouter/auto-beta": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 1.9M context",
+"group": "OpenRouter",
+"id": "openrouter/auto-beta",
+"name": "Auto Router (Beta)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openrouter/auto-beta"
+},
+"openrouter/auto-code": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 1.9M context",
+"group": "OpenRouter",
+"id": "openrouter/auto-code",
+"name": "Auto Code",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openrouter/auto-code"
+},
+"openrouter/bodybuilder": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "openrouter/bodybuilder",
+"name": "Body Builder (beta)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openrouter/bodybuilder"
+},
+"openrouter/free": {
+"detail": "free · 200K context",
+"group": "OpenRouter",
+"id": "openrouter/free",
+"name": "Free Models Router",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openrouter/free"
+},
+"openrouter/fusion": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "openrouter/fusion",
+"name": "OpenRouter: Fusion",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openrouter/fusion"
+},
+"openrouter/pareto-code": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 1.9M context",
+"group": "OpenRouter",
+"id": "openrouter/pareto-code",
+"name": "Pareto Code Router",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/openrouter/pareto-code"
+},
+"particle-ai/particle-1": {
+"detail": "$0.07 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "particle-ai/particle-1",
+"name": "Particle AI: Particle-1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/particle-ai/particle-1"
+},
+"perceptron/perceptron-mk1": {
+"detail": "$0.15 in · $1.50 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "perceptron/perceptron-mk1",
+"name": "Perceptron: Perceptron Mk1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/perceptron/perceptron-mk1"
+},
+"perceptron/perceptron-mk1.5": {
+"detail": "$0.15 in · $1.50 out per 1M · 36K context",
+"group": "OpenRouter",
+"id": "perceptron/perceptron-mk1.5",
+"name": "Perceptron: Perceptron Mk1.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/perceptron/perceptron-mk1.5"
+},
+"perplexity/sonar": {
+"detail": "$1.00 in · $1.00 out per 1M · 127K context",
+"group": "OpenRouter",
+"id": "perplexity/sonar",
+"name": "Perplexity: Sonar",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/perplexity/sonar"
+},
+"perplexity/sonar-deep-research": {
+"detail": "$2.00 in · $8.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "perplexity/sonar-deep-research",
+"name": "Perplexity: Sonar Deep Research",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/perplexity/sonar-deep-research"
+},
+"perplexity/sonar-pro": {
+"detail": "$3.00 in · $15.00 out per 1M · 200K context",
+"group": "OpenRouter",
+"id": "perplexity/sonar-pro",
+"name": "Perplexity: Sonar Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/perplexity/sonar-pro"
+},
+"perplexity/sonar-pro-search": {
+"detail": "$3.00 in · $15.00 out per 1M · 200K context",
+"group": "OpenRouter",
+"id": "perplexity/sonar-pro-search",
+"name": "Perplexity: Sonar Pro Search",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/perplexity/sonar-pro-search"
+},
+"perplexity/sonar-reasoning-pro": {
+"detail": "$2.00 in · $8.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "perplexity/sonar-reasoning-pro",
+"name": "Perplexity: Sonar Reasoning Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/perplexity/sonar-reasoning-pro"
+},
+"prime-intellect/intellect-4": {
+"detail": "$0.10 in · $0.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "prime-intellect/intellect-4",
+"name": "Prime Intellect: INTELLECT-4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/prime-intellect/intellect-4"
+},
+"prime-intellect/intellect-4:free": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "prime-intellect/intellect-4:free",
+"name": "Prime Intellect: INTELLECT-4 (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/prime-intellect/intellect-4:free"
+},
+"prism-ml/ternary-bonsai-2-27b": {
+"detail": "$0.075 in · $0.50 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "prism-ml/ternary-bonsai-2-27b",
+"name": "PrismML: Ternary Bonsai 2 27B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/prism-ml/ternary-bonsai-2-27b"
+},
+"prism-ml/ternary-bonsai-2-9b": {
+"detail": "$0.08 in · $0.13 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "prism-ml/ternary-bonsai-2-9b",
+"name": "PrismML: Ternary Bonsai 2 9B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/prism-ml/ternary-bonsai-2-9b"
+},
+"qwen/qwen-2.5-72b-instruct": {
+"detail": "$0.36 in · $0.40 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "qwen/qwen-2.5-72b-instruct",
+"name": "Qwen2.5 72B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen-2.5-72b-instruct"
+},
+"qwen/qwen-2.5-coder-32b-instruct": {
+"detail": "$0.66 in · $1.00 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "qwen/qwen-2.5-coder-32b-instruct",
+"name": "Qwen2.5 Coder 32B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct"
+},
+"qwen/qwen-plus": {
+"detail": "$0.26 in · $0.78 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen-plus",
+"name": "Qwen: Qwen-Plus",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen-plus"
+},
+"qwen/qwen2.5-vl-72b-instruct": {
+"detail": "$0.80 in · $1.00 out per 1M · 128K context",
+"group": "OpenRouter",
+"id": "qwen/qwen2.5-vl-72b-instruct",
+"name": "Qwen: Qwen2.5 VL 72B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen2.5-vl-72b-instruct"
+},
+"qwen/qwen3-14b": {
+"detail": "$0.12 in · $0.24 out per 1M · 40K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-14b",
+"name": "Qwen: Qwen3 14B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-14b"
+},
+"qwen/qwen3-235b-a22b-2507": {
+"detail": "$0.09 in · $0.55 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-235b-a22b-2507",
+"name": "Qwen: Qwen3 235B A22B Instruct 2507",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-235b-a22b-2507"
+},
+"qwen/qwen3-30b-a3b": {
+"detail": "$0.12 in · $0.50 out per 1M · 40K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-30b-a3b",
+"name": "Qwen: Qwen3 30B A3B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-30b-a3b"
+},
+"qwen/qwen3-30b-a3b-instruct-2507": {
+"detail": "$0.10 in · $0.30 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-30b-a3b-instruct-2507",
+"name": "Qwen: Qwen3 30B A3B Instruct 2507",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507"
+},
+"qwen/qwen3-32b": {
+"detail": "$0.08 in · $0.28 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-32b",
+"name": "Qwen: Qwen3 32B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-32b"
+},
+"qwen/qwen3-coder": {
+"detail": "$0.30 in · $1.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-coder",
+"name": "Qwen: Qwen3 Coder 480B A35B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-coder"
+},
+"qwen/qwen3-coder-30b-a3b-instruct": {
+"detail": "$0.15 in · $0.60 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-coder-30b-a3b-instruct",
+"name": "Qwen: Qwen3 Coder 30B A3B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct"
+},
+"qwen/qwen3-coder-flash": {
+"detail": "$0.195 in · $0.975 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-coder-flash",
+"name": "Qwen: Qwen3 Coder Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-coder-flash"
+},
+"qwen/qwen3-coder-next": {
+"detail": "$0.12 in · $0.80 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-coder-next",
+"name": "Qwen: Qwen3 Coder Next",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-coder-next"
+},
+"qwen/qwen3-next-80b-a3b-instruct": {
+"detail": "$0.10 in · $1.10 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-next-80b-a3b-instruct",
+"name": "Qwen: Qwen3 Next 80B A3B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-next-80b-a3b-instruct"
+},
+"qwen/qwen3-vl-235b-a22b-instruct": {
+"detail": "$0.21 in · $1.90 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-vl-235b-a22b-instruct",
+"name": "Qwen: Qwen3 VL 235B A22B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-vl-235b-a22b-instruct"
+},
+"qwen/qwen3-vl-30b-a3b-instruct": {
+"detail": "$0.15 in · $0.60 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-vl-30b-a3b-instruct",
+"name": "Qwen: Qwen3 VL 30B A3B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-vl-30b-a3b-instruct"
+},
+"qwen/qwen3-vl-8b-instruct": {
+"detail": "$0.25 in · $0.75 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3-vl-8b-instruct",
+"name": "Qwen: Qwen3 VL 8B Instruct",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3-vl-8b-instruct"
+},
+"qwen/qwen3.5-122b-a10b": {
+"detail": "$0.26 in · $2.08 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-122b-a10b",
+"name": "Qwen: Qwen3.5-122B-A10B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-122b-a10b"
+},
+"qwen/qwen3.5-27b": {
+"detail": "$0.26 in · $2.60 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-27b",
+"name": "Qwen: Qwen3.5-27B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-27b"
+},
+"qwen/qwen3.5-27b:tee": {
+"detail": "$0.225 in · $1.88 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-27b:tee",
+"name": "Qwen: Qwen3.5-27B (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-27b:tee"
+},
+"qwen/qwen3.5-35b-a3b": {
+"detail": "$0.065 in · $0.75 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-35b-a3b",
+"name": "Qwen: Qwen3.5-35B-A3B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-35b-a3b"
+},
+"qwen/qwen3.5-397b-a17b": {
+"detail": "$0.45 in · $3.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-397b-a17b",
+"name": "Qwen: Qwen3.5 397B A17B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-397b-a17b"
+},
+"qwen/qwen3.5-9b": {
+"detail": "$0.085 in · $0.125 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-9b",
+"name": "Qwen: Qwen3.5-9B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-9b"
+},
+"qwen/qwen3.5-flash-02-23": {
+"detail": "$0.065 in · $0.26 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-flash-02-23",
+"name": "Qwen: Qwen3.5-Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-flash-02-23"
+},
+"qwen/qwen3.5-plus-02-15": {
+"detail": "$0.26 in · $1.56 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-plus-02-15",
+"name": "Qwen: Qwen3.5 Plus 2026-02-15",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-plus-02-15"
+},
+"qwen/qwen3.5-plus-20260420": {
+"detail": "$0.30 in · $1.80 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.5-plus-20260420",
+"name": "Qwen: Qwen3.5 Plus 2026-04-20",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.5-plus-20260420"
+},
+"qwen/qwen3.6-27b": {
+"detail": "$0.45 in · $3.20 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.6-27b",
+"name": "Qwen: Qwen3.6 27B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.6-27b"
+},
+"qwen/qwen3.6-27b:tee": {
+"detail": "$0.31 in · $3.04 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.6-27b:tee",
+"name": "Qwen: Qwen3.6 27B (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.6-27b:tee"
+},
+"qwen/qwen3.6-35b-a3b": {
+"detail": "$0.12 in · $0.90 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.6-35b-a3b",
+"name": "Qwen: Qwen3.6 35B A3B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b"
+},
+"qwen/qwen3.6-flash": {
+"detail": "$0.1875 in · $1.125 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.6-flash",
+"name": "Qwen: Qwen3.6 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.6-flash"
+},
+"qwen/qwen3.6-plus": {
+"detail": "$0.325 in · $1.95 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.6-plus",
+"name": "Qwen: Qwen3.6 Plus",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.6-plus"
+},
+"qwen/qwen3.7-flash": {
+"detail": "$0.03 in · $0.13 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.7-flash",
+"name": "Qwen: Qwen3.7 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.7-flash"
+},
+"qwen/qwen3.7-max": {
+"detail": "$1.475 in · $4.425 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.7-max",
+"name": "Qwen: Qwen3.7 Max",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.7-max"
+},
+"qwen/qwen3.7-plus": {
+"detail": "$0.32 in · $1.28 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.7-plus",
+"name": "Qwen: Qwen3.7 Plus",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.7-plus"
+},
+"qwen/qwen3.7-plus:batch": {
+"detail": "$0.23 in · $0.92 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.7-plus:batch",
+"name": "Qwen: Qwen3.7 Plus (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.7-plus:batch"
+},
+"qwen/qwen3.8-2.4t-a95b": {
+"detail": "$2.00 in · $6.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-2.4t-a95b",
+"name": "Qwen: Qwen3.8 2.4T A95B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-2.4t-a95b"
+},
+"qwen/qwen3.8-27b": {
+"detail": "$0.06 in · $1.96 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-27b",
+"name": "Qwen: Qwen3.8 27B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-27b"
+},
+"qwen/qwen3.8-27b:batch": {
+"detail": "$0.16 in · $2.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-27b:batch",
+"name": "Qwen: Qwen3.8 27B (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-27b:batch"
+},
+"qwen/qwen3.8-27b:tee": {
+"detail": "$0.075 in · $1.56 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-27b:tee",
+"name": "Qwen: Qwen3.8 27B (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-27b:tee"
+},
+"qwen/qwen3.8-flash": {
+"detail": "$0.15 in · $0.47 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-flash",
+"name": "Qwen: Qwen3.8 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-flash"
+},
+"qwen/qwen3.8-max-0902": {
+"detail": "$2.00 in · $6.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-max-0902",
+"name": "Qwen: Qwen3.8 Max (0902)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-max-0902"
+},
+"qwen/qwen3.8-max-0902:batch": {
+"detail": "$1.15 in · $3.45 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-max-0902:batch",
+"name": "Qwen: Qwen3.8 Max (0902) (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-max-0902:batch"
+},
+"qwen/qwen3.8-max-prime": {
+"detail": "$4.00 in · $12.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-max-prime",
+"name": "Qwen: Qwen3.8 Max Prime",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-max-prime"
+},
+"qwen/qwen3.8-omni-flash": {
+"detail": "$0.15 in · $0.47 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen3.8-omni-flash",
+"name": "Qwen: Qwen3.8 Omni Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen3.8-omni-flash"
+},
+"qwen/qwen4-35b-a3b": {
+"detail": "$0.02 in · $0.15 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen4-35b-a3b",
+"name": "Qwen: Qwen4 35B A3B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen4-35b-a3b"
+},
+"qwen/qwen4-35b-a3b:batch": {
+"detail": "$0.03 in · $0.18 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen4-35b-a3b:batch",
+"name": "Qwen: Qwen4 35B A3B (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen4-35b-a3b:batch"
+},
+"qwen/qwen4-35b-a3b:tee": {
+"detail": "$0.029 in · $0.175 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen4-35b-a3b:tee",
+"name": "Qwen: Qwen4 35B A3B (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen4-35b-a3b:tee"
+},
+"qwen/qwen4-max": {
+"detail": "$1.425 in · $4.275 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "qwen/qwen4-max",
+"name": "Qwen: Qwen4 Max",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/qwen/qwen4-max"
+},
+"radixark/daisyrose-27b": {
+"detail": "$0.20 in · $2.50 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "radixark/daisyrose-27b",
+"name": "RadixArk: DaisyRose 27B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/radixark/daisyrose-27b"
+},
+"recursive/flint-v1.1:free": {
+"detail": "free · 262K context",
+"group": "OpenRouter",
+"id": "recursive/flint-v1.1:free",
+"name": "Recursive: Flint 1.1 (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/recursive/flint-v1.1:free"
+},
+"reflection/beam-1.0-501b-a23b": {
+"detail": "$0.125 in · $0.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "reflection/beam-1.0-501b-a23b",
+"name": "Reflection: Beam 1.0 501B A23B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/reflection/beam-1.0-501b-a23b"
+},
+"rekaai/reka-edge": {
+"detail": "$0.10 in · $0.10 out per 1M · 16K context",
+"group": "OpenRouter",
+"id": "rekaai/reka-edge",
+"name": "Reka Edge",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/rekaai/reka-edge"
+},
+"rekaai/reka-flash-3": {
+"detail": "$0.10 in · $0.20 out per 1M · 65K context",
+"group": "OpenRouter",
+"id": "rekaai/reka-flash-3",
+"name": "Reka Flash 3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/rekaai/reka-flash-3"
+},
+"relace/relace-apply-3": {
+"detail": "$0.85 in · $1.25 out per 1M · 256K context",
+"group": "OpenRouter",
+"id": "relace/relace-apply-3",
+"name": "Relace: Relace Apply 3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/relace/relace-apply-3"
+},
+"relace/relace-search": {
+"detail": "$1.00 in · $3.00 out per 1M · 256K context",
+"group": "OpenRouter",
+"id": "relace/relace-search",
+"name": "Relace: Relace Search",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/relace/relace-search"
+},
+"ricursiveai/ripple-65b-preview": {
+"detail": "$0.20 in · $0.60 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "ricursiveai/ripple-65b-preview",
+"name": "Ricursive: Ripple 65B Preview",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/ricursiveai/ripple-65b-preview"
+},
+"sakana/fugu-max": {
+"detail": "$2.00 in · $6.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "sakana/fugu-max",
+"name": "Sakana: Fugu Max",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/sakana/fugu-max"
+},
+"sakana/fugu-ultra": {
+"detail": "$5.00 in · $30.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "sakana/fugu-ultra",
+"name": "Sakana: Fugu Ultra",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/sakana/fugu-ultra"
+},
+"sakana/fugu-ultra-v2": {
+"detail": "$5.00 in · $30.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "sakana/fugu-ultra-v2",
+"name": "Sakana: Fugu Ultra v2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/sakana/fugu-ultra-v2"
+},
+"sakana/sakana-namazu": {
+"detail": "$1.90 in · $6.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "sakana/sakana-namazu",
+"name": "Sakana: Sakana Namazu",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/sakana/sakana-namazu"
+},
+"sao10k/l3-lunaris-8b": {
+"detail": "$0.04 in · $0.05 out per 1M · 8K context",
+"group": "OpenRouter",
+"id": "sao10k/l3-lunaris-8b",
+"name": "Sao10K: Llama 3 8B Lunaris",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/sao10k/l3-lunaris-8b"
+},
+"scaledown/extract": {
+"detail": "$0.04 in · free out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "scaledown/extract",
+"name": "ScaleDown: Extract",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/scaledown/extract"
+},
+"scaledown/summarize": {
+"detail": "$0.04 in · free out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "scaledown/summarize",
+"name": "ScaleDown: Summarize",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/scaledown/summarize"
+},
+"scaledown/toolcall-fast:free": {
+"detail": "free · 100K context",
+"group": "OpenRouter",
+"id": "scaledown/toolcall-fast:free",
+"name": "ScaleDown: Toolcall Fast (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/scaledown/toolcall-fast:free"
+},
+"scaledown/toolcall:free": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "scaledown/toolcall:free",
+"name": "ScaleDown: Toolcall (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/scaledown/toolcall:free"
+},
+"stepfun/step-3.7-flash": {
+"detail": "$0.20 in · $1.15 out per 1M · 256K context",
+"group": "OpenRouter",
+"id": "stepfun/step-3.7-flash",
+"name": "StepFun: Step 3.7 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/stepfun/step-3.7-flash"
+},
+"stepfun/step-5": {
+"detail": "$1.00 in · $2.70 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "stepfun/step-5",
+"name": "StepFun: Step 5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/stepfun/step-5"
+},
+"tencent/hy-mt2-1.8b": {
+"detail": "$0.044 in · $0.177 out per 1M · 8K context",
+"group": "OpenRouter",
+"id": "tencent/hy-mt2-1.8b",
+"name": "Tencent: Hy-MT2-1.8B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/tencent/hy-mt2-1.8b"
+},
+"tencent/hy-mt2-30b-a3b": {
+"detail": "$0.074 in · $0.295 out per 1M · 8K context",
+"group": "OpenRouter",
+"id": "tencent/hy-mt2-30b-a3b",
+"name": "Tencent: Hy-MT2-30B-A3B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/tencent/hy-mt2-30b-a3b"
+},
+"tencent/hy-mt2-7b": {
+"detail": "$0.074 in · $0.295 out per 1M · 8K context",
+"group": "OpenRouter",
+"id": "tencent/hy-mt2-7b",
+"name": "Tencent: Hy-MT2-7B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/tencent/hy-mt2-7b"
+},
+"tencent/hy4": {
+"detail": "$0.417 in · $1.2505 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "tencent/hy4",
+"name": "Tencent: Hy4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/tencent/hy4"
+},
+"tencent/hy4-flash": {
+"detail": "$0.07 in · $0.281 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "tencent/hy4-flash",
+"name": "Tencent: Hy4 flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/tencent/hy4-flash"
+},
+"thedrummer/cydonia-24b-v4.1": {
+"detail": "$0.30 in · $0.50 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "thedrummer/cydonia-24b-v4.1",
+"name": "TheDrummer: Cydonia 24B V4.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thedrummer/cydonia-24b-v4.1"
+},
+"thedrummer/skyfall-36b-v2": {
+"detail": "$0.55 in · $0.80 out per 1M · 32K context",
+"group": "OpenRouter",
+"id": "thedrummer/skyfall-36b-v2",
+"name": "TheDrummer: Skyfall 36B V2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thedrummer/skyfall-36b-v2"
+},
+"thedrummer/unslopnemo-12b": {
+"detail": "$0.40 in · $0.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "thedrummer/unslopnemo-12b",
+"name": "TheDrummer: UnslopNemo 12B",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thedrummer/unslopnemo-12b"
+},
+"thinkingmachines/inkling": {
+"detail": "$1.20 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "thinkingmachines/inkling",
+"name": "Thinking Machines: Inkling",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thinkingmachines/inkling"
+},
+"thinkingmachines/inkling-2-mini": {
+"detail": "$0.0248 in · $0.099 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "thinkingmachines/inkling-2-mini",
+"name": "Thinking Machines: Inkling 2 Mini",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thinkingmachines/inkling-2-mini"
+},
+"thinkingmachines/inkling-2-mini:tee": {
+"detail": "$0.06 in · $0.24 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "thinkingmachines/inkling-2-mini:tee",
+"name": "Thinking Machines: Inkling 2 Mini (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thinkingmachines/inkling-2-mini:tee"
+},
+"thinkingmachines/inkling-2-small": {
+"detail": "$0.15 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "thinkingmachines/inkling-2-small",
+"name": "Thinking Machines: Inkling 2 Small",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thinkingmachines/inkling-2-small"
+},
+"thinkingmachines/inkling-small": {
+"detail": "$0.45 in · $1.20 out per 1M · 524K context",
+"group": "OpenRouter",
+"id": "thinkingmachines/inkling-small",
+"name": "Thinking Machines: Inkling Small",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thinkingmachines/inkling-small"
+},
+"thinkingmachines/inkling-small:batch": {
+"detail": "$0.36 in · $0.96 out per 1M · 524K context",
+"group": "OpenRouter",
+"id": "thinkingmachines/inkling-small:batch",
+"name": "Thinking Machines: Inkling Small (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/thinkingmachines/inkling-small:batch"
+},
+"tngtech/deepseek-r1t2-chimera": {
+"detail": "$1.00 in · $2.625 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "tngtech/deepseek-r1t2-chimera",
+"name": "TNG: DeepSeek R1T2 Chimera",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/tngtech/deepseek-r1t2-chimera"
+},
+"typesafe/jev-router": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "typesafe/jev-router",
+"name": "TypeSafe: Jev Router",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/typesafe/jev-router"
+},
+"upstage/solar-mini-4-5": {
+"detail": "$0.03 in · $0.12 out per 1M · 524K context",
+"group": "OpenRouter",
+"id": "upstage/solar-mini-4-5",
+"name": "Upstage: Solar Mini 4.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/upstage/solar-mini-4-5"
+},
+"upstage/solar-pro-4-contributor": {
+"detail": "$0.09 in · $0.36 out per 1M · 524K context",
+"group": "OpenRouter",
+"id": "upstage/solar-pro-4-contributor",
+"name": "Upstage: Solar Pro 4 Contributor",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/upstage/solar-pro-4-contributor"
+},
+"upstage/solar-pro4": {
+"detail": "$0.15 in · $0.60 out per 1M · 524K context",
+"group": "OpenRouter",
+"id": "upstage/solar-pro4",
+"name": "Upstage: Solar Pro 4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/upstage/solar-pro4"
+},
+"writer/palmyra-x5": {
+"detail": "$0.60 in · $6.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "writer/palmyra-x5",
+"name": "Writer: Palmyra X5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/writer/palmyra-x5"
+},
+"x-ai/grok-4.20": {
+"detail": "$1.25 in · $2.50 out per 1M · 1.9M context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.20",
+"name": "SpaceXSI: Grok 4.20",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.20"
+},
+"x-ai/grok-4.20-multi-agent": {
+"detail": "$1.25 in · $2.50 out per 1M · 1.9M context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.20-multi-agent",
+"name": "SpaceXSI: Grok 4.20 Multi-Agent",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.20-multi-agent"
+},
+"x-ai/grok-4.3": {
+"detail": "$1.25 in · $2.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.3",
+"name": "SpaceXSI: Grok 4.3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.3"
+},
+"x-ai/grok-4.3:batch": {
+"detail": "$1.00 in · $2.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.3:batch",
+"name": "SpaceXSI: Grok 4.3 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.3:batch"
+},
+"x-ai/grok-4.5": {
+"detail": "$2.00 in · $6.00 out per 1M · 500K context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.5",
+"name": "SpaceXSI: Grok 4.5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.5"
+},
+"x-ai/grok-4.6": {
+"detail": "$2.00 in · $6.00 out per 1M · 500K context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.6",
+"name": "SpaceXSI: Grok 4.6",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.6"
+},
+"x-ai/grok-4.6:batch": {
+"detail": "$1.60 in · $4.80 out per 1M · 500K context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.6:batch",
+"name": "SpaceXSI: Grok 4.6 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.6:batch"
+},
+"x-ai/grok-4.7": {
+"detail": "$2.00 in · $6.00 out per 1M · 500K context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.7",
+"name": "SpaceXSI: Grok 4.7",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.7"
+},
+"x-ai/grok-4.7:batch": {
+"detail": "$1.60 in · $4.80 out per 1M · 500K context",
+"group": "OpenRouter",
+"id": "x-ai/grok-4.7:batch",
+"name": "SpaceXSI: Grok 4.7 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/x-ai/grok-4.7:batch"
+},
+"xiaomi/mimo-v2.6-flash": {
+"detail": "$0.14 in · $0.28 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "xiaomi/mimo-v2.6-flash",
+"name": "Xiaomi: MiMo-V2.6-Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash"
+},
+"xiaomi/mimo-v2.6-flash-mopd": {
+"detail": "$0.50 in · $1.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "xiaomi/mimo-v2.6-flash-mopd",
+"name": "Xiaomi: MiMo-V2.6-Flash-MOPD",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd"
+},
+"xiaomi/mimo-v2.6-pro": {
+"detail": "$0.435 in · $0.87 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "xiaomi/mimo-v2.6-pro",
+"name": "Xiaomi: MiMo-V2.6-Pro",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/xiaomi/mimo-v2.6-pro"
+},
+"xiaomi/mimo-v2.6-pro-ultraspeed": {
+"detail": "$4.35 in · $8.70 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+"name": "Xiaomi: MiMo-V2.6-Pro-UltraSpeed",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/xiaomi/mimo-v2.6-pro-ultraspeed"
+},
+"z-ai/glm-4.5-air": {
+"detail": "$0.20 in · $1.10 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-4.5-air",
+"name": "Z.ai: GLM 4.5 Air",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-4.5-air"
+},
+"z-ai/glm-4.6": {
+"detail": "$0.50 in · $2.00 out per 1M · 202K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-4.6",
+"name": "Z.ai: GLM 4.6",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-4.6"
+},
+"z-ai/glm-4.6v": {
+"detail": "$0.30 in · $0.90 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-4.6v",
+"name": "Z.ai: GLM 4.6V",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-4.6v"
+},
+"z-ai/glm-4.7": {
+"detail": "$0.40 in · $1.75 out per 1M · 202K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-4.7",
+"name": "Z.ai: GLM 4.7",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-4.7"
+},
+"z-ai/glm-4.7-flash": {
+"detail": "$0.0605 in · $0.40 out per 1M · 131K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-4.7-flash",
+"name": "Z.ai: GLM 4.7 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-4.7-flash"
+},
+"z-ai/glm-5": {
+"detail": "$0.60 in · $1.92 out per 1M · 204K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5",
+"name": "Z.ai: GLM 5",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5"
+},
+"z-ai/glm-5.1": {
+"detail": "$0.94 in · $2.95 out per 1M · 204K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.1",
+"name": "Z.ai: GLM 5.1",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.1"
+},
+"z-ai/glm-5.1:tee": {
+"detail": "$0.94 in · $2.95 out per 1M · 202K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.1:tee",
+"name": "Z.ai: GLM 5.1 (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.1:tee"
+},
+"z-ai/glm-5.2": {
+"detail": "$0.62 in · $2.42 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.2",
+"name": "Z.ai: GLM 5.2",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.2"
+},
+"z-ai/glm-5.3": {
+"detail": "$0.0697 in · $1.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3",
+"name": "Z.ai: GLM 5.3",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3"
+},
+"z-ai/glm-5.3-flash": {
+"detail": "$0.042 in · $0.184 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3-flash",
+"name": "Z.ai: GLM 5.3 Flash",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3-flash"
+},
+"z-ai/glm-5.3-flash:batch": {
+"detail": "$0.023 in · $0.068 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3-flash:batch",
+"name": "Z.ai: GLM 5.3 Flash (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3-flash:batch"
+},
+"z-ai/glm-5.3-flash:tee": {
+"detail": "$0.08 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3-flash:tee",
+"name": "Z.ai: GLM 5.3 Flash (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3-flash:tee"
+},
+"z-ai/glm-5.3-flashx": {
+"detail": "$0.37 in · $1.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3-flashx",
+"name": "Z.ai: GLM 5.3 FlashX",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3-flashx"
+},
+"z-ai/glm-5.3-flashx-legal": {
+"detail": "$0.37 in · $1.25 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3-flashx-legal",
+"name": "Z.ai: GLM 5.3 FlashX Legal",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3-flashx-legal"
+},
+"z-ai/glm-5.3-prime": {
+"detail": "$1.68 in · $5.28 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3-prime",
+"name": "Z.ai: GLM 5.3 Prime",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3-prime"
+},
+"z-ai/glm-5.3:batch": {
+"detail": "$0.28 in · $1.249 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3:batch",
+"name": "Z.ai: GLM 5.3 (batch)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3:batch"
+},
+"z-ai/glm-5.3:free": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.3:free",
+"name": "Z.ai: GLM 5.3 (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.3:free"
+},
+"z-ai/glm-5.4": {
+"detail": "$1.40 in · $4.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5.4",
+"name": "Z.ai: GLM 5.4",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5.4"
+},
+"z-ai/glm-5v-turbo": {
+"detail": "$1.20 in · $4.00 out per 1M · 202K context",
+"group": "OpenRouter",
+"id": "z-ai/glm-5v-turbo",
+"name": "Z.ai: GLM 5V Turbo",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/z-ai/glm-5v-turbo"
+},
+"~anthropic/claude-fable-latest": {
+"detail": "$8.00 in · $40.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~anthropic/claude-fable-latest",
+"name": "Anthropic: Claude Fable Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~anthropic/claude-fable-latest"
+},
+"~anthropic/claude-haiku-latest": {
+"detail": "$0.10 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~anthropic/claude-haiku-latest",
+"name": "Anthropic: Claude Haiku Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~anthropic/claude-haiku-latest"
+},
+"~anthropic/claude-opus-latest": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~anthropic/claude-opus-latest",
+"name": "Anthropic: Claude Opus Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~anthropic/claude-opus-latest"
+},
+"~anthropic/claude-sonnet-latest": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~anthropic/claude-sonnet-latest",
+"name": "Anthropic: Claude Sonnet Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~anthropic/claude-sonnet-latest"
+},
+"~deepseek/deepseek-flash-latest": {
+"detail": "$0.034 in · $0.75 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~deepseek/deepseek-flash-latest",
+"name": "DeepSeek: DeepSeek Flash Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~deepseek/deepseek-flash-latest"
+},
+"~deepseek/deepseek-flash-latest:tee": {
+"detail": "$0.55 in · $1.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~deepseek/deepseek-flash-latest:tee",
+"name": "DeepSeek: DeepSeek Flash Latest (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~deepseek/deepseek-flash-latest:tee"
+},
+"~deepseek/deepseek-pro-latest": {
+"detail": "$0.66 in · $1.98 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~deepseek/deepseek-pro-latest",
+"name": "DeepSeek: DeepSeek Pro Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~deepseek/deepseek-pro-latest"
+},
+"~deepseek/deepseek-v4-flash-latest": {
+"detail": "$0.06 in · $0.18 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~deepseek/deepseek-v4-flash-latest",
+"name": "DeepSeek: DeepSeek V4 Flash Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~deepseek/deepseek-v4-flash-latest"
+},
+"~google/gemini-carbon-latest": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~google/gemini-carbon-latest",
+"name": "Google: Gemini Carbon Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~google/gemini-carbon-latest"
+},
+"~google/gemini-flash-latest": {
+"detail": "$1.50 in · $7.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~google/gemini-flash-latest",
+"name": "Google: Gemini Flash Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~google/gemini-flash-latest"
+},
+"~google/gemini-helium-latest": {
+"detail": "$1.50 in · $7.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~google/gemini-helium-latest",
+"name": "Google: Gemini Helium Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~google/gemini-helium-latest"
+},
+"~google/gemini-neon-latest": {
+"detail": "$3.00 in · $15.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~google/gemini-neon-latest",
+"name": "Google: Gemini Neon Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~google/gemini-neon-latest"
+},
+"~google/gemini-pro-latest": {
+"detail": "$4.00 in · $20.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~google/gemini-pro-latest",
+"name": "Google: Gemini Pro Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~google/gemini-pro-latest"
+},
+"~moonshotai/kimi-latest": {
+"detail": "$0.192 in · $15.90 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~moonshotai/kimi-latest",
+"name": "MoonshotAI: Kimi Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~moonshotai/kimi-latest"
+},
+"~moonshotai/kimi-latest:tee": {
+"detail": "$1.85 in · $9.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~moonshotai/kimi-latest:tee",
+"name": "MoonshotAI: Kimi Latest (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~moonshotai/kimi-latest:tee"
+},
+"~moonshotai/kimi-pro-latest": {
+"detail": "$0.207 in · $8.10 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~moonshotai/kimi-pro-latest",
+"name": "MoonshotAI: Kimi Pro Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~moonshotai/kimi-pro-latest"
+},
+"~openai/gpt-astra-latest": {
+"detail": "$8.00 in · $40.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~openai/gpt-astra-latest",
+"name": "OpenAI: GPT Astra Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~openai/gpt-astra-latest"
+},
+"~openai/gpt-luna-latest": {
+"detail": "$0.10 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~openai/gpt-luna-latest",
+"name": "OpenAI: GPT Luna Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~openai/gpt-luna-latest"
+},
+"~openai/gpt-mini-latest": {
+"detail": "$0.75 in · $4.50 out per 1M · 400K context",
+"group": "OpenRouter",
+"id": "~openai/gpt-mini-latest",
+"name": "OpenAI: GPT Mini Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~openai/gpt-mini-latest"
+},
+"~openai/gpt-sol-latest": {
+"detail": "$2.00 in · $10.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~openai/gpt-sol-latest",
+"name": "OpenAI: GPT Sol Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~openai/gpt-sol-latest"
+},
+"~openai/gpt-terra-latest": {
+"detail": "$1.00 in · $5.00 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~openai/gpt-terra-latest",
+"name": "OpenAI: GPT Terra Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~openai/gpt-terra-latest"
+},
+"~recursive/flint-latest:free": {
+"detail": "free · 262K context",
+"group": "OpenRouter",
+"id": "~recursive/flint-latest:free",
+"name": "Recursive: Flint Latest (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~recursive/flint-latest:free"
+},
+"~unbiased/pareto-latest": {
+"detail": "$-1000000.00 in · $-1000000.00 out per 1M · 262K context",
+"group": "OpenRouter",
+"id": "~unbiased/pareto-latest",
+"name": "Pareto Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~unbiased/pareto-latest"
+},
+"~x-ai/grok-latest": {
+"detail": "$2.00 in · $6.00 out per 1M · 500K context",
+"group": "OpenRouter",
+"id": "~x-ai/grok-latest",
+"name": "xAI: Grok Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~x-ai/grok-latest"
+},
+"~z-ai/glm-flash-latest": {
+"detail": "$0.042 in · $0.184 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~z-ai/glm-flash-latest",
+"name": "Z.ai: GLM Flash Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~z-ai/glm-flash-latest"
+},
+"~z-ai/glm-flash-latest:tee": {
+"detail": "$0.08 in · $0.50 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~z-ai/glm-flash-latest:tee",
+"name": "Z.ai: GLM Flash Latest (TEE)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~z-ai/glm-flash-latest:tee"
+},
+"~z-ai/glm-latest": {
+"detail": "$1.40 in · $4.40 out per 1M · 1M context",
+"group": "OpenRouter",
+"id": "~z-ai/glm-latest",
+"name": "Z.ai: GLM Latest",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~z-ai/glm-latest"
+},
+"~z-ai/glm-latest:free": {
+"detail": "free · 1M context",
+"group": "OpenRouter",
+"id": "~z-ai/glm-latest:free",
+"name": "Z.ai: GLM Latest (free)",
+"title": "New model on OpenRouter",
+"url": "https://openrouter.ai/~z-ai/glm-latest:free"
+}
+}

@@ -1,0 +1,498 @@
+{
+"ggml-org/llama.cpp#35153": {
+"detail": "#35153 · merged · muse-glimmer",
+"group": "ggml-org/llama.cpp",
+"id": "muse-glimmer : support Glimmer 1.5 vision and video (mtmd + converter)",
+"name": "muse-glimmer : support Glimmer 1.5 vision and video (mtmd + converter)",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35153"
+},
+"ggml-org/llama.cpp#35154": {
+"detail": "#35154 · open · muse-glimmer",
+"group": "ggml-org/llama.cpp",
+"id": "muse-glimmer / kv-cache : add --cache-type-k-swa / --cache-type-v-swa",
+"name": "muse-glimmer / kv-cache : add --cache-type-k-swa / --cache-type-v-swa",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35154"
+},
+"ggml-org/llama.cpp#35163": {
+"detail": "#35163 · open",
+"group": "ggml-org/llama.cpp",
+"id": "vocab : fix Unicode case splitting for GPT4O and TEKKEN",
+"name": "vocab : fix Unicode case splitting for GPT4O and TEKKEN",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35163"
+},
+"ggml-org/llama.cpp#35164": {
+"detail": "#35164 · open",
+"group": "ggml-org/llama.cpp",
+"id": "speculative : check llama_memory_seq_rm return value",
+"name": "speculative : check llama_memory_seq_rm return value",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35164"
+},
+"ggml-org/llama.cpp#35167": {
+"detail": "#35167 · open",
+"group": "ggml-org/llama.cpp",
+"id": "model : set layer inputs in gemma3",
+"name": "model : set layer inputs in gemma3",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35167"
+},
+"ggml-org/llama.cpp#35170": {
+"detail": "#35170 · open",
+"group": "ggml-org/llama.cpp",
+"id": "mtmd : fix Muse Glimmer video frame sampling to match Transformers",
+"name": "mtmd : fix Muse Glimmer video frame sampling to match Transformers",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35170"
+},
+"ggml-org/llama.cpp#35171": {
+"detail": "#35171 · open",
+"group": "ggml-org/llama.cpp",
+"id": "llama : validate pooling_type read from GGUF",
+"name": "llama : validate pooling_type read from GGUF",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35171"
+},
+"ggml-org/llama.cpp#35174": {
+"detail": "#35174 · open",
+"group": "ggml-org/llama.cpp",
+"id": "chat: accept Gemma 4 tool-call arguments in any order",
+"name": "chat: accept Gemma 4 tool-call arguments in any order",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35174"
+},
+"ggml-org/llama.cpp#35191": {
+"detail": "#35191 · open",
+"group": "ggml-org/llama.cpp",
+"id": "chat : Muse Glimmer / Muse Spark: honour disabled thinking and tool_choice none",
+"name": "chat : Muse Glimmer / Muse Spark: honour disabled thinking and tool_choice none",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35191"
+},
+"ggml-org/llama.cpp#35194": {
+"detail": "#35194 · open",
+"group": "ggml-org/llama.cpp",
+"id": "common : honor JSON schema in the Kimi K2 chat parser",
+"name": "common : honor JSON schema in the Kimi K2 chat parser",
+"title": "Model PR · ggml-org/llama.cpp",
+"url": "https://github.com/ggml-org/llama.cpp/pull/35194"
+},
+"google-gemini/gemini-cli#30871": {
+"detail": "#30871 · merged",
+"group": "google-gemini/gemini-cli",
+"id": "fix(ci): scope linter cache by runtime and ignore .gemini-linters",
+"name": "fix(ci): scope linter cache by runtime and ignore .gemini-linters",
+"title": "Model PR · google-gemini/gemini-cli",
+"url": "https://github.com/google-gemini/gemini-cli/pull/30871"
+},
+"google-gemini/gemini-cli#30914": {
+"detail": "#30914 · open",
+"group": "google-gemini/gemini-cli",
+"id": "fix(cli): load ~/.gemini/.env in untrusted folders",
+"name": "fix(cli): load ~/.gemini/.env in untrusted folders",
+"title": "Model PR · google-gemini/gemini-cli",
+"url": "https://github.com/google-gemini/gemini-cli/pull/30914"
+},
+"google-gemini/gemini-cli#30934": {
+"detail": "#30934 · open",
+"group": "google-gemini/gemini-cli",
+"id": "fix(core): cap function declarations at 128 to prevent Gemini API 400 errors",
+"name": "fix(core): cap function declarations at 128 to prevent Gemini API 400 errors",
+"title": "Model PR · google-gemini/gemini-cli",
+"url": "https://github.com/google-gemini/gemini-cli/pull/30934"
+},
+"google-gemini/gemini-cli#30935": {
+"detail": "#30935 · closed",
+"group": "google-gemini/gemini-cli",
+"id": "chore(audit): encrypted artifact capture probe for live Gemini key",
+"name": "chore(audit): encrypted artifact capture probe for live Gemini key",
+"title": "Model PR · google-gemini/gemini-cli",
+"url": "https://github.com/google-gemini/gemini-cli/pull/30935"
+},
+"googleapis/js-genai#2288": {
+"detail": "#2288 · merged",
+"group": "googleapis/js-genai",
+"id": "docs: refresh discovery docstrings and Gemini platform support notes",
+"name": "docs: refresh discovery docstrings and Gemini platform support notes",
+"title": "Model PR · googleapis/js-genai",
+"url": "https://github.com/googleapis/js-genai/pull/2288"
+},
+"googleapis/python-genai#3539": {
+"detail": "#3539 · open",
+"group": "googleapis/python-genai",
+"id": "fix: send learning_rate_multiplier in Gemini Developer API tuning requests",
+"name": "fix: send learning_rate_multiplier in Gemini Developer API tuning requests",
+"title": "Model PR · googleapis/python-genai",
+"url": "https://github.com/googleapis/python-genai/pull/3539"
+},
+"googleapis/python-genai#3551": {
+"detail": "#3551 · merged",
+"group": "googleapis/python-genai",
+"id": "docs: refresh discovery docstrings and Gemini platform support notes",
+"name": "docs: refresh discovery docstrings and Gemini platform support notes",
+"title": "Model PR · googleapis/python-genai",
+"url": "https://github.com/googleapis/python-genai/pull/3551"
+},
+"huggingface/transformers#52212": {
+"detail": "#52212 · merged",
+"group": "huggingface/transformers",
+"id": "SGLang CI: allow SGLang's `DeepseekVLV2Config` registration",
+"name": "SGLang CI: allow SGLang's `DeepseekVLV2Config` registration",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52212"
+},
+"huggingface/transformers#52217": {
+"detail": "#52217 · open",
+"group": "huggingface/transformers",
+"id": "[`Mistral 5 Nemochonk`] Add models",
+"name": "[`Mistral 5 Nemochonk`] Add models",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52217"
+},
+"huggingface/transformers#52236": {
+"detail": "#52236 · merged",
+"group": "huggingface/transformers",
+"id": "Fix malformed file URI for the test image in mistral_common tests",
+"name": "Fix malformed file URI for the test image in mistral_common tests",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52236"
+},
+"huggingface/transformers#52237": {
+"detail": "#52237 · merged",
+"group": "huggingface/transformers",
+"id": "Fix Qwen3ASR feature extraction test for numpy 2.4",
+"name": "Fix Qwen3ASR feature extraction test for numpy 2.4",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52237"
+},
+"huggingface/transformers#52248": {
+"detail": "#52248 · open · deepseek-v4",
+"group": "huggingface/transformers",
+"id": "Make DeepSeek-V4's hyper-connection and hyper head kernelizable",
+"name": "Make DeepSeek-V4's hyper-connection and hyper head kernelizable",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52248"
+},
+"huggingface/transformers#52251": {
+"detail": "#52251 · open",
+"group": "huggingface/transformers",
+"id": "Load NemotronH checkpoints saved with the singular `embedding.weight` key",
+"name": "Load NemotronH checkpoints saved with the singular `embedding.weight` key",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52251"
+},
+"huggingface/transformers#52262": {
+"detail": "#52262 · open",
+"group": "huggingface/transformers",
+"id": "Support Muse Glimmer 1.5 vision and video (use_ij_pos_encoding, video_compression_ratio)",
+"name": "Support Muse Glimmer 1.5 vision and video (use_ij_pos_encoding, video_compression_ratio)",
+"title": "Model PR · huggingface/transformers",
+"url": "https://github.com/huggingface/transformers/pull/52262"
+},
+"ollama/ollama#20621": {
+"detail": "#20621 · open",
+"group": "ollama/ollama",
+"id": "llama/compat: constrain CUDA norm kernel launch bounds",
+"name": "llama/compat: constrain CUDA norm kernel launch bounds",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20621"
+},
+"ollama/ollama#20648": {
+"detail": "#20648 · merged",
+"group": "ollama/ollama",
+"id": "llama.cpp: version bump b13448",
+"name": "llama.cpp: version bump b13448",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20648"
+},
+"ollama/ollama#20649": {
+"detail": "#20649 · merged",
+"group": "ollama/ollama",
+"id": "mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import",
+"name": "mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20649"
+},
+"ollama/ollama#20659": {
+"detail": "#20659 · open",
+"group": "ollama/ollama",
+"id": "model/parsers: reset GLM-OCR state on initialization",
+"name": "model/parsers: reset GLM-OCR state on initialization",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20659"
+},
+"ollama/ollama#20670": {
+"detail": "#20670 · open",
+"group": "ollama/ollama",
+"id": "create, mlx, llama/compat: fix partial FP8 blocks, CUDA gated-delta tail and GGUF array types",
+"name": "create, mlx, llama/compat: fix partial FP8 blocks, CUDA gated-delta tail and GGUF array types",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20670"
+},
+"ollama/ollama#20676": {
+"detail": "#20676 · merged",
+"group": "ollama/ollama",
+"id": "llama.cpp: version bump b13494",
+"name": "llama.cpp: version bump b13494",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20676"
+},
+"ollama/ollama#20680": {
+"detail": "#20680 · open · muse-glimmer-1.5",
+"group": "ollama/ollama",
+"id": "Add muse-glimmer-1.5",
+"name": "Add muse-glimmer-1.5",
+"title": "Model PR · ollama/ollama",
+"url": "https://github.com/ollama/ollama/pull/20680"
+},
+"openai/codex#69288": {
+"detail": "#69288 · merged",
+"group": "openai/codex",
+"id": "Skip unnecessary catalog lookups in `codex plugin list --json`",
+"name": "Skip unnecessary catalog lookups in `codex plugin list --json`",
+"title": "Model PR · openai/codex",
+"url": "https://github.com/openai/codex/pull/69288"
+},
+"openai/openai-node#3291": {
+"detail": "#3291 · merged",
+"group": "openai/openai-node",
+"id": "docs: use GPT-6 Luna in remaining Chat tool examples",
+"name": "docs: use GPT-6 Luna in remaining Chat tool examples",
+"title": "Model PR · openai/openai-node",
+"url": "https://github.com/openai/openai-node/pull/3291"
+},
+"openai/openai-node#3307": {
+"detail": "#3307 · open",
+"group": "openai/openai-node",
+"id": "feat(api): add model family and API source cost filters",
+"name": "feat(api): add model family and API source cost filters",
+"title": "Model PR · openai/openai-node",
+"url": "https://github.com/openai/openai-node/pull/3307"
+},
+"sgl-project/sglang#59553": {
+"detail": "#59553 · open",
+"group": "sgl-project/sglang",
+"id": "[Bugfix] Use triton for Olmo2/Exaone fp8 KV cache on Ampere/Ada",
+"name": "[Bugfix] Use triton for Olmo2/Exaone fp8 KV cache on Ampere/Ada",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59553"
+},
+"sgl-project/sglang#59554": {
+"detail": "#59554 · open",
+"group": "sgl-project/sglang",
+"id": "[Bugfix] Guard Gemma/Gemma3 RMSNorm against empty batches before dispatch",
+"name": "[Bugfix] Guard Gemma/Gemma3 RMSNorm against empty batches before dispatch",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59554"
+},
+"sgl-project/sglang#59556": {
+"detail": "#59556 · open · muse-spark",
+"group": "sgl-project/sglang",
+"id": "[Perf] [AMD] muse-spark: Move the remaining CK, hipBLASLt, aiter and RCCL kernels of a Muse Spark step to TLX and Triton",
+"name": "[Perf] [AMD] muse-spark: Move the remaining CK, hipBLASLt, aiter and RCCL kernels of a Muse Spark step to TLX and Triton",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59556"
+},
+"sgl-project/sglang#59565": {
+"detail": "#59565 · open",
+"group": "sgl-project/sglang",
+"id": "[Feat] mistral5: Serve Mistral 5 Flash on Hopper",
+"name": "[Feat] mistral5: Serve Mistral 5 Flash on Hopper",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59565"
+},
+"sgl-project/sglang#59570": {
+"detail": "#59570 · open · muse-spark",
+"group": "sgl-project/sglang",
+"id": "[Perf] muse-spark: Render Muse Spark Open chat prompts with a Python chat template, encoded segment by segment",
+"name": "[Perf] muse-spark: Render Muse Spark Open chat prompts with a Python chat template, encoded segment by segment",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59570"
+},
+"sgl-project/sglang#59581": {
+"detail": "#59581 · open · qwen3.8-flash",
+"group": "sgl-project/sglang",
+"id": "[Perf] [AMD] moe: Extend the gfx950 small-M router and fused MoE to Qwen3.8-Flash's hidden 2560",
+"name": "[Perf] [AMD] moe: Extend the gfx950 small-M router and fused MoE to Qwen3.8-Flash's hidden 2560",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59581"
+},
+"sgl-project/sglang#59583": {
+"detail": "#59583 · open · deepseek-v4.1",
+"group": "sgl-project/sglang",
+"id": "[Feat] r3: [sglang-miles] Force routed experts on DeepSeek-V4.1 and hold them in a directory",
+"name": "[Feat] r3: [sglang-miles] Force routed experts on DeepSeek-V4.1 and hold them in a directory",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59583"
+},
+"sgl-project/sglang#59584": {
+"detail": "#59584 · open · minimax-h3",
+"group": "sgl-project/sglang",
+"id": "[Test] diffusion: Isolate the MiniMax-H3 vision test from existing attention TP groups",
+"name": "[Test] diffusion: Isolate the MiniMax-H3 vision test from existing attention TP groups",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59584"
+},
+"sgl-project/sglang#59586": {
+"detail": "#59586 · open · kimi-k3",
+"group": "sgl-project/sglang",
+"id": "[Feat] [NPU] kimi-k3: Support KDA TP subgroups for Ascend PD decode",
+"name": "[Feat] [NPU] kimi-k3: Support KDA TP subgroups for Ascend PD decode",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59586"
+},
+"sgl-project/sglang#59596": {
+"detail": "#59596 · open",
+"group": "sgl-project/sglang",
+"id": "[Perf] [AMD] minimax: Speed up verify and prefill index scoring on gfx942",
+"name": "[Perf] [AMD] minimax: Speed up verify and prefill index scoring on gfx942",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59596"
+},
+"sgl-project/sglang#59597": {
+"detail": "#59597 · open · deepseek-r1",
+"group": "sgl-project/sglang",
+"id": "[Perf] [AMD] logits: gfx942 BF16 lm_head at decode M, bit-identical and 1.11-1.35x; DeepSeek-R1 M=1 at the MI300X physical limit, faster than the H100 SXM physical limit",
+"name": "[Perf] [AMD] logits: gfx942 BF16 lm_head at decode M, bit-identical and 1.11-1.35x; DeepSeek-R1 M=1 at the MI300X physical limit, faster than the H100 SXM physical limit",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59597"
+},
+"sgl-project/sglang#59598": {
+"detail": "#59598 · closed",
+"group": "sgl-project/sglang",
+"id": "[Perf] glm5_next: Fuse gated output norm during target verify",
+"name": "[Perf] glm5_next: Fuse gated output norm during target verify",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59598"
+},
+"sgl-project/sglang#59602": {
+"detail": "#59602 · open",
+"group": "sgl-project/sglang",
+"id": "[Fix] function_call: Unescape Muse Glimmer tool parameter names",
+"name": "[Fix] function_call: Unescape Muse Glimmer tool parameter names",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59602"
+},
+"sgl-project/sglang#59604": {
+"detail": "#59604 · open",
+"group": "sgl-project/sglang",
+"id": "[ROCm] Honor non-greedy sampling for Gemma 4 Frozen-KV MTP",
+"name": "[ROCm] Honor non-greedy sampling for Gemma 4 Frozen-KV MTP",
+"title": "Model PR · sgl-project/sglang",
+"url": "https://github.com/sgl-project/sglang/pull/59604"
+},
+"vllm-project/vllm#75706": {
+"detail": "#75706 · open",
+"group": "vllm-project/vllm",
+"id": "[Spec Decode][Model] Support adaptive verification and draft early exit for Nemotron Shortcut",
+"name": "[Spec Decode][Model] Support adaptive verification and draft early exit for Nemotron Shortcut",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75706"
+},
+"vllm-project/vllm#75713": {
+"detail": "#75713 · open",
+"group": "vllm-project/vllm",
+"id": "[Model] MistralLarge5: implement compute_logits_local for batch-sharded sampling",
+"name": "[Model] MistralLarge5: implement compute_logits_local for batch-sharded sampling",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75713"
+},
+"vllm-project/vllm#75714": {
+"detail": "#75714 · open",
+"group": "vllm-project/vllm",
+"id": "[XPU][Model][SpecDecode] Enable Qwen4Exp DFlash/DSpark on Intel XPU",
+"name": "[XPU][Model][SpecDecode] Enable Qwen4Exp DFlash/DSpark on Intel XPU",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75714"
+},
+"vllm-project/vllm#75716": {
+"detail": "#75716 · merged",
+"group": "vllm-project/vllm",
+"id": "[Model] Rename Mistral Large 5 to Mistral 5",
+"name": "[Model] Rename Mistral Large 5 to Mistral 5",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75716"
+},
+"vllm-project/vllm#75718": {
+"detail": "#75718 · open",
+"group": "vllm-project/vllm",
+"id": "[Bugfix][Spec Decode] Mistral 5 MTP: feed the shortcut MoE the pre-attention residual",
+"name": "[Bugfix][Spec Decode] Mistral 5 MTP: feed the shortcut MoE the pre-attention residual",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75718"
+},
+"vllm-project/vllm#75722": {
+"detail": "#75722 · open",
+"group": "vllm-project/vllm",
+"id": "[Bugfix][CPU] Run Qwen4Exp CPU backend checks only on vLLM's CPU platform",
+"name": "[Bugfix][CPU] Run Qwen4Exp CPU backend checks only on vLLM's CPU platform",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75722"
+},
+"vllm-project/vllm#75729": {
+"detail": "#75729 · merged · qwen3-vl",
+"group": "vllm-project/vllm",
+"id": "[Bugfix][Model] Fix mixed images and prompt embeddings in Qwen3-VL and Cohere Compass",
+"name": "[Bugfix][Model] Fix mixed images and prompt embeddings in Qwen3-VL and Cohere Compass",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75729"
+},
+"vllm-project/vllm#75734": {
+"detail": "#75734 · open",
+"group": "vllm-project/vllm",
+"id": "[ROCm][Perf][MoE] Kimi K2.x int4 W4A16 MoE at batch 1 on gfx942: 6.71x faster, bit-identical",
+"name": "[ROCm][Perf][MoE] Kimi K2.x int4 W4A16 MoE at batch 1 on gfx942: 6.71x faster, bit-identical",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75734"
+},
+"vllm-project/vllm#75742": {
+"detail": "#75742 · open",
+"group": "vllm-project/vllm",
+"id": "[Frontend][Perf] Encode clean DeepSeek V4.1 prompts in spans",
+"name": "[Frontend][Perf] Encode clean DeepSeek V4.1 prompts in spans",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75742"
+},
+"vllm-project/vllm#75744": {
+"detail": "#75744 · open",
+"group": "vllm-project/vllm",
+"id": "[Bugfix][Tool Parser] Decode escaped Muse ATEM parameter names",
+"name": "[Bugfix][Tool Parser] Decode escaped Muse ATEM parameter names",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75744"
+},
+"vllm-project/vllm#75758": {
+"detail": "#75758 · open",
+"group": "vllm-project/vllm",
+"id": "[Model] Gemma 4: allow weight offloading of per-layer embeddings",
+"name": "[Model] Gemma 4: allow weight offloading of per-layer embeddings",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75758"
+},
+"vllm-project/vllm#75766": {
+"detail": "#75766 · open",
+"group": "vllm-project/vllm",
+"id": "[ROCm][Perf] AITER FA: opt-in OPUS kernel for extend and sliding-window prefill",
+"name": "[ROCm][Perf] AITER FA: opt-in OPUS kernel for extend and sliding-window prefill",
+"title": "Model PR · vllm-project/vllm",
+"url": "https://github.com/vllm-project/vllm/pull/75766"
+},
+"xai-org/xai-sdk-python#260": {
+"detail": "#260 · open",
+"group": "xai-org/xai-sdk-python",
+"id": "Send conversation_id as the x-grok-conv-id gRPC metadata header",
+"name": "Send conversation_id as the x-grok-conv-id gRPC metadata header",
+"title": "Model PR · xai-org/xai-sdk-python",
+"url": "https://github.com/xai-org/xai-sdk-python/pull/260"
+},
+"xai-org/xai-sdk-python#262": {
+"detail": "#262 · open · grok-4.7",
+"group": "xai-org/xai-sdk-python",
+"id": "Add grok-4.7 to ChatModel",
+"name": "Add grok-4.7 to ChatModel",
+"title": "Model PR · xai-org/xai-sdk-python",
+"url": "https://github.com/xai-org/xai-sdk-python/pull/262"
+}
+}

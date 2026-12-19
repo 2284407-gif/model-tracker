@@ -1,0 +1,5446 @@
+{
+"@anthropic-ai/claude-code:claude-2.0": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-2.0",
+"name": "claude-2.0",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-3-5-sonnet-latest": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-3-5-sonnet-latest",
+"name": "claude-3-5-sonnet-latest",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-3-opus-20240229": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-3-opus-20240229",
+"name": "claude-3-opus-20240229",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-fable-5": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-fable-5",
+"name": "claude-fable-5",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-fable-5-1": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-fable-5-1",
+"name": "claude-fable-5-1",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-fable-5-2": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-fable-5-2",
+"name": "claude-fable-5-2",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-haiku-3-5": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-haiku-3-5",
+"name": "claude-haiku-3-5",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-haiku-4-5": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-haiku-4-5",
+"name": "claude-haiku-4-5",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-mythos-5-2": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-mythos-5-2",
+"name": "claude-mythos-5-2",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-opus-4-0": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-opus-4-0",
+"name": "claude-opus-4-0",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-opus-4-1": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-opus-4-1",
+"name": "claude-opus-4-1",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-opus-4-5": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-opus-4-5",
+"name": "claude-opus-4-5",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-opus-4-6": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-opus-4-6",
+"name": "claude-opus-4-6",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-opus-4-7": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-opus-4-7",
+"name": "claude-opus-4-7",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-opus-4-8": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-opus-4-8",
+"name": "claude-opus-4-8",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-opus-5": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-opus-5",
+"name": "claude-opus-5",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-opus-5-5": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-opus-5-5",
+"name": "claude-opus-5-5",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-sonnet-4": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-sonnet-4",
+"name": "claude-sonnet-4",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-sonnet-4-0": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-sonnet-4-0",
+"name": "claude-sonnet-4-0",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-sonnet-4-5": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-sonnet-4-5",
+"name": "claude-sonnet-4-5",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-sonnet-4-6": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-sonnet-4-6",
+"name": "claude-sonnet-4-6",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/claude-code:claude-sonnet-5": {
+"detail": "@anthropic-ai/claude-code 2.1.353",
+"group": "@anthropic-ai/claude-code",
+"id": "claude-sonnet-5",
+"name": "claude-sonnet-5",
+"title": "New model ID in @anthropic-ai/claude-code 2.1.353",
+"url": "https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.353"
+},
+"@anthropic-ai/sdk:claude-2.1": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-2.1",
+"name": "claude-2.1",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-3-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-3-5",
+"name": "claude-3-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-3-5-sonnet-20240620": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-3-5-sonnet-20240620",
+"name": "claude-3-5-sonnet-20240620",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-3.7": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-3.7",
+"name": "claude-3.7",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-fable-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-fable-5",
+"name": "claude-fable-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-fable-5-1": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-fable-5-1",
+"name": "claude-fable-5-1",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-fable-5-2": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-fable-5-2",
+"name": "claude-fable-5-2",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-haiku-4-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-haiku-4-5",
+"name": "claude-haiku-4-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-haiku-4-5-20251001": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-haiku-4-5-20251001",
+"name": "claude-haiku-4-5-20251001",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-haiku-5-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-haiku-5-5",
+"name": "claude-haiku-5-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-mythos-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-mythos-5",
+"name": "claude-mythos-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-mythos-5-1": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-mythos-5-1",
+"name": "claude-mythos-5-1",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-mythos-5-2": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-mythos-5-2",
+"name": "claude-mythos-5-2",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-mythos-preview": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-mythos-preview",
+"name": "claude-mythos-preview",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-4": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-4",
+"name": "claude-opus-4",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-4-1": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-4-1",
+"name": "claude-opus-4-1",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-4-1-20250805": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-4-1-20250805",
+"name": "claude-opus-4-1-20250805",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-4-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-4-5",
+"name": "claude-opus-4-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-4-5-20251101": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-4-5-20251101",
+"name": "claude-opus-4-5-20251101",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-4-6": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-4-6",
+"name": "claude-opus-4-6",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-4-7": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-4-7",
+"name": "claude-opus-4-7",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-4-8": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-4-8",
+"name": "claude-opus-4-8",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-5",
+"name": "claude-opus-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-opus-5-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-opus-5-5",
+"name": "claude-opus-5-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-sonnet-4-20250514": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-sonnet-4-20250514",
+"name": "claude-sonnet-4-20250514",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-sonnet-4-6": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-sonnet-4-6",
+"name": "claude-sonnet-4-6",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-sonnet-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-sonnet-5",
+"name": "claude-sonnet-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@anthropic-ai/sdk:claude-sonnet-5-5": {
+"detail": "@anthropic-ai/sdk 1.23.0",
+"group": "@anthropic-ai/sdk",
+"id": "claude-sonnet-5-5",
+"name": "claude-sonnet-5-5",
+"title": "New model ID in @anthropic-ai/sdk 1.23.0",
+"url": "https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.23.0"
+},
+"@google/gemini-cli:gemini-1.5-pro-latest": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-1.5-pro-latest",
+"name": "gemini-1.5-pro-latest",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.0-flash": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.0-flash",
+"name": "gemini-2.0-flash",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.0-flash-001": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.0-flash-001",
+"name": "gemini-2.0-flash-001",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.0-flash-live-preview-04-09": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.0-flash-live-preview-04-09",
+"name": "gemini-2.0-flash-live-preview-04-09",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.5": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.5",
+"name": "gemini-2.5",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.5-computer-use-preview-10-2025": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.5-computer-use-preview-10-2025",
+"name": "gemini-2.5-computer-use-preview-10-2025",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.5-flash": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.5-flash",
+"name": "gemini-2.5-flash",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.5-flash-base": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.5-flash-base",
+"name": "gemini-2.5-flash-base",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.5-flash-image": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.5-flash-image",
+"name": "gemini-2.5-flash-image",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.5-flash-lite": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.5-flash-lite",
+"name": "gemini-2.5-flash-lite",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.5-pro": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.5-pro",
+"name": "gemini-2.5-pro",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-2.5-pro-experimental-001": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-2.5-pro-experimental-001",
+"name": "gemini-2.5-pro-experimental-001",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3-flash": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3-flash",
+"name": "gemini-3-flash",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3-flash-base": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3-flash-base",
+"name": "gemini-3-flash-base",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3-flash-preview": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3-flash-preview",
+"name": "gemini-3-flash-preview",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3-preview": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3-preview",
+"name": "gemini-3-preview",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3-pro": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3-pro",
+"name": "gemini-3-pro",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3-pro-preview": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3-pro-preview",
+"name": "gemini-3-pro-preview",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.1-flash-lite": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.1-flash-lite",
+"name": "gemini-3.1-flash-lite",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.1-flash-lite-preview": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.1-flash-lite-preview",
+"name": "gemini-3.1-flash-lite-preview",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.1-flash-live-preview": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.1-flash-live-preview",
+"name": "gemini-3.1-flash-live-preview",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.1-pro": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.1-pro",
+"name": "gemini-3.1-pro",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.1-pro-preview": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.1-pro-preview",
+"name": "gemini-3.1-pro-preview",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.1-pro-preview-customtools": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.1-pro-preview-customtools",
+"name": "gemini-3.1-pro-preview-customtools",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.5-flash": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.5-flash",
+"name": "gemini-3.5-flash",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.5-flash-base": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.5-flash-base",
+"name": "gemini-3.5-flash-base",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.5-flash-lite": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.5-flash-lite",
+"name": "gemini-3.5-flash-lite",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-3.8-flash": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-3.8-flash",
+"name": "gemini-3.8-flash",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-9001-super-duper": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-9001-super-duper",
+"name": "gemini-9001-super-duper",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-embedding-001": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-embedding-001",
+"name": "gemini-embedding-001",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-job-123": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-job-123",
+"name": "gemini-job-123",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-live": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-live",
+"name": "gemini-live",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemini-live-2.5-flash-preview": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemini-live-2.5-flash-preview",
+"name": "gemini-live-2.5-flash-preview",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemma-4-26b-a4b-it": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemma-4-26b-a4b-it",
+"name": "gemma-4-26b-a4b-it",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemma-4-31b-it": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemma-4-31b-it",
+"name": "gemma-4-31b-it",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:gemma3-1b-gpu-custom": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "gemma3-1b-gpu-custom",
+"name": "gemma3-1b-gpu-custom",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/gemini-cli:imagen-product-recontext-preview-06-30": {
+"detail": "@google/gemini-cli 0.74.1",
+"group": "@google/gemini-cli",
+"id": "imagen-product-recontext-preview-06-30",
+"name": "imagen-product-recontext-preview-06-30",
+"title": "New model ID in @google/gemini-cli 0.74.1",
+"url": "https://www.npmjs.com/package/@google/gemini-cli/v/0.74.1"
+},
+"@google/genai:gemini-2.0-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.0-flash",
+"name": "gemini-2.0-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.0-flash-001": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.0-flash-001",
+"name": "gemini-2.0-flash-001",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.0-flash-lite": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.0-flash-lite",
+"name": "gemini-2.0-flash-lite",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.0-flash-lite-001": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.0-flash-lite-001",
+"name": "gemini-2.0-flash-lite-001",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.0-flash-live-preview-04-09": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.0-flash-live-preview-04-09",
+"name": "gemini-2.0-flash-live-preview-04-09",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-flash",
+"name": "gemini-2.5-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-flash-image": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-flash-image",
+"name": "gemini-2.5-flash-image",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-flash-lite": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-flash-lite",
+"name": "gemini-2.5-flash-lite",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-flash-lite-preview-06-17": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-flash-lite-preview-06-17",
+"name": "gemini-2.5-flash-lite-preview-06-17",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-flash-preview-04-17": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-flash-preview-04-17",
+"name": "gemini-2.5-flash-preview-04-17",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-flash-preview-05-20": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-flash-preview-05-20",
+"name": "gemini-2.5-flash-preview-05-20",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-pro": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-pro",
+"name": "gemini-2.5-pro",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-pro-exp-03-25": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-pro-exp-03-25",
+"name": "gemini-2.5-pro-exp-03-25",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-pro-preview-05-06": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-pro-preview-05-06",
+"name": "gemini-2.5-pro-preview-05-06",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-2.5-pro-preview-06-05": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-2.5-pro-preview-06-05",
+"name": "gemini-2.5-pro-preview-06-05",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3-flash-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3-flash-preview",
+"name": "gemini-3-flash-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3-pro-image": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3-pro-image",
+"name": "gemini-3-pro-image",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3-pro-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3-pro-preview",
+"name": "gemini-3-pro-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.1-flash-image": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.1-flash-image",
+"name": "gemini-3.1-flash-image",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.1-flash-lite": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.1-flash-lite",
+"name": "gemini-3.1-flash-lite",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.1-flash-lite-image": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.1-flash-lite-image",
+"name": "gemini-3.1-flash-lite-image",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.1-flash-tts-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.1-flash-tts-preview",
+"name": "gemini-3.1-flash-tts-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.1-pro-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.1-pro-preview",
+"name": "gemini-3.1-pro-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.1-pro-preview-customtools": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.1-pro-preview-customtools",
+"name": "gemini-3.1-pro-preview-customtools",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.5-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.5-flash",
+"name": "gemini-3.5-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.5-flash-lite": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.5-flash-lite",
+"name": "gemini-3.5-flash-lite",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.5-transcribe": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.5-transcribe",
+"name": "gemini-3.5-transcribe",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.6-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.6-flash",
+"name": "gemini-3.6-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.7-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.7-flash",
+"name": "gemini-3.7-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.8-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.8-flash",
+"name": "gemini-3.8-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.8-flash-lite-tts": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.8-flash-lite-tts",
+"name": "gemini-3.8-flash-lite-tts",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-3.8-flash-tts": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-3.8-flash-tts",
+"name": "gemini-3.8-flash-tts",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-4-argon": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-4-argon",
+"name": "gemini-4-argon",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-4-carbon": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-4-carbon",
+"name": "gemini-4-carbon",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-4-hydrogen": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-4-hydrogen",
+"name": "gemini-4-hydrogen",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-4-neon": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-4-neon",
+"name": "gemini-4-neon",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-embedding-001": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-embedding-001",
+"name": "gemini-embedding-001",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-embedding-exp": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-embedding-exp",
+"name": "gemini-embedding-exp",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-flash-latest": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-flash-latest",
+"name": "gemini-flash-latest",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-flash-lite-latest": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-flash-lite-latest",
+"name": "gemini-flash-lite-latest",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-helium": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-helium",
+"name": "gemini-helium",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-live-2.5-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-live-2.5-flash",
+"name": "gemini-live-2.5-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-live-2.5-flash-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-live-2.5-flash-preview",
+"name": "gemini-live-2.5-flash-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-nano-banana-2.1": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-nano-banana-2.1",
+"name": "gemini-nano-banana-2.1",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-nano-banana-3": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-nano-banana-3",
+"name": "gemini-nano-banana-3",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-omni-1.1-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-omni-1.1-flash",
+"name": "gemini-omni-1.1-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-omni-1.2-flash": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-omni-1.2-flash",
+"name": "gemini-omni-1.2-flash",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-omni-flash-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-omni-flash-preview",
+"name": "gemini-omni-flash-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-pro-latest": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-pro-latest",
+"name": "gemini-pro-latest",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-robotics-er-1.6-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-robotics-er-1.6-preview",
+"name": "gemini-robotics-er-1.6-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-robotics-er-2-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-robotics-er-2-preview",
+"name": "gemini-robotics-er-2-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemini-transcribe-1": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemini-transcribe-1",
+"name": "gemini-transcribe-1",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemma-4-26b-a4b-it": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemma-4-26b-a4b-it",
+"name": "gemma-4-26b-a4b-it",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:gemma-4-31b-it": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "gemma-4-31b-it",
+"name": "gemma-4-31b-it",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:imagen-3.0-capability-001": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "imagen-3.0-capability-001",
+"name": "imagen-3.0-capability-001",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:imagen-4.0-generate-001": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "imagen-4.0-generate-001",
+"name": "imagen-4.0-generate-001",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:imagen-4.0-upscale-preview": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "imagen-4.0-upscale-preview",
+"name": "imagen-4.0-upscale-preview",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@google/genai:veo-2.0-generate-001": {
+"detail": "@google/genai 3.12.0",
+"group": "@google/genai",
+"id": "veo-2.0-generate-001",
+"name": "veo-2.0-generate-001",
+"title": "New model ID in @google/genai 3.12.0",
+"url": "https://www.npmjs.com/package/@google/genai/v/3.12.0"
+},
+"@openai/codex:codex-realtime": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "codex-realtime",
+"name": "codex-realtime",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-32": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-32",
+"name": "gpt-32",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-5.2": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-5.2",
+"name": "gpt-5.2",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-5.3-codex": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-5.3-codex",
+"name": "gpt-5.3-codex",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-5.5": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-5.5",
+"name": "gpt-5.5",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-5.6": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-5.6",
+"name": "gpt-5.6",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-5.6-1": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-5.6-1",
+"name": "gpt-5.6-1",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-5.6-luna": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-5.6-luna",
+"name": "gpt-5.6-luna",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-5.6-sol": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-5.6-sol",
+"name": "gpt-5.6-sol",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-5.6-terra": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-5.6-terra",
+"name": "gpt-5.6-terra",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6-astra": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6-astra",
+"name": "gpt-6-astra",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6-luna": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6-luna",
+"name": "gpt-6-luna",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6-pro": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6-pro",
+"name": "gpt-6-pro",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6-sol": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6-sol",
+"name": "gpt-6-sol",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6.1": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6.1",
+"name": "gpt-6.1",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6.1-sol": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6.1-sol",
+"name": "gpt-6.1-sol",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6.1-terra": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6.1-terra",
+"name": "gpt-6.1-terra",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6.2": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6.2",
+"name": "gpt-6.2",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6.2-astra": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6.2-astra",
+"name": "gpt-6.2-astra",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6.2-sol": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6.2-sol",
+"name": "gpt-6.2-sol",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6.3": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6.3",
+"name": "gpt-6.3",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-6.3-astra": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-6.3-astra",
+"name": "gpt-6.3-astra",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-a3": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-a3",
+"name": "gpt-a3",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-image": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-image",
+"name": "gpt-image",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-image-1": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-image-1",
+"name": "gpt-image-1",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-image-1-mini": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-image-1-mini",
+"name": "gpt-image-1-mini",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-image-1.5": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-image-1.5",
+"name": "gpt-image-1.5",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@openai/codex:gpt-image-2": {
+"detail": "@openai/codex 0.179.0",
+"group": "@openai/codex",
+"id": "gpt-image-2",
+"name": "gpt-image-2",
+"title": "New model ID in @openai/codex 0.179.0",
+"url": "https://www.npmjs.com/package/@openai/codex/v/0.179.0"
+},
+"@qwen-code/qwen-code:claude-1.3": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-1.3",
+"name": "claude-1.3",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-1.3-100k": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-1.3-100k",
+"name": "claude-1.3-100k",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-2.0": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-2.0",
+"name": "claude-2.0",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-2.1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-2.1",
+"name": "claude-2.1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-3-5-sonnet": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-3-5-sonnet",
+"name": "claude-3-5-sonnet",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-3-opus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-3-opus",
+"name": "claude-3-opus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-3-sonnet-20240229": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-3-sonnet-20240229",
+"name": "claude-3-sonnet-20240229",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-fable-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-fable-5",
+"name": "claude-fable-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-fable-5-1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-fable-5-1",
+"name": "claude-fable-5-1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-haiku-4-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-haiku-4-5",
+"name": "claude-haiku-4-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-instant-1.1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-instant-1.1",
+"name": "claude-instant-1.1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-instant-1.1-100k": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-instant-1.1-100k",
+"name": "claude-instant-1.1-100k",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-instant-1.2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-instant-1.2",
+"name": "claude-instant-1.2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-opus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-opus",
+"name": "claude-opus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-opus-4-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-opus-4-5",
+"name": "claude-opus-4-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-opus-4-6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-opus-4-6",
+"name": "claude-opus-4-6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-opus-4-7": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-opus-4-7",
+"name": "claude-opus-4-7",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-opus-4-8": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-opus-4-8",
+"name": "claude-opus-4-8",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-opus-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-opus-5",
+"name": "claude-opus-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-opus-5-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-opus-5-5",
+"name": "claude-opus-5-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-sonnet-4": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-sonnet-4",
+"name": "claude-sonnet-4",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-sonnet-4-20250514": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-sonnet-4-20250514",
+"name": "claude-sonnet-4-20250514",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-sonnet-4-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-sonnet-4-5",
+"name": "claude-sonnet-4-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-sonnet-4-6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-sonnet-4-6",
+"name": "claude-sonnet-4-6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-sonnet-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-sonnet-5",
+"name": "claude-sonnet-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:claude-sonnet-5-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "claude-sonnet-5-5",
+"name": "claude-sonnet-5-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-flash",
+"name": "deepseek-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-r1-distill-llama-70b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-r1-distill-llama-70b",
+"name": "deepseek-r1-distill-llama-70b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-r1-distill-llama-8b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-r1-distill-llama-8b",
+"name": "deepseek-r1-distill-llama-8b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-r1-distill-qwen-1-5b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-r1-distill-qwen-1-5b",
+"name": "deepseek-r1-distill-qwen-1-5b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-r1-distill-qwen-14b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-r1-distill-qwen-14b",
+"name": "deepseek-r1-distill-qwen-14b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-r1-distill-qwen-32b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-r1-distill-qwen-32b",
+"name": "deepseek-r1-distill-qwen-32b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-r1-distill-qwen-7b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-r1-distill-qwen-7b",
+"name": "deepseek-r1-distill-qwen-7b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v3-1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v3-1",
+"name": "deepseek-v3-1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v3-1-terminus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v3-1-terminus",
+"name": "deepseek-v3-1-terminus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v3-2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v3-2",
+"name": "deepseek-v3-2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v3.1-terminus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v3.1-terminus",
+"name": "deepseek-v3.1-terminus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4",
+"name": "deepseek-v4",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4-1-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4-1-flash",
+"name": "deepseek-v4-1-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4-flash",
+"name": "deepseek-v4-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4-flash-0731": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4-flash-0731",
+"name": "deepseek-v4-flash-0731",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4-flash-ga-260731": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4-flash-ga-260731",
+"name": "deepseek-v4-flash-ga-260731",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4-flash-vision-exp": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4-flash-vision-exp",
+"name": "deepseek-v4-flash-vision-exp",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4-pro",
+"name": "deepseek-v4-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4-pro-0813": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4-pro-0813",
+"name": "deepseek-v4-pro-0813",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4-pro-ga-260813": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4-pro-ga-260813",
+"name": "deepseek-v4-pro-ga-260813",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4.1-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4.1-flash",
+"name": "deepseek-v4.1-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:deepseek-v4.1-flash-1017": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "deepseek-v4.1-flash-1017",
+"name": "deepseek-v4.1-flash-1017",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2-5-computer-use-10": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2-5-computer-use-10",
+"name": "gemini-2-5-computer-use-10",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2-5-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2-5-flash",
+"name": "gemini-2-5-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2-5-flash-lite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2-5-flash-lite",
+"name": "gemini-2-5-flash-lite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2-5-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2-5-pro",
+"name": "gemini-2-5-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2.0-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2.0-flash",
+"name": "gemini-2.0-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2.5-computer-use-10": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2.5-computer-use-10",
+"name": "gemini-2.5-computer-use-10",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2.5-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2.5-flash",
+"name": "gemini-2.5-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2.5-flash-lite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2.5-flash-lite",
+"name": "gemini-2.5-flash-lite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-2.5-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-2.5-pro",
+"name": "gemini-2.5-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-1-flash-lite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-1-flash-lite",
+"name": "gemini-3-1-flash-lite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-1-flash-lite-image": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-1-flash-lite-image",
+"name": "gemini-3-1-flash-lite-image",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-1-flash-live": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-1-flash-live",
+"name": "gemini-3-1-flash-live",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-1-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-1-pro",
+"name": "gemini-3-1-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-1-pro-customtools": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-1-pro-customtools",
+"name": "gemini-3-1-pro-customtools",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-5-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-5-flash",
+"name": "gemini-3-5-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-5-flash-lite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-5-flash-lite",
+"name": "gemini-3-5-flash-lite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-6-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-6-flash",
+"name": "gemini-3-6-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-7-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-7-flash",
+"name": "gemini-3-7-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-8-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-8-flash",
+"name": "gemini-3-8-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3-flash",
+"name": "gemini-3-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.1-flash-lite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.1-flash-lite",
+"name": "gemini-3.1-flash-lite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.1-flash-lite-image": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.1-flash-lite-image",
+"name": "gemini-3.1-flash-lite-image",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.1-flash-live": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.1-flash-live",
+"name": "gemini-3.1-flash-live",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.1-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.1-pro",
+"name": "gemini-3.1-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.1-pro-customtools": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.1-pro-customtools",
+"name": "gemini-3.1-pro-customtools",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.5-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.5-flash",
+"name": "gemini-3.5-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.5-flash-lite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.5-flash-lite",
+"name": "gemini-3.5-flash-lite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.6-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.6-flash",
+"name": "gemini-3.6-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.7-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.7-flash",
+"name": "gemini-3.7-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-3.8-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-3.8-flash",
+"name": "gemini-3.8-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-4-hydrogen": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-4-hydrogen",
+"name": "gemini-4-hydrogen",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-4-neon": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-4-neon",
+"name": "gemini-4-neon",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-embedding-001": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-embedding-001",
+"name": "gemini-embedding-001",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-embedding-2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-embedding-2",
+"name": "gemini-embedding-2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-flash",
+"name": "gemini-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemini-flash-lite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemini-flash-lite",
+"name": "gemini-flash-lite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemma-4-26b-a4b-it": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemma-4-26b-a4b-it",
+"name": "gemma-4-26b-a4b-it",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gemma-4-31b-it": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gemma-4-31b-it",
+"name": "gemma-4-31b-it",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-5",
+"name": "glm-4-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-5-air": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-5-air",
+"name": "glm-4-5-air",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-5-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-5-flash",
+"name": "glm-4-5-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-5v": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-5v",
+"name": "glm-4-5v",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-6",
+"name": "glm-4-6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-6v": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-6v",
+"name": "glm-4-6v",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-6v-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-6v-flash",
+"name": "glm-4-6v-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-7": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-7",
+"name": "glm-4-7",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-7-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-7-flash",
+"name": "glm-4-7-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4-7-flashx": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4-7-flashx",
+"name": "glm-4-7-flashx",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.5",
+"name": "glm-4.5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.5-air": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.5-air",
+"name": "glm-4.5-air",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.5-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.5-flash",
+"name": "glm-4.5-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.5v": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.5v",
+"name": "glm-4.5v",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.6",
+"name": "glm-4.6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.6v": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.6v",
+"name": "glm-4.6v",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.6v-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.6v-flash",
+"name": "glm-4.6v-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.7": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.7",
+"name": "glm-4.7",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.7-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.7-flash",
+"name": "glm-4.7-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-4.7-flashx": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-4.7-flashx",
+"name": "glm-4.7-flashx",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5-2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5-2",
+"name": "glm-5-2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5-3": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5-3",
+"name": "glm-5-3",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5-3-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5-3-flash",
+"name": "glm-5-3-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5-3-flashx": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5-3-flashx",
+"name": "glm-5-3-flashx",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5-turbo": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5-turbo",
+"name": "glm-5-turbo",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5.1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5.1",
+"name": "glm-5.1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5.2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5.2",
+"name": "glm-5.2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5.3": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5.3",
+"name": "glm-5.3",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5.3-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5.3-flash",
+"name": "glm-5.3-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5.3-flashx": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5.3-flashx",
+"name": "glm-5.3-flashx",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:glm-5v-turbo": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "glm-5v-turbo",
+"name": "glm-5v-turbo",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4-1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4-1",
+"name": "gpt-4-1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4-1-mini": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4-1-mini",
+"name": "gpt-4-1-mini",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4-1-nano": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4-1-nano",
+"name": "gpt-4-1-nano",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4-turbo": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4-turbo",
+"name": "gpt-4-turbo",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4.1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4.1",
+"name": "gpt-4.1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4.1-mini": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4.1-mini",
+"name": "gpt-4.1-mini",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4.1-nano": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4.1-nano",
+"name": "gpt-4.1-nano",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4o": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4o",
+"name": "gpt-4o",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4o-2024-05-13": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4o-2024-05-13",
+"name": "gpt-4o-2024-05-13",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4o-2024-08-06": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4o-2024-08-06",
+"name": "gpt-4o-2024-08-06",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4o-2024-11-20": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4o-2024-11-20",
+"name": "gpt-4o-2024-11-20",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-4o-mini": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-4o-mini",
+"name": "gpt-4o-mini",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-1",
+"name": "gpt-5-1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-2",
+"name": "gpt-5-2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-2-chat": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-2-chat",
+"name": "gpt-5-2-chat",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-2-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-2-pro",
+"name": "gpt-5-2-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-3-chat": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-3-chat",
+"name": "gpt-5-3-chat",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-3-codex": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-3-codex",
+"name": "gpt-5-3-codex",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-3-codex-spark": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-3-codex-spark",
+"name": "gpt-5-3-codex-spark",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-4": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-4",
+"name": "gpt-5-4",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-4-mini": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-4-mini",
+"name": "gpt-5-4-mini",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-4-nano": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-4-nano",
+"name": "gpt-5-4-nano",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-4-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-4-pro",
+"name": "gpt-5-4-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-5",
+"name": "gpt-5-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-5-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-5-pro",
+"name": "gpt-5-5-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-6",
+"name": "gpt-5-6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-6-luna": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-6-luna",
+"name": "gpt-5-6-luna",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-6-sol": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-6-sol",
+"name": "gpt-5-6-sol",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-6-terra": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-6-terra",
+"name": "gpt-5-6-terra",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-mini": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-mini",
+"name": "gpt-5-mini",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-nano": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-nano",
+"name": "gpt-5-nano",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5-pro",
+"name": "gpt-5-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.1",
+"name": "gpt-5.1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.1-codex": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.1-codex",
+"name": "gpt-5.1-codex",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.1-codex-max": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.1-codex-max",
+"name": "gpt-5.1-codex-max",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.2",
+"name": "gpt-5.2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.2-chat": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.2-chat",
+"name": "gpt-5.2-chat",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.2-codex": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.2-codex",
+"name": "gpt-5.2-codex",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.2-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.2-pro",
+"name": "gpt-5.2-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.3-chat": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.3-chat",
+"name": "gpt-5.3-chat",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.3-codex": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.3-codex",
+"name": "gpt-5.3-codex",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.3-codex-spark": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.3-codex-spark",
+"name": "gpt-5.3-codex-spark",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.4": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.4",
+"name": "gpt-5.4",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.4-mini": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.4-mini",
+"name": "gpt-5.4-mini",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.4-nano": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.4-nano",
+"name": "gpt-5.4-nano",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.4-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.4-pro",
+"name": "gpt-5.4-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.5",
+"name": "gpt-5.5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.5-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.5-pro",
+"name": "gpt-5.5-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.6",
+"name": "gpt-5.6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.6-luna": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.6-luna",
+"name": "gpt-5.6-luna",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.6-sol": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.6-sol",
+"name": "gpt-5.6-sol",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-5.6-terra": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-5.6-terra",
+"name": "gpt-5.6-terra",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-6-1-sol": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-6-1-sol",
+"name": "gpt-6-1-sol",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-6-astra": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-6-astra",
+"name": "gpt-6-astra",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-6-luna": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-6-luna",
+"name": "gpt-6-luna",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-6-sol": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-6-sol",
+"name": "gpt-6-sol",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-6.1-sol": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-6.1-sol",
+"name": "gpt-6.1-sol",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-oss-120b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-oss-120b",
+"name": "gpt-oss-120b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:gpt-realtime": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "gpt-realtime",
+"name": "gpt-realtime",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4-3": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4-3",
+"name": "grok-4-3",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4-5",
+"name": "grok-4-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4-6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4-6",
+"name": "grok-4-6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4-7": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4-7",
+"name": "grok-4-7",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4.20-0309-non-reasoning": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4.20-0309-non-reasoning",
+"name": "grok-4.20-0309-non-reasoning",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4.20-0309-reasoning": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4.20-0309-reasoning",
+"name": "grok-4.20-0309-reasoning",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4.20-multi-agent-0309": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4.20-multi-agent-0309",
+"name": "grok-4.20-multi-agent-0309",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4.3": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4.3",
+"name": "grok-4.3",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4.5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4.5",
+"name": "grok-4.5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4.6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4.6",
+"name": "grok-4.6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-4.7": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-4.7",
+"name": "grok-4.7",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:grok-build-0.1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "grok-build-0.1",
+"name": "grok-build-0.1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k2",
+"name": "kimi-k2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k2-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k2-5",
+"name": "kimi-k2-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k2-6": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k2-6",
+"name": "kimi-k2-6",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k2-7-code": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k2-7-code",
+"name": "kimi-k2-7-code",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k2-7-code-highspeed": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k2-7-code-highspeed",
+"name": "kimi-k2-7-code-highspeed",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k2-thinking": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k2-thinking",
+"name": "kimi-k2-thinking",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k3": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k3",
+"name": "kimi-k3",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k3-256k": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k3-256k",
+"name": "kimi-k3-256k",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:kimi-k3.1-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "kimi-k3.1-pro",
+"name": "kimi-k3.1-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:llama-3.1-8b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "llama-3.1-8b",
+"name": "llama-3.1-8b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:minimax-m2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "minimax-m2",
+"name": "minimax-m2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:minimax-m2-1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "minimax-m2-1",
+"name": "minimax-m2-1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:minimax-m2-5": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "minimax-m2-5",
+"name": "minimax-m2-5",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:minimax-m2-5-highspeed": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "minimax-m2-5-highspeed",
+"name": "minimax-m2-5-highspeed",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:minimax-m2-7": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "minimax-m2-7",
+"name": "minimax-m2-7",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:minimax-m2-7-highspeed": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "minimax-m2-7-highspeed",
+"name": "minimax-m2-7-highspeed",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:minimax-m3": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "minimax-m3",
+"name": "minimax-m3",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:minimax-m4": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "minimax-m4",
+"name": "minimax-m4",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:o1-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "o1-pro",
+"name": "o1-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:o2-r2": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "o2-r2",
+"name": "o2-r2",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:o3-mini": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "o3-mini",
+"name": "o3-mini",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:o3-pro": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "o3-pro",
+"name": "o3-pro",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:o4-mini": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "o4-mini",
+"name": "o4-mini",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-3-235b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-3-235b",
+"name": "qwen-3-235b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-asr-chat": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-asr-chat",
+"name": "qwen-asr-chat",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-asr-realtime": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-asr-realtime",
+"name": "qwen-asr-realtime",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-audio-agent": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-audio-agent",
+"name": "qwen-audio-agent",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-broker-auth-v1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-broker-auth-v1",
+"name": "qwen-broker-auth-v1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-chat-template": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-chat-template",
+"name": "qwen-chat-template",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-code-activity-options-v1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-code-activity-options-v1",
+"name": "qwen-code-activity-options-v1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-code-managed-runtime-lite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-code-managed-runtime-lite",
+"name": "qwen-code-managed-runtime-lite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-code-shell-v1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-code-shell-v1",
+"name": "qwen-code-shell-v1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-code-web-search": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-code-web-search",
+"name": "qwen-code-web-search",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-code-web-shell-chat-width": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-code-web-shell-chat-width",
+"name": "qwen-code-web-shell-chat-width",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-coder": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-coder",
+"name": "qwen-coder",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-coder-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-coder-plus",
+"name": "qwen-coder-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-conversation-search": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-conversation-search",
+"name": "qwen-conversation-search",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-deep-research": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-deep-research",
+"name": "qwen-deep-research",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-doc-turbo": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-doc-turbo",
+"name": "qwen-doc-turbo",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-flash",
+"name": "qwen-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-flash-latest": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-flash-latest",
+"name": "qwen-flash-latest",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-latest-series": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-latest-series",
+"name": "qwen-latest-series",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-latest-series-invite": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-latest-series-invite",
+"name": "qwen-latest-series-invite",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-live": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-live",
+"name": "qwen-live",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-live-appshot": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-live-appshot",
+"name": "qwen-live-appshot",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-live-capture": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-live-capture",
+"name": "qwen-live-capture",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-live-experimental": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-live-experimental",
+"name": "qwen-live-experimental",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-live-host": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-live-host",
+"name": "qwen-live-host",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-managed-context-binding-v1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-managed-context-binding-v1",
+"name": "qwen-managed-context-binding-v1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-managed-recovery-image": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-managed-recovery-image",
+"name": "qwen-managed-recovery-image",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-math-turbo": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-math-turbo",
+"name": "qwen-math-turbo",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-max": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-max",
+"name": "qwen-max",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-omni-turbo": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-omni-turbo",
+"name": "qwen-omni-turbo",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-omni-turbo-realtime": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-omni-turbo-realtime",
+"name": "qwen-omni-turbo-realtime",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-plus-latest": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-plus-latest",
+"name": "qwen-plus-latest",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-turbo": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-turbo",
+"name": "qwen-turbo",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-vl-max": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-vl-max",
+"name": "qwen-vl-max",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-web-shell-event-inbox-acks-v1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-web-shell-event-inbox-acks-v1",
+"name": "qwen-web-shell-event-inbox-acks-v1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen-workspace-recovery-asset-v1": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen-workspace-recovery-asset-v1",
+"name": "qwen-workspace-recovery-asset-v1",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-14b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-14b-instruct",
+"name": "qwen2-5-14b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-32b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-32b-instruct",
+"name": "qwen2-5-32b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-72b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-72b-instruct",
+"name": "qwen2-5-72b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-7b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-7b-instruct",
+"name": "qwen2-5-7b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-coder-32b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-coder-32b-instruct",
+"name": "qwen2-5-coder-32b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-coder-7b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-coder-7b-instruct",
+"name": "qwen2-5-coder-7b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-math-72b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-math-72b-instruct",
+"name": "qwen2-5-math-72b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-math-7b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-math-7b-instruct",
+"name": "qwen2-5-math-7b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-omni-7b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-omni-7b",
+"name": "qwen2-5-omni-7b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-vl-72b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-vl-72b-instruct",
+"name": "qwen2-5-vl-72b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2-5-vl-7b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2-5-vl-7b-instruct",
+"name": "qwen2-5-vl-7b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-14b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-14b-instruct",
+"name": "qwen2.5-14b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-32b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-32b-instruct",
+"name": "qwen2.5-32b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-72b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-72b-instruct",
+"name": "qwen2.5-72b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-7b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-7b",
+"name": "qwen2.5-7b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-7b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-7b-instruct",
+"name": "qwen2.5-7b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-coder-32b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-coder-32b-instruct",
+"name": "qwen2.5-coder-32b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-coder-7b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-coder-7b-instruct",
+"name": "qwen2.5-coder-7b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-math-72b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-math-72b-instruct",
+"name": "qwen2.5-math-72b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-math-7b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-math-7b-instruct",
+"name": "qwen2.5-math-7b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-omni-7b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-omni-7b",
+"name": "qwen2.5-omni-7b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-vl-72b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-vl-72b-instruct",
+"name": "qwen2.5-vl-72b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen2.5-vl-7b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen2.5-vl-7b-instruct",
+"name": "qwen2.5-vl-7b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-14b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-14b",
+"name": "qwen3-14b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-235b-a22b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-235b-a22b",
+"name": "qwen3-235b-a22b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-32b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-32b",
+"name": "qwen3-32b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-5-122b-a10b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-5-122b-a10b",
+"name": "qwen3-5-122b-a10b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-5-27b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-5-27b",
+"name": "qwen3-5-27b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-5-35b-a3b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-5-35b-a3b",
+"name": "qwen3-5-35b-a3b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-5-397b-a17b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-5-397b-a17b",
+"name": "qwen3-5-397b-a17b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-5-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-5-flash",
+"name": "qwen3-5-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-5-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-5-plus",
+"name": "qwen3-5-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-6-27b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-6-27b",
+"name": "qwen3-6-27b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-6-35b-a3b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-6-35b-a3b",
+"name": "qwen3-6-35b-a3b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-6-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-6-flash",
+"name": "qwen3-6-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-6-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-6-plus",
+"name": "qwen3-6-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-7-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-7-flash",
+"name": "qwen3-7-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-7-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-7-plus",
+"name": "qwen3-7-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-8-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-8-flash",
+"name": "qwen3-8-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-8-max": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-8-max",
+"name": "qwen3-8-max",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-8-omni-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-8-omni-flash",
+"name": "qwen3-8-omni-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-8b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-8b",
+"name": "qwen3-8b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-asr": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-asr",
+"name": "qwen3-asr",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-asr-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-asr-flash",
+"name": "qwen3-asr-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-asr-flash-realtime": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-asr-flash-realtime",
+"name": "qwen3-asr-flash-realtime",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-coder": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-coder",
+"name": "qwen3-coder",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-coder-30b-a3b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-coder-30b-a3b-instruct",
+"name": "qwen3-coder-30b-a3b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-coder-480b-a35b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-coder-480b-a35b-instruct",
+"name": "qwen3-coder-480b-a35b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-coder-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-coder-flash",
+"name": "qwen3-coder-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-coder-next": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-coder-next",
+"name": "qwen3-coder-next",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-coder-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-coder-plus",
+"name": "qwen3-coder-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-max": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-max",
+"name": "qwen3-max",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-max-2026-01-23": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-max-2026-01-23",
+"name": "qwen3-max-2026-01-23",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-next-80b-a3b-instruct": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-next-80b-a3b-instruct",
+"name": "qwen3-next-80b-a3b-instruct",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-next-80b-a3b-thinking": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-next-80b-a3b-thinking",
+"name": "qwen3-next-80b-a3b-thinking",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-omni-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-omni-flash",
+"name": "qwen3-omni-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-omni-flash-realtime": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-omni-flash-realtime",
+"name": "qwen3-omni-flash-realtime",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-vl-235b-a22b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-vl-235b-a22b",
+"name": "qwen3-vl-235b-a22b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-vl-30b-a3b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-vl-30b-a3b",
+"name": "qwen3-vl-30b-a3b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3-vl-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3-vl-plus",
+"name": "qwen3-vl-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-122b-a10b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-122b-a10b",
+"name": "qwen3.5-122b-a10b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-27b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-27b",
+"name": "qwen3.5-27b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-35b-a3b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-35b-a3b",
+"name": "qwen3.5-35b-a3b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-397b-a17b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-397b-a17b",
+"name": "qwen3.5-397b-a17b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-flash",
+"name": "qwen3.5-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-omni": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-omni",
+"name": "qwen3.5-omni",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-omni-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-omni-plus",
+"name": "qwen3.5-omni-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-omni-plus-realtime": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-omni-plus-realtime",
+"name": "qwen3.5-omni-plus-realtime",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.5-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.5-plus",
+"name": "qwen3.5-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.6-27b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.6-27b",
+"name": "qwen3.6-27b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.6-35b-a3b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.6-35b-a3b",
+"name": "qwen3.6-35b-a3b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.6-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.6-flash",
+"name": "qwen3.6-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.6-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.6-plus",
+"name": "qwen3.6-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.6-plus-dogfooding": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.6-plus-dogfooding",
+"name": "qwen3.6-plus-dogfooding",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.7-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.7-flash",
+"name": "qwen3.7-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.7-max": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.7-max",
+"name": "qwen3.7-max",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.7-plus": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.7-plus",
+"name": "qwen3.7-plus",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.8-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.8-flash",
+"name": "qwen3.8-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.8-max": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.8-max",
+"name": "qwen3.8-max",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.8-max-0902": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.8-max-0902",
+"name": "qwen3.8-max-0902",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen3.8-omni-flash": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen3.8-omni-flash",
+"name": "qwen3.8-omni-flash",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen4-35b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen4-35b",
+"name": "qwen4-35b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwen4-max": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwen4-max",
+"name": "qwen4-max",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"@qwen-code/qwen-code:qwq-32b": {
+"detail": "@qwen-code/qwen-code 0.30.6",
+"group": "@qwen-code/qwen-code",
+"id": "qwq-32b",
+"name": "qwq-32b",
+"title": "New model ID in @qwen-code/qwen-code 0.30.6",
+"url": "https://www.npmjs.com/package/@qwen-code/qwen-code/v/0.30.6"
+},
+"_version:@anthropic-ai/claude-code": {
+"id": "2.1.353",
+"silent": true
+},
+"_version:@anthropic-ai/sdk": {
+"id": "1.23.0",
+"silent": true
+},
+"_version:@google/gemini-cli": {
+"id": "0.74.1",
+"silent": true
+},
+"_version:@google/genai": {
+"id": "3.12.0",
+"silent": true
+},
+"_version:@openai/codex": {
+"id": "0.179.0",
+"silent": true
+},
+"_version:@qwen-code/qwen-code": {
+"id": "0.30.6",
+"silent": true
+},
+"_version:openai": {
+"id": "7.79.0",
+"silent": true
+},
+"openai:chatgpt-4o-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "chatgpt-4o-latest",
+"name": "chatgpt-4o-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:chatgpt-image-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "chatgpt-image-latest",
+"name": "chatgpt-image-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:codex-mini-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "codex-mini-latest",
+"name": "codex-mini-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5",
+"name": "gpt-3.5",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5-turbo": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5-turbo",
+"name": "gpt-3.5-turbo",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5-turbo-0125": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5-turbo-0125",
+"name": "gpt-3.5-turbo-0125",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5-turbo-0301": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5-turbo-0301",
+"name": "gpt-3.5-turbo-0301",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5-turbo-0613": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5-turbo-0613",
+"name": "gpt-3.5-turbo-0613",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5-turbo-1106": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5-turbo-1106",
+"name": "gpt-3.5-turbo-1106",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5-turbo-16k": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5-turbo-16k",
+"name": "gpt-3.5-turbo-16k",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5-turbo-16k-0613": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5-turbo-16k-0613",
+"name": "gpt-3.5-turbo-16k-0613",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-3.5-turbo-instruct": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-3.5-turbo-instruct",
+"name": "gpt-3.5-turbo-instruct",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-0125-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-0125-preview",
+"name": "gpt-4-0125-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-0314": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-0314",
+"name": "gpt-4-0314",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-0613": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-0613",
+"name": "gpt-4-0613",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-1106-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-1106-preview",
+"name": "gpt-4-1106-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-32k": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-32k",
+"name": "gpt-4-32k",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-32k-0314": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-32k-0314",
+"name": "gpt-4-32k-0314",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-32k-0613": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-32k-0613",
+"name": "gpt-4-32k-0613",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-turbo": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-turbo",
+"name": "gpt-4-turbo",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-turbo-2024-04-09": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-turbo-2024-04-09",
+"name": "gpt-4-turbo-2024-04-09",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-turbo-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-turbo-preview",
+"name": "gpt-4-turbo-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4-vision-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4-vision-preview",
+"name": "gpt-4-vision-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4.1": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4.1",
+"name": "gpt-4.1",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4.1-2025-04-14": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4.1-2025-04-14",
+"name": "gpt-4.1-2025-04-14",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4.1-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4.1-mini",
+"name": "gpt-4.1-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4.1-mini-2025-04-14": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4.1-mini-2025-04-14",
+"name": "gpt-4.1-mini-2025-04-14",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4.1-nano": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4.1-nano",
+"name": "gpt-4.1-nano",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4.1-nano-2025-04-14": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4.1-nano-2025-04-14",
+"name": "gpt-4.1-nano-2025-04-14",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4.5-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4.5-preview",
+"name": "gpt-4.5-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4.5-preview-2025-02-27": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4.5-preview-2025-02-27",
+"name": "gpt-4.5-preview-2025-02-27",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o",
+"name": "gpt-4o",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-2024-05-13": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-2024-05-13",
+"name": "gpt-4o-2024-05-13",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-2024-08-06": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-2024-08-06",
+"name": "gpt-4o-2024-08-06",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-2024-11-20": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-2024-11-20",
+"name": "gpt-4o-2024-11-20",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-audio-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-audio-preview",
+"name": "gpt-4o-audio-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-audio-preview-2024-10-01": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-audio-preview-2024-10-01",
+"name": "gpt-4o-audio-preview-2024-10-01",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-audio-preview-2024-12-17": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-audio-preview-2024-12-17",
+"name": "gpt-4o-audio-preview-2024-12-17",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-audio-preview-2025-06-03": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-audio-preview-2025-06-03",
+"name": "gpt-4o-audio-preview-2025-06-03",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini",
+"name": "gpt-4o-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-2024-07-18": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-2024-07-18",
+"name": "gpt-4o-mini-2024-07-18",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-audio-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-audio-preview",
+"name": "gpt-4o-mini-audio-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-audio-preview-2024-12-17": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-audio-preview-2024-12-17",
+"name": "gpt-4o-mini-audio-preview-2024-12-17",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-realtime-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-realtime-preview",
+"name": "gpt-4o-mini-realtime-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-realtime-preview-2024-12-17": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-realtime-preview-2024-12-17",
+"name": "gpt-4o-mini-realtime-preview-2024-12-17",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-search-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-search-preview",
+"name": "gpt-4o-mini-search-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-search-preview-2025-03-11": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-search-preview-2025-03-11",
+"name": "gpt-4o-mini-search-preview-2025-03-11",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-transcribe": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-transcribe",
+"name": "gpt-4o-mini-transcribe",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-transcribe-2025-12-15": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-transcribe-2025-12-15",
+"name": "gpt-4o-mini-transcribe-2025-12-15",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-tts": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-tts",
+"name": "gpt-4o-mini-tts",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-tts-2025-03-20": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-tts-2025-03-20",
+"name": "gpt-4o-mini-tts-2025-03-20",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-mini-tts-2025-12-15": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-mini-tts-2025-12-15",
+"name": "gpt-4o-mini-tts-2025-12-15",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-realtime-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-realtime-preview",
+"name": "gpt-4o-realtime-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-realtime-preview-2024-10-01": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-realtime-preview-2024-10-01",
+"name": "gpt-4o-realtime-preview-2024-10-01",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-realtime-preview-2024-12-17": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-realtime-preview-2024-12-17",
+"name": "gpt-4o-realtime-preview-2024-12-17",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-realtime-preview-2025-06-03": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-realtime-preview-2025-06-03",
+"name": "gpt-4o-realtime-preview-2025-06-03",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-search-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-search-preview",
+"name": "gpt-4o-search-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-search-preview-2025-03-11": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-search-preview-2025-03-11",
+"name": "gpt-4o-search-preview-2025-03-11",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-transcribe": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-transcribe",
+"name": "gpt-4o-transcribe",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-4o-transcribe-diarize": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-4o-transcribe-diarize",
+"name": "gpt-4o-transcribe-diarize",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-2025-08-07": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-2025-08-07",
+"name": "gpt-5-2025-08-07",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-chat-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-chat-latest",
+"name": "gpt-5-chat-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-codex": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-codex",
+"name": "gpt-5-codex",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-mini",
+"name": "gpt-5-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-mini-2025-08-07": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-mini-2025-08-07",
+"name": "gpt-5-mini-2025-08-07",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-nano": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-nano",
+"name": "gpt-5-nano",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-nano-2025-08-07": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-nano-2025-08-07",
+"name": "gpt-5-nano-2025-08-07",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-pro": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-pro",
+"name": "gpt-5-pro",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5-pro-2025-10-06": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5-pro-2025-10-06",
+"name": "gpt-5-pro-2025-10-06",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.1": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.1",
+"name": "gpt-5.1",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.1-2025-11-13": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.1-2025-11-13",
+"name": "gpt-5.1-2025-11-13",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.1-chat-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.1-chat-latest",
+"name": "gpt-5.1-chat-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.1-codex": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.1-codex",
+"name": "gpt-5.1-codex",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.1-codex-max": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.1-codex-max",
+"name": "gpt-5.1-codex-max",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.1-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.1-mini",
+"name": "gpt-5.1-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.2": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.2",
+"name": "gpt-5.2",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.2-2025-12-11": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.2-2025-12-11",
+"name": "gpt-5.2-2025-12-11",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.2-chat-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.2-chat-latest",
+"name": "gpt-5.2-chat-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.2-pro": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.2-pro",
+"name": "gpt-5.2-pro",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.2-pro-2025-12-11": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.2-pro-2025-12-11",
+"name": "gpt-5.2-pro-2025-12-11",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.3-chat-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.3-chat-latest",
+"name": "gpt-5.3-chat-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.4": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.4",
+"name": "gpt-5.4",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.4-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.4-mini",
+"name": "gpt-5.4-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.4-mini-2026-03-17": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.4-mini-2026-03-17",
+"name": "gpt-5.4-mini-2026-03-17",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.4-nano": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.4-nano",
+"name": "gpt-5.4-nano",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.4-nano-2026-03-17": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.4-nano-2026-03-17",
+"name": "gpt-5.4-nano-2026-03-17",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.5": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.5",
+"name": "gpt-5.5",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.5-2026-04-23": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.5-2026-04-23",
+"name": "gpt-5.5-2026-04-23",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.5-pro": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.5-pro",
+"name": "gpt-5.5-pro",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.5-pro-2026-04-23": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.5-pro-2026-04-23",
+"name": "gpt-5.5-pro-2026-04-23",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.6": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.6",
+"name": "gpt-5.6",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.6-cyber": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.6-cyber",
+"name": "gpt-5.6-cyber",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.6-luna": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.6-luna",
+"name": "gpt-5.6-luna",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.6-sol": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.6-sol",
+"name": "gpt-5.6-sol",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-5.6-terra": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-5.6-terra",
+"name": "gpt-5.6-terra",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6-astra": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6-astra",
+"name": "gpt-6-astra",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6-astra-healthcare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6-astra-healthcare",
+"name": "gpt-6-astra-healthcare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6-cyber": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6-cyber",
+"name": "gpt-6-cyber",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6-luna": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6-luna",
+"name": "gpt-6-luna",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6-luna-healthcare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6-luna-healthcare",
+"name": "gpt-6-luna-healthcare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6-rosalind": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6-rosalind",
+"name": "gpt-6-rosalind",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6-sol": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6-sol",
+"name": "gpt-6-sol",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.1": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.1",
+"name": "gpt-6.1",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.1-sol": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.1-sol",
+"name": "gpt-6.1-sol",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.1-sol-healthcare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.1-sol-healthcare",
+"name": "gpt-6.1-sol-healthcare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.1-terra": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.1-terra",
+"name": "gpt-6.1-terra",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.1-terra-healthcare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.1-terra-healthcare",
+"name": "gpt-6.1-terra-healthcare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.2": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.2",
+"name": "gpt-6.2",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.2-astra": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.2-astra",
+"name": "gpt-6.2-astra",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.2-astra-healthcare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.2-astra-healthcare",
+"name": "gpt-6.2-astra-healthcare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.2-astra-law": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.2-astra-law",
+"name": "gpt-6.2-astra-law",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.2-sol": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.2-sol",
+"name": "gpt-6.2-sol",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.2-sol-healthcare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.2-sol-healthcare",
+"name": "gpt-6.2-sol-healthcare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.3": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.3",
+"name": "gpt-6.3",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.3-astra": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.3-astra",
+"name": "gpt-6.3-astra",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.3-astra-healthcare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.3-astra-healthcare",
+"name": "gpt-6.3-astra-healthcare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-6.3-astra-law": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-6.3-astra-law",
+"name": "gpt-6.3-astra-law",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-audio-1.5": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-audio-1.5",
+"name": "gpt-audio-1.5",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-audio-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-audio-mini",
+"name": "gpt-audio-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-audio-mini-2025-10-06": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-audio-mini-2025-10-06",
+"name": "gpt-audio-mini-2025-10-06",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-audio-mini-2025-12-15": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-audio-mini-2025-12-15",
+"name": "gpt-audio-mini-2025-12-15",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-daybreak-blue-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-daybreak-blue-latest",
+"name": "gpt-daybreak-blue-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-daybreak-red-latest": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-daybreak-red-latest",
+"name": "gpt-daybreak-red-latest",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-1": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-1",
+"name": "gpt-image-1",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-1-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-1-mini",
+"name": "gpt-image-1-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-1.5": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-1.5",
+"name": "gpt-image-1.5",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-2": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-2",
+"name": "gpt-image-2",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-2-2026-04-21": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-2-2026-04-21",
+"name": "gpt-image-2-2026-04-21",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-2.5-flare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-2.5-flare",
+"name": "gpt-image-2.5-flare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-2.5-flare-2026-09-08": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-2.5-flare-2026-09-08",
+"name": "gpt-image-2.5-flare-2026-09-08",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-2.5-sunburst": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-2.5-sunburst",
+"name": "gpt-image-2.5-sunburst",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-2.5-sunburst-2026-09-08": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-2.5-sunburst-2026-09-08",
+"name": "gpt-image-2.5-sunburst-2026-09-08",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-2.6-flare": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-2.6-flare",
+"name": "gpt-image-2.6-flare",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-image-2.6-sunburst": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-image-2.6-sunburst",
+"name": "gpt-image-2.6-sunburst",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-live-1": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-live-1",
+"name": "gpt-live-1",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-live-1.1": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-live-1.1",
+"name": "gpt-live-1.1",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-live-1.2": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-live-1.2",
+"name": "gpt-live-1.2",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-live-transcribe": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-live-transcribe",
+"name": "gpt-live-transcribe",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime",
+"name": "gpt-realtime",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-1.5": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-1.5",
+"name": "gpt-realtime-1.5",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-2": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-2",
+"name": "gpt-realtime-2",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-2.1": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-2.1",
+"name": "gpt-realtime-2.1",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-2.1-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-2.1-mini",
+"name": "gpt-realtime-2.1-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-2025-08-28": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-2025-08-28",
+"name": "gpt-realtime-2025-08-28",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-mini",
+"name": "gpt-realtime-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-mini-2025-10-06": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-mini-2025-10-06",
+"name": "gpt-realtime-mini-2025-10-06",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-mini-2025-12-15": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-mini-2025-12-15",
+"name": "gpt-realtime-mini-2025-12-15",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-translate": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-translate",
+"name": "gpt-realtime-translate",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-realtime-whisper": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-realtime-whisper",
+"name": "gpt-realtime-whisper",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-rosalind-research": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-rosalind-research",
+"name": "gpt-rosalind-research",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:gpt-transcribe": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "gpt-transcribe",
+"name": "gpt-transcribe",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o1-2024-12-17": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o1-2024-12-17",
+"name": "o1-2024-12-17",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o1-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o1-mini",
+"name": "o1-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o1-mini-2024-09-12": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o1-mini-2024-09-12",
+"name": "o1-mini-2024-09-12",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o1-preview": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o1-preview",
+"name": "o1-preview",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o1-preview-2024-09-12": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o1-preview-2024-09-12",
+"name": "o1-preview-2024-09-12",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o1-pro": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o1-pro",
+"name": "o1-pro",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o1-pro-2025-03-19": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o1-pro-2025-03-19",
+"name": "o1-pro-2025-03-19",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o3-2025-04-16": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o3-2025-04-16",
+"name": "o3-2025-04-16",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o3-deep-research": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o3-deep-research",
+"name": "o3-deep-research",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o3-deep-research-2025-06-26": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o3-deep-research-2025-06-26",
+"name": "o3-deep-research-2025-06-26",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o3-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o3-mini",
+"name": "o3-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o3-mini-2025-01-31": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o3-mini-2025-01-31",
+"name": "o3-mini-2025-01-31",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o3-pro": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o3-pro",
+"name": "o3-pro",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o3-pro-2025-06-10": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o3-pro-2025-06-10",
+"name": "o3-pro-2025-06-10",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o4-mini": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o4-mini",
+"name": "o4-mini",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o4-mini-2025-04-16": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o4-mini-2025-04-16",
+"name": "o4-mini-2025-04-16",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o4-mini-deep-research": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o4-mini-deep-research",
+"name": "o4-mini-deep-research",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:o4-mini-deep-research-2025-06-26": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "o4-mini-deep-research-2025-06-26",
+"name": "o4-mini-deep-research-2025-06-26",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:sora-2-2025-10-06": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "sora-2-2025-10-06",
+"name": "sora-2-2025-10-06",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:sora-2-2025-12-08": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "sora-2-2025-12-08",
+"name": "sora-2-2025-12-08",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:sora-2-pro": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "sora-2-pro",
+"name": "sora-2-pro",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+},
+"openai:sora-2-pro-2025-10-06": {
+"detail": "openai 7.79.0",
+"group": "openai",
+"id": "sora-2-pro-2025-10-06",
+"name": "sora-2-pro-2025-10-06",
+"title": "New model ID in openai 7.79.0",
+"url": "https://www.npmjs.com/package/openai/v/7.79.0"
+}
+}
