@@ -103,3 +103,9 @@ python -m tracker.run --test --dry # 只生成一张测试卡片
 Google Cloud Billing 不再逐条推送价格条目，而是按模型汇总成一张卡：条目总数、Gemini API /
 Vertex AI 各多少条，标准输入输出、缓存、Batch & Flex、Priority 每百万 token 价格。
 已有模型的价格变了，会推一张 “Price change” 卡（旧价 → 新价）。
+
+## 用型号名问官方接口（需要 key）
+
+放了 `MOONSHOT_API_KEY` 后，每轮会拿几个“可能的下一个型号名”（kimi-k3.2-flash、kimi-k4 这类）
+去问 Kimi 官方接口。不存在的名字和瞎编的名字回答一样；回答不一样（没权限、还没开放、或者直接能用）
+就推送，通常说明模型正在准备上线。每轮最多问 8 个名字，问不存在的模型不花钱。

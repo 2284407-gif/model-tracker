@@ -18,7 +18,7 @@ from . import config, filters, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
-           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "apps"]
+           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "apps"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
@@ -51,6 +51,7 @@ SOURCE_LABEL = {
     "apps": "app download",
     "web_apps": "web app code",
     "news": "official blog",
+    "api_probe": "official API",
 }
 
 

@@ -16,7 +16,9 @@ PROVIDERS = [
     ("SpaceXSI", "XAI_API_KEY", "https://api.x.ai/v1/models", {}, "bearer", "XAI_MODELS_URL"),
     ("Mistral", "MISTRAL_API_KEY", "https://api.mistral.ai/v1/models", {}, "bearer", None),
     ("DeepSeek", "DEEPSEEK_API_KEY", "https://api.deepseek.com/models", {}, "bearer", None),
-    ("Moonshot", "MOONSHOT_API_KEY", "https://api.moonshot.ai/v1/models", {}, "bearer", None),
+    # international keys work on .ai, mainland keys on .cn
+    ("Moonshot", "MOONSHOT_API_KEY", ("https://api.moonshot.ai/v1/models",
+                                      "https://api.moonshot.cn/v1/models"), {}, "bearer", None),
     ("Zhipu", "ZHIPU_API_KEY", "https://api.z.ai/api/paas/v4/models", {}, "bearer", None),
     ("Qwen", "DASHSCOPE_API_KEY",
      "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/models", {}, "bearer", None),
@@ -66,7 +68,14 @@ def collect(prev):
             continue
         url = os.environ.get(url_env, url) if url_env else url
         try:
-            models = _fetch(url, key, headers, auth)
+            models = None
+            for i, u in enumerate(url if isinstance(url, tuple) else (url,)):
+                try:
+                    models = _fetch(u, key, headers, auth)
+                    break
+                except Exception:
+                    if i == len(url) - 1 if isinstance(url, tuple) else True:
+                        raise
         except Exception as e:
             errors.append("%s: %s" % (name, e))
             for k, v in (prev or {}).items():  # keep old IDs on a failed call
