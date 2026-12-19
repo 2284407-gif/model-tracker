@@ -1,0 +1,175 @@
+"""Run every source once, compare with saved state, alert on anything new.
+
+python -m tracker.run            normal run (used by GitHub Actions)
+python -m tracker.run --dry      no messages, cards saved to out/, state not saved
+python -m tracker.run --test     send one sample alert to check Telegram/Discord
+python -m tracker.run --only openrouter,npm_packages
+"""
+import argparse
+import importlib
+import json
+import os
+import sys
+import traceback
+
+from . import config, notify
+from .util import company_of, fmt_et
+
+SOURCES = ["openrouter", "huggingface", "github_prs", "sdk_files", "npm_packages"]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = os.path.join(ROOT, "state")
+OUT = os.path.join(ROOT, "out")
+FAIL_ALERT_AFTER = 6
+# Sources that report bare model IDs: an ID already seen in any of them is not
+# reported again (the same model shows up in several SDKs and packages).
+ID_SOURCES = {"sdk_files", "npm_packages"}
+
+SOURCE_LABEL = {
+    "openrouter": "OpenRouter API",
+    "huggingface": "Hugging Face",
+    "github_prs": "GitHub PRs",
+    "sdk_files": "SDK source",
+    "npm_packages": "npm",
+}
+
+
+def load(name):
+    p = os.path.join(STATE, name + ".json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save(name, data):
+    os.makedirs(STATE, exist_ok=True)
+    with open(os.path.join(STATE, name + ".json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
+
+
+def build_alerts(source, new_items):
+    groups = {}
+    for it in new_items:
+        company, color = company_of(it["id"] + " " + it.get("group", ""))
+        groups.setdefault((it["title"], company, color), []).append(it)
+    alerts = []
+    for (title, company, color), items in sorted(groups.items()):
+        items.sort(key=lambda i: i["name"])
+        shown = items[:config.MAX_ITEMS_PER_MESSAGE]
+        alerts.append({
+            "headline": title,
+            "company": company,
+            "color": color,
+            "items": shown,
+            "more": len(items) - len(shown),
+            "discovered": fmt_et(),
+            "source": SOURCE_LABEL.get(source, source),
+            "brand": config.BRAND,
+        })
+    return alerts
+
+
+def render_png(alert):
+    try:
+        from .card import render
+        return render(alert["company"], alert["color"], alert["headline"],
+                      [(i["name"], i.get("detail", "")) for i in alert["items"]],
+                      alert["discovered"], alert["source"], alert["brand"], alert["more"])
+    except Exception as e:
+        print("  ! card render failed:", e)
+        return None
+
+
+def deliver(alert, dry, n=[0]):
+    png = render_png(alert)
+    print("ALERT [%s] %s" % (alert["company"], alert["headline"]))
+    for it in alert["items"]:
+        print("   -", it["name"], "|", it.get("detail", ""))
+    if dry:
+        os.makedirs(OUT, exist_ok=True)
+        n[0] += 1
+        if png:
+            with open(os.path.join(OUT, "alert-%02d.png" % n[0]), "wb") as f:
+                f.write(png)
+        return
+    notify.send(alert, png)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--test", action="store_true")
+    ap.add_argument("--only", default="")
+    a = ap.parse_args(argv)
+
+    if a.test:
+        alert = build_alerts("openrouter", [{
+            "id": "example-model-1", "name": "Test alert from your tracker",
+            "detail": "If you can see this, notifications work", "url": "",
+            "group": "test", "title": "Tracker test message"}])[0]
+        deliver(alert, a.dry)
+        return 0
+
+    only = [s for s in a.only.split(",") if s] or SOURCES
+    health = load("_health") or {}
+    seen = set(load("_seen_ids") or [])
+    for name in only:
+        print("== %s" % name)
+        mod = importlib.import_module("tracker.sources." + name)
+        prev = load(name)
+        try:
+            cur = mod.collect(prev)
+        except Exception as e:
+            traceback.print_exc()
+            h = health.setdefault(name, {"fails": 0})
+            h["fails"] += 1
+            h["last_error"] = str(e)[:300]
+            if h["fails"] == FAIL_ALERT_AFTER:
+                deliver({"headline": "Tracker source failing: %s" % name, "company": "Tracker",
+                         "color": "#ed4245", "items": [{"name": name, "detail": h["last_error"][:120]}],
+                         "more": 0, "discovered": fmt_et(), "source": "health check",
+                         "brand": config.BRAND}, a.dry)
+            continue
+        health[name] = {"fails": 0, "last_ok": fmt_et(), "count": len(cur)}
+
+        if prev is None:
+            print("  first run: saved %d items as baseline, no alerts" % len(cur))
+            merged = cur
+            if name in ID_SOURCES:
+                seen |= {v["id"] for v in cur.values() if not v.get("silent")}
+        else:
+            new = [dict(v, key=k) for k, v in cur.items()
+                   if k not in prev and not v.get("silent")]
+            if name in ID_SOURCES:
+                fresh, ids = [], set()
+                for it in new:
+                    if it["id"] not in seen and it["id"] not in ids:
+                        fresh.append(it)
+                        ids.add(it["id"])
+                new = fresh
+                seen |= ids
+            print("  %d items, %d new" % (len(cur), len(new)))
+            if len(new) > config.FLOOD_LIMIT:
+                print("  flood guard: %d new items, re-baselining quietly" % len(new))
+                deliver({"headline": "%s changed a lot (%d new items)" % (name, len(new)),
+                         "company": "Tracker", "color": "#f0b232",
+                         "items": [{"name": i["name"], "detail": i.get("detail", "")}
+                                   for i in new[:5]],
+                         "more": max(0, len(new) - 5), "discovered": fmt_et(),
+                         "source": SOURCE_LABEL.get(name, name), "brand": config.BRAND}, a.dry)
+            else:
+                for alert in build_alerts(name, new):
+                    deliver(alert, a.dry)
+            merged = dict(prev)
+            merged.update(cur)
+        if not a.dry:
+            save(name, merged)
+    if not a.dry:
+        save("_health", health)
+        save("_seen_ids", sorted(seen))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

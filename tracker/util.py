@@ -1,0 +1,141 @@
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+from . import config
+
+UA = "model-tracker/1.0"
+ET = ZoneInfo("America/New_York")
+
+
+def http_get(url, headers=None, timeout=60, retries=3):
+    h = {"User-Agent": UA}
+    h.update(headers or {})
+    last = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=h)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (404, 401, 403):
+                raise
+        except Exception as e:  # network hiccup
+            last = e
+        time.sleep(2 * (attempt + 1))
+    raise last
+
+
+def get_json(url, headers=None, timeout=60):
+    return json.loads(http_get(url, headers, timeout).decode("utf-8"))
+
+
+def github_headers():
+    h = {"Accept": "application/vnd.github+json"}
+    tok = os.environ.get("GITHUB_TOKEN")
+    if tok:
+        h["Authorization"] = "Bearer " + tok
+    return h
+
+
+_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9_./-])((?:%s)(?:\d+(?:\.\d+)?)?)-([a-z0-9][a-z0-9.\-]{0,48}[a-z0-9])(?![A-Za-z0-9_/])"
+    % "|".join(config.MODEL_ID_FAMILIES),
+    re.IGNORECASE,
+)
+# Things that look like model IDs but are not.
+_NOISE = re.compile(
+    r"(\.(js|ts|json|md|py|png|svg|txt|css|html|map|mjs|cjs|rs|gz|zip|exe)$)|"
+    r"(-(test|tests|mock|example|placeholder|foo|bar|key|keys|server|client|error)$)|"
+    r"(^gpt-?tokenizer)|(^phi-?node)|(^gemini-cli)|(^codex-(cli|app|exec|linux|mcp|api))|"
+    r"(^claude-(code|desktop|ai-|team|export|prompt))",
+    re.IGNORECASE,
+)
+# Words that make a dash-segment look like a model tier or codename.
+_TIER = set("""
+pro flash lite mini nano max ultra preview exp experimental latest turbo opus sonnet
+haiku fable mythos astra sol luna terra live omni banana base it instruct chat coder
+vision audio realtime search deep research image tts transcribe thinking reasoning
+high low medium xhigh minimal codex spark glimmer muse robotics embedding fast
+hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium
+magnesium aluminum silicon phosphorus sulfur chlorine argon potassium calcium
+titanium iron cobalt nickel copper zinc gallium krypton silver tin iodine xenon
+platinum gold mercury lead radon uranium
+""".split())
+_SEG_OK = re.compile(r"^(\d+(\.\d+)*[a-z]{0,3}|v\d+(\.\d+)*|[a-z]\d+[a-z]?|r\d+)$")
+# Inside compiled programs strings run together, so every segment must be clean.
+_SEG_BIN = re.compile(r"^(\d+(\.\d+)*[a-z]{0,2}|[avrk]\d+(\.\d+)?[a-z]?|\d{6,8})$")
+
+
+def _model_like(suffix, binary=False):
+    segs = suffix.split("-")
+    if any(len(s) > 14 for s in segs):
+        return False
+    if binary:
+        return all(s in _TIER or _SEG_BIN.match(s) for s in segs)
+    return any(s in _TIER or _SEG_OK.match(s) for s in segs)
+
+
+def extract_model_ids(text, mode="text"):
+    """Return model-like IDs found in text (lower case).
+
+    mode="list": files that only list models; any family-prefixed name counts.
+    mode="text": source code and bundles; needs a version number or tier word.
+    mode="binary": compiled programs; every dash-segment must look clean.
+    """
+    out = set()
+    for m in _ID_RE.finditer(text):
+        fam, suffix = m.group(1).lower(), m.group(2).lower().rstrip(".-")
+        s = fam + "-" + suffix
+        if len(s) < 5 or _NOISE.search(s):
+            continue
+        if mode == "list":
+            if not (_model_like(suffix) or re.fullmatch(r"[a-z]{3,12}", suffix)):
+                continue
+        elif mode == "binary":
+            if not _model_like(suffix, binary=True):
+                continue
+        elif not (_model_like(suffix) or (re.search(r"[a-z]\d", fam) and not re.fullmatch(r"o\d", fam))):
+            continue  # "llama4-scout": a versioned family name is enough in text
+        out.add(s)
+    return out
+
+
+COMPANIES = [
+    ("Anthropic", "#d97757", r"claude|opus|sonnet|haiku|fable|mythos|anthropic"),
+    ("OpenAI", "#10a37f", r"\bgpt|codex|sora|chatgpt|openai|\bo[1-9]\b"),
+    ("Google", "#4285f4", r"gemini|gemma|veo|imagen|google|helium|hydrogen"),
+    ("SpaceXSI", "#9aa0a6", r"grok|xai|spacex"),
+    ("Meta", "#0866ff", r"llama|muse|meta|facebook"),
+    ("Qwen", "#615ced", r"qwen|qwq|alibaba"),
+    ("DeepSeek", "#4d6bfe", r"deepseek"),
+    ("Zhipu", "#3859ff", r"glm|zai-org|zhipu"),
+    ("Moonshot", "#16191e", r"kimi|moonshot"),
+    ("MiniMax", "#e2167e", r"minimax"),
+    ("Mistral", "#fa520f", r"mistral|magistral|devstral|codestral"),
+    ("NVIDIA", "#76b900", r"nemotron|nvidia"),
+    ("Microsoft", "#00a4ef", r"\bphi\b|phi-|microsoft"),
+]
+
+
+def company_of(text):
+    t = text.lower()
+    for name, color, pat in COMPANIES:
+        if re.search(pat, t):
+            return name, color
+    return "Other", "#f0b232"
+
+
+def now_utc():
+    return datetime.now(timezone.utc)
+
+
+def fmt_et(dt=None):
+    dt = (dt or now_utc()).astimezone(ET)
+    return dt.strftime("%d %b %Y · %H:%M ET")
