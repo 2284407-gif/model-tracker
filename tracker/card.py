@@ -131,23 +131,22 @@ def _gradient_text(img, xy, text, font, top, bottom):
     img.paste(grad, (int(xy[0]), int(xy[1])), mask)
 
 
-def _chip(d, x, y, parts, fonts, maxw, s):
+def _chip(d, x, y, parts, fonts, maxw, s, h):
     """One metadata chip: optional small-caps label then a mono value.
     Returns its width (logical px * s)."""
     f_label, f_val = fonts
     label, value = parts
-    pad, gap = 16 * s, 12 * s
-    lw = d.textlength(label, font=f_label) + gap if label else 0
+    pad, gap = 22 * s, 14 * s
+    lw = _tracked_len(d, label, f_label, 1.2 * s) + gap if label else 0
     value = _fit(d, value, f_val, maxw - lw - 2 * pad)
     w = pad * 2 + lw + d.textlength(value, font=f_val)
-    h = 46 * s
-    d.rounded_rectangle((x, y, x + w, y + h), radius=10 * s,
-                        fill=(255, 255, 255, 9), outline=(255, 255, 255, 26), width=s)
-    tx = x + pad
+    d.rounded_rectangle((x, y, x + w, y + h), radius=14 * s,
+                        fill=(255, 255, 255, 12), outline=(255, 255, 255, 30), width=s)
+    tx, cy = x + pad, y + h / 2
     if label:
-        d.text((tx, y + 15 * s), label, font=f_label, fill=FAINT + (255,))
+        _tracked(d, (tx, cy), label, f_label, MUTED + (255,), 1.2 * s, "lm")
         tx += lw
-    d.text((tx, y + 10 * s), value, font=f_val, fill=(214, 218, 225, 255))
+    d.text((tx, cy), value, font=f_val, fill=(226, 229, 235, 255), anchor="lm")
     return w
 
 
@@ -155,11 +154,11 @@ def _tracked_len(d, text, font, track):
     return sum(d.textlength(c, font=font) for c in text) + track * max(0, len(text) - 1)
 
 
-def _tracked(d, xy, text, font, fill, track):
+def _tracked(d, xy, text, font, fill, track, anchor="la"):
     """Letter-spaced text (PIL has no tracking of its own)."""
     x, y = xy
     for c in text:
-        d.text((x, y), c, font=font, fill=fill)
+        d.text((x, y), c, font=font, fill=fill, anchor=anchor)
         x += d.textlength(c, font=font) + track
 
 
@@ -189,16 +188,18 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
     accent = _hex(color)
     light = _bright(accent)
 
-    f_company = _font("Inter-SemiBold.otf", 28)
-    f_source = _font("Inter-Regular.otf", 22)
-    f_eyebrow = _font("Inter-SemiBold.otf", 17)
-    f_sub = _font("Inter-Medium.otf", 28)
-    f_label = _font("Inter-SemiBold.otf", 15)
-    f_val = _font("JetBrainsMono-Regular.ttf", 21)
-    f_item = _font("Inter-SemiBold.otf", 36)
-    f_detail = _font("JetBrainsMono-Regular.ttf", 20)
-    f_brand = _font("Inter-SemiBold.otf", 22)
-    f_foot = _font("JetBrainsMono-Medium.ttf", 20)
+    f_company = _font("Inter-SemiBold.otf", 40)
+    f_source = _font("Inter-Regular.otf", 30)
+    f_eyebrow = _font("Inter-SemiBold.otf", 24)
+    f_sub = _font("Inter-Medium.otf", 34)
+    f_label = _font("Inter-SemiBold.otf", 20)
+    f_val = _font("JetBrainsMono-Regular.ttf", 30)
+    f_item = _font("Inter-SemiBold.otf", 50)
+    f_detail = _font("JetBrainsMono-Regular.ttf", 28)
+    f_brand = _font("Inter-SemiBold.otf", 32)
+    f_foot = _font("JetBrainsMono-Medium.ttf", 28)
+    BADGE, CHIP_H, AVATAR = 104, 64, 68
+    ITEM_H, DETAIL_LH = 66, 40
 
     tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     content_w = (W - 2 * P) * s
@@ -206,15 +207,13 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
 
     # hero text: the model name if there's one, else the headline
     hero = items[0][0] if single else headline
-    size = 150 if single else 84
-    while size > 44:
+    size = 140 if single else 80
+    while size > 52:
         f_hero = _font("InterDisplay-Bold.otf", size)
         if tmp.textlength(hero, font=f_hero) <= content_w * (0.86 if single else 1):
             break
         size -= 4
-    hero_lines = [hero] if single else _wrap(tmp, hero, f_hero, content_w)[:2]
-    if single:
-        hero_lines = [_fit(tmp, hero, f_hero, content_w)]
+    hero_lines = [_fit(tmp, hero, f_hero, content_w)] if single else _wrap(tmp, hero, f_hero, content_w)[:2]
     hero_lh = int(size * 1.12) * s
 
     # chips for a single item, laid out in rows
@@ -222,27 +221,29 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
     if single:
         row, rw = [], 0
         for part in _split(items[0][1]):
-            w = 32 * s + (tmp.textlength(part[0], font=f_label) + 10 * s if part[0] else 0) \
+            w = 44 * s + (_tracked_len(tmp, part[0], f_label, 1.2 * s) + 14 * s if part[0] else 0) \
                 + min(tmp.textlength(part[1], font=f_val), content_w)
             if row and rw + w > content_w:
                 chip_rows.append(row)
                 row, rw = [], 0
             row.append(part)
-            rw += w + 12 * s
+            rw += w + 16 * s
         if row:
             chip_rows.append(row)
 
-    details = [] if single else [_wrap(tmp, d_, f_detail, content_w - 28 * s)[:2] if d_ else []
+    details = [] if single else [_wrap(tmp, d_, f_detail, content_w - 34 * s)[:2] if d_ else []
                                  for _, d_ in items]
 
     # height
-    body = len(hero_lines) * hero_lh + (56 * s if subline else 0)
+    sub_h = 66 * s if subline else 0
+    body = len(hero_lines) * hero_lh + sub_h
     if single:
-        body += 30 * s + len(chip_rows) * 58 * s
+        body += 34 * s + len(chip_rows) * (CHIP_H + 16) * s
     else:
-        body += 24 * s + sum(64 * s + len(dl) * 26 * s for dl in details) + (40 * s if more else 0)
-    head = P * s + 56 * s
-    foot = 72 * s + P * s * 0.6
+        body += 30 * s + sum((24 + ITEM_H + len(dl) * DETAIL_LH + 16) * s for dl in details) \
+            + (54 * s if more else 0)
+    head = P * s + BADGE * s
+    foot = (44 + AVATAR) * s + P * s * 0.6
     H = max(MIN_H * s, int(head + 64 * s + body + 48 * s + foot))
     size_px = (W * s, H)
 
@@ -261,39 +262,39 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
     # hairline frame and a lit top edge
     d.rectangle((0, 0, W * s - 1, H - 1), outline=(255, 255, 255, 18), width=s)
     ramp = Image.frombytes("L", (256, 1), bytes(int(200 * (i / 255) ** 2) for i in range(256)))
-    edge = Image.new("RGB", (W * s, 2 * s), light)
-    img.paste(edge, (0, 0), ramp.resize((W * s, 2 * s), Image.BILINEAR))
+    edge = Image.new("RGB", (W * s, 3 * s), light)
+    img.paste(edge, (0, 0), ramp.resize((W * s, 3 * s), Image.BILINEAR))
 
     x, y = P * s, P * s
+    right = W * s - P * s
 
     # header: company badge + name + source, eyebrow pill on the right
-    bd = 56 * s
-    d.ellipse((x, y, x + bd, y + bd), fill=accent + (255,))
-    d.ellipse((x, y, x + bd, y + bd), outline=(255, 255, 255, 40), width=s)
+    bd = BADGE * s
+    cy = y + bd / 2
+    d.ellipse((x, y, x + bd, y + bd), fill=accent + (255,), outline=(255, 255, 255, 50), width=s)
     if logo is not None:
-        ls = int(bd * 0.56)
+        ls = int(bd * 0.58)
         m = logo.resize((ls, ls), Image.LANCZOS)
         img.paste(m, (int(x + (bd - ls) / 2), int(y + (bd - ls) / 2)), m)
     else:
-        f_init = _font("InterDisplay-Bold.otf", 26)
-        ini = company[:1].upper()
-        iw = d.textlength(ini, font=f_init)
-        d.text((x + (bd - iw) / 2, y + 12 * s), ini, font=f_init, fill=(255, 255, 255, 255))
-    nx = x + bd + 18 * s
-    d.text((nx, y + 4 * s), company, font=f_company, fill=TEXT + (255,))
-    d.text((nx, y + 33 * s), "via " + source, font=f_source, fill=MUTED + (255,))
+        f_init = _font("InterDisplay-Bold.otf", 50)
+        d.text((x + bd / 2, cy), company[:1].upper(), font=f_init, fill=(255, 255, 255, 255), anchor="mm")
+    nx = x + bd + 26 * s
+    d.text((nx, cy - 4 * s), company, font=f_company, fill=TEXT + (255,), anchor="ls")
+    d.text((nx, cy + 8 * s), "via " + source, font=f_source, fill=MUTED + (255,), anchor="lt")
 
-    tr = 2.2 * s
+    tr = 3 * s
     eb = headline.upper() if single else "%d NEW" % (len(items) + more)
-    while len(eb) > 4 and _tracked_len(d, eb, f_eyebrow, tr) > 480 * s:
+    while len(eb) > 4 and _tracked_len(d, eb, f_eyebrow, tr) > 620 * s:
         eb = eb[:-2].rstrip() + "…"
     ew = _tracked_len(d, eb, f_eyebrow, tr)
-    pw, ph = ew + 54 * s, 38 * s
-    px, py = W * s - P * s - pw, y + (bd - ph) / 2
+    ph = 60 * s
+    pw = ew + 80 * s
+    px, py = right - pw, cy - ph / 2
     d.rounded_rectangle((px, py, px + pw, py + ph), radius=ph / 2,
-                        fill=accent + (40,), outline=light + (110,), width=s)
-    d.ellipse((px + 18 * s, py + ph / 2 - 4 * s, px + 26 * s, py + ph / 2 + 4 * s), fill=light + (255,))
-    _tracked(d, (px + 38 * s, py + 10 * s), eb, f_eyebrow, light + (255,), tr)
+                        fill=accent + (46,), outline=light + (120,), width=s)
+    d.ellipse((px + 26 * s, cy - 6 * s, px + 38 * s, cy + 6 * s), fill=light + (255,))
+    _tracked(d, (px + 54 * s, cy), eb, f_eyebrow, light + (255,), tr, "lm")
 
     # centre the body between header and footer (a little above centre)
     room = H - foot - (y + bd) - body
@@ -304,47 +305,49 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
         _gradient_text(img, (x - 4 * s, y), line, f_hero, (255, 255, 255), _mix(light, (255, 255, 255), 0.25))
         y += hero_lh
     if subline:
-        d.text((x, y + 14 * s), _fit(d, subline, f_sub, content_w), font=f_sub, fill=(200, 204, 212, 255))
-        y += 56 * s
+        d.text((x, y + 14 * s), _fit(d, subline, f_sub, content_w), font=f_sub, fill=(205, 209, 216, 255))
+        y += sub_h
 
     if single:
-        y += 26 * s
+        y += 34 * s
         for row in chip_rows:
             cx = x
             for part in row:
-                cx += _chip(d, cx, y, part, (f_label, f_val), content_w, s) + 12 * s
-            y += 58 * s
+                cx += _chip(d, cx, y, part, (f_label, f_val), content_w, s, CHIP_H * s) + 16 * s
+            y += (CHIP_H + 16) * s
     else:
-        y += 24 * s
+        y += 30 * s
         for (name, _), dl in zip(items, details):
-            d.line((x, y, W * s - P * s, y), fill=(255, 255, 255, 22), width=s)
-            y += 18 * s
-            d.ellipse((x, y + 20 * s, x + 10 * s, y + 30 * s), fill=light + (255,))
-            d.text((x + 24 * s, y), _fit(d, name, f_item, content_w - 24 * s), font=f_item, fill=TEXT + (255,))
-            for i, line in enumerate(dl):
-                d.text((x + 24 * s, y + 46 * s + i * 26 * s), line, font=f_detail, fill=MUTED + (255,))
-            y += 46 * s + len(dl) * 26 * s
+            d.line((x, y, right, y), fill=(255, 255, 255, 26), width=s)
+            y += 24 * s
+            mid = y + ITEM_H * s / 2
+            d.ellipse((x, mid - 7 * s, x + 14 * s, mid + 7 * s), fill=light + (255,))
+            d.text((x + 34 * s, mid), _fit(d, name, f_item, content_w - 34 * s), font=f_item,
+                   fill=TEXT + (255,), anchor="lm")
+            y += ITEM_H * s
+            for line in dl:
+                d.text((x + 34 * s, y + DETAIL_LH * s / 2), line, font=f_detail, fill=MUTED + (255,), anchor="lm")
+                y += DETAIL_LH * s
+            y += 16 * s
         if more:
-            d.text((x + 24 * s, y + 8 * s), "+ %d more" % more, font=f_source, fill=MUTED + (255,))
+            d.text((x + 34 * s, y + 10 * s), "+ %d more" % more, font=f_source, fill=MUTED + (255,))
 
     # footer pinned to the bottom
-    fy = H - P * s * 0.6 - 72 * s
-    d.line((x, fy, W * s - P * s, fy), fill=(255, 255, 255, 22), width=s)
-    av = _avatar(40 * s)
-    by = fy + 28 * s
+    fy = H - foot
+    d.line((x, fy, right, fy), fill=(255, 255, 255, 26), width=s)
+    av = _avatar(AVATAR * s)
+    by = fy + 36 * s
+    my = by + AVATAR * s / 2
+    bx = x
     if av is not None:
         img.paste(av, (x, int(by)), av)
-        d.text((x + 54 * s, by + 9 * s), brand, font=f_brand, fill=(205, 209, 216, 255))
-    else:
-        d.text((x, by + 9 * s), brand, font=f_brand, fill=(205, 209, 216, 255))
-    lab = "DISCOVERED"
-    val = discovered.upper()
+        bx = x + (AVATAR + 20) * s
+    d.text((bx, my), brand, font=f_brand, fill=(215, 219, 226, 255), anchor="lm")
+    lab, val = "DISCOVERED", discovered.upper()
     vw = d.textlength(val, font=f_foot)
-    lw = d.textlength(lab, font=f_label)
-    rx = W * s - P * s
-    d.text((rx - vw, by + 10 * s), val, font=f_foot, fill=(214, 218, 225, 255))
+    d.text((right, my), val, font=f_foot, fill=(226, 229, 235, 255), anchor="rm")
     lw = _tracked_len(d, lab, f_label, 1.5 * s)
-    _tracked(d, (rx - vw - 14 * s - lw, by + 13 * s), lab, f_label, FAINT + (255,), 1.5 * s)
+    _tracked(d, (right - vw - 20 * s - lw, my), lab, f_label, MUTED + (255,), 1.5 * s, "lm")
 
     out = io.BytesIO()
     img.save(out, "PNG", optimize=True)
