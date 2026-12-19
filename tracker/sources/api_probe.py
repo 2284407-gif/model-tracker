@@ -95,7 +95,7 @@ def collect(prev):
         status, data = _call(base, key, "/chat/completions", {
             "model": fake, "messages": [{"role": "user", "content": "hi"}], "max_tokens": 1})
         if status == 429:
-            print("  %s: rate limited, next run" % provider)
+            print("  %s: refused for now (%s), next run" % (provider, _signature(status, data, fake)[:200]))
             continue
         missing = _signature(status, data, fake)
         ckey = "_cursor:" + provider
