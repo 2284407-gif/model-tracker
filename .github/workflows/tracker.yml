@@ -87,3 +87,15 @@ jobs:
           gh cache list -R "$GITHUB_REPOSITORY" --key tracker-state- --limit 100 \
             --sort created_at --order desc --json id --jq '.[5:][].id' \
             | xargs -r -n1 gh cache delete -R "$GITHUB_REPOSITORY" || true
+
+      # GitHub's own timer often starts late or skips runs, so each run also
+      # starts the next one about 4 minutes after it finishes. Only one run can
+      # wait in the queue (see concurrency), so this never piles up. To pause the
+      # relay, set the repository variable RELAY to "off".
+      - name: Start the next run
+        if: always() && github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && vars.RELAY != 'off'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 240
+          gh workflow run tracker.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=run
