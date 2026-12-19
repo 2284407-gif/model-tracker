@@ -17,6 +17,7 @@ _PROMPT = """You screen alerts for an X account that posts AI model leaks and la
 Today is {today}. Use Google Search to check whether the thing is already public, and since when.
 
 Alert source: {source}
+Company (from the model name or the account that published it): {company}
 Alert title: {title}
 Items:
 {items}
@@ -57,7 +58,8 @@ def judge(alert, today):
                       for i in alert["items"][:12])
     if alert.get("subline"):
         items = alert["subline"] + "\n" + items
-    prompt = _PROMPT.format(today=today, source=alert["source"], title=alert["headline"], items=items)
+    prompt = _PROMPT.format(today=today, source=alert["source"], title=alert["headline"], items=items,
+                            company=alert.get("company", "unknown"))
     tries = [(m, search) for search in ((True, False) if _SEARCH[0] else (False,))
              for m in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest")]
     for model, search in tries:

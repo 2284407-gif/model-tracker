@@ -112,6 +112,8 @@ def deliver(alert, dry, n=[0]):
         if v:
             verdict, reason = v
             print("JUDGE %s: %s" % (verdict, reason))
+            if verdict == "skip" and alert["source"] in ("LMArena", "OpenRouter API", "official API"):
+                verdict = "look"  # these sources rarely carry junk: never drop them
             if verdict == "skip":
                 print("SKIPPED [%s] %s" % (alert["company"], alert["headline"]))
                 for it in alert["items"]:
