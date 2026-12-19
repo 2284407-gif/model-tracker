@@ -70,7 +70,7 @@ def _avatar(size):
     return im
 
 
-def render(company, color, headline, items, discovered, source, brand, more=0):
+def render(company, color, headline, items, discovered, source, brand, more=0, subline=""):
     """items: list of (name, detail). Returns PNG bytes."""
     s = SCALE
     f_tag = _font("DejaVuSans-Bold.ttf", 22)
@@ -87,8 +87,10 @@ def render(company, color, headline, items, discovered, source, brand, more=0):
 
     tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     head_lines = _wrap(tmp, headline, f_head, text_w)[:2]
-    h = pad + 40 * s + len(head_lines) * 60 * s + 30 * s + 60 * s
-    h += len(items) * 78 * s + (40 * s if more else 0) + 140 * s
+    item_w = text_w + 150 * s
+    details = [_wrap(tmp, d_, f_detail, item_w)[:3] if d_ else [] for _, d_ in items]
+    h = pad + 40 * s + len(head_lines) * 60 * s + 30 * s + 60 * s + (44 * s if subline else 0)
+    h += sum(50 * s + max(1, len(dl)) * 28 * s for dl in details) + (40 * s if more else 0) + 140 * s
 
     img = Image.new("RGB", (W * s, h), BG)
     d = ImageDraw.Draw(img)
@@ -107,6 +109,9 @@ def render(company, color, headline, items, discovered, source, brand, more=0):
     for line in head_lines:
         d.text((x, y), line, font=f_head, fill=TEXT)
         y += 60 * s
+    if subline:
+        d.text((x, y + 2 * s), _fit(d, subline, f_meta_b, text_w), font=f_meta_b, fill=TEXT)
+        y += 44 * s
     y += 10 * s
     # discovered + source pills
     d.text((x, y + 6 * s), "Discovered:", font=f_meta_b, fill=MUTED)
@@ -119,13 +124,14 @@ def render(company, color, headline, items, discovered, source, brand, more=0):
         d.text((px + 12 * s, y + 6 * s), pill, font=f_meta, fill=TEXT)
         px += pw + 36 * s
     y += 70 * s
-    for name, detail in items:
+    for (name, detail), dlines in zip(items, details):
         d.ellipse((x + 2 * s, y + 16 * s, x + 14 * s, y + 28 * s), fill=TEXT)
-        d.text((x + 30 * s, y), _fit(d, name, f_item, text_w + 150 * s), font=f_item, fill=LINK)
-        if detail:
-            d.text((x + 32 * s, y + 44 * s), _fit(d, detail, f_detail, text_w + 150 * s),
-                   font=f_detail, fill=MUTED)
-        y += 78 * s
+        d.text((x + 30 * s, y), _fit(d, name, f_item, item_w), font=f_item, fill=LINK)
+        if detail and len(_wrap(tmp, detail, f_detail, item_w)) > 3:
+            dlines[-1] = _fit(d, dlines[-1] + " …", f_detail, item_w)
+        for i, line in enumerate(dlines):
+            d.text((x + 32 * s, y + 44 * s + i * 28 * s), line, font=f_detail, fill=MUTED)
+        y += 50 * s + max(1, len(dlines)) * 28 * s
     if more:
         d.text((x + 30 * s, y), "+ %d more" % more, font=f_meta, fill=MUTED)
         y += 40 * s

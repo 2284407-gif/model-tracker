@@ -76,7 +76,7 @@ def build_alerts(source, new_items):
         groups.setdefault((it["title"], company, color), []).append(it)
     alerts = []
     for (title, company, color), items in sorted(groups.items()):
-        items.sort(key=lambda i: i["name"])
+        items.sort(key=lambda i: (i.get("order", 0), i["name"]))
         shown = items[:config.MAX_ITEMS_PER_MESSAGE]
         alerts.append({
             "headline": title,
@@ -84,6 +84,7 @@ def build_alerts(source, new_items):
             "color": color,
             "items": shown,
             "more": len(items) - len(shown),
+            "subline": items[0].get("subline", ""),
             "discovered": fmt_et(),
             "source": SOURCE_LABEL.get(source, source),
             "brand": config.BRAND,
@@ -96,7 +97,8 @@ def render_png(alert):
         from .card import render
         return render(alert["company"], alert["color"], alert["headline"],
                       [(i["name"], i.get("detail", "")) for i in alert["items"]],
-                      alert["discovered"], alert["source"], alert["brand"], alert["more"])
+                      alert["discovered"], alert["source"], alert["brand"], alert["more"],
+                      alert.get("subline", ""))
     except Exception as e:
         print("  ! card render failed:", e)
         return None

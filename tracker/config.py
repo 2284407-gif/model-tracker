@@ -169,7 +169,7 @@ VSCODE_EXTENSIONS = [
 ]
 
 # Desktop apps: each new version is downloaded and scanned (see sources/apps.py).
-DESKTOP_APPS = ["cursor", "windsurf", "antigravity", "chatgpt-mac"]  # Kiro: no Linux build link yet
+DESKTOP_APPS = ["cursor", "windsurf", "windsurf-next", "antigravity", "antigravity-ide", "chatgpt-mac"]  # Kiro: no Linux build link yet
 
 # Web apps whose browser code is scanned on every deploy: (label, page, follow
 # chunk references inside the scripts one level deeper).

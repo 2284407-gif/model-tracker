@@ -74,7 +74,7 @@ def mentions(text):
 
 
 def cores_of(source, it):
-    if it.get("silent"):
+    if it.get("silent") or it.get("always"):
         return set()
     text = " ".join(str(it.get(k) or "") for k in ("name", "id"))
     found = {core(m) for m in mentions(text)} | {core(m) for m in it.get("mentions", [])}
@@ -96,6 +96,8 @@ def useful(source, it, seen):
     name = it.get("name", "")
     text = name + " " + str(it.get("id", ""))
     cores = {core(m) for m in mentions(text)} | {core(m) for m in it.get("mentions", [])}
+    if it.get("always"):
+        return True  # app feature changes, new Google Cloud price sets: news by themselves
     if source == "arena":
         seen |= cores
         return True  # every new checkpoint is news, including a new build of a known name

@@ -207,4 +207,6 @@ if __name__ == "__main__":
     if sys.argv[1:]:
         probe_urls(sys.argv[1:])
     else:
-        probe_channels()
+        for u in ("https://antigravity.google/cli/install.sh",):
+            print("###", u)
+            print(http_get(u, {"User-Agent": BROWSER_UA}, timeout=30).decode("utf-8", "replace")[:4000])

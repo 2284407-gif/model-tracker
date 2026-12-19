@@ -89,3 +89,17 @@ python -m tracker.run --test --dry # 只生成一张测试卡片
 - 网页版新文字只推像新功能的：带产品名或功能名，或者带 new、beta、agent、mode 这类词的。
 
 被筛掉的东西照样记录下来，运行日志里会显示 `skip:`。
+
+## 应用新功能（像 Insider Insights 那样）
+
+每个桌面应用和 VS Code 插件出新版本时，除了找新模型名，还会把代码里的设置项、组件名、开关名
+和上一个版本对比，把新增的推送成一张卡片（带 `Version: 旧 → 新`）。第一次扫描某个应用只记录，不推送。
+
+在仓库 Secrets 里加上 `GEMINI_API_KEY`（aistudio.google.com 免费申请）后，每条会由 Gemini
+写成“功能名 + 原始 key + 一句说明”；没有这个 key 时，直接列出最有代表性的新字符串。
+
+## 谷歌价格汇总
+
+Google Cloud Billing 不再逐条推送价格条目，而是按模型汇总成一张卡：条目总数、Gemini API /
+Vertex AI 各多少条，标准输入输出、缓存、Batch & Flex、Priority 每百万 token 价格。
+已有模型的价格变了，会推一张 “Price change” 卡（旧价 → 新价）。

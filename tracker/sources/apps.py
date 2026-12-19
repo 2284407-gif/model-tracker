@@ -14,7 +14,7 @@ import time
 import urllib.request
 import zipfile
 
-from .. import config
+from .. import config, features
 from ..util import BROWSER_UA, http_get, scan_stream
 
 NAME = "apps"
@@ -23,6 +23,8 @@ CHUNK = 8 * 1024 * 1024
 MAX_DOWNLOAD = 2 * 1024 ** 3
 # Downloads stop for this run after this many seconds; the rest wait for the next run.
 TIME_BUDGET = 6 * 60
+# Raise this to re-scan every app once (to build the feature-string lists).
+FEATURES_VERSION = 1
 MARKETPLACE = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery"
 
 
@@ -33,7 +35,8 @@ def _page(url):
 
 
 def _cursor():
-    j = json.loads(_page("https://www.cursor.com/api/download?platform=linux-x64&releaseTrack=stable"))
+    # "latest" is Cursor's early-access track; it is never behind stable
+    j = json.loads(_page("https://www.cursor.com/api/download?platform=linux-x64&releaseTrack=latest"))
     return "Cursor", j["version"], j.get("debUrl") or j["downloadUrl"]
 
 
@@ -42,13 +45,30 @@ def _windsurf():
     return "Windsurf", j.get("windsurfVersion") or j.get("productVersion") or j["version"], j["url"]
 
 
-def _antigravity():
+def _windsurf_next():
+    j = json.loads(_page("https://windsurf-next.codeium.com/api/update/linux-x64/next/latest"))
+    ver = re.search(r"-linux-x64-([^/]+?)\.tar\.gz", j["url"])
+    return "Windsurf Next", ver.group(1) if ver else j["version"], j["url"]
+
+
+def _antigravity_link(kind):
     body = _page("https://antigravity.google/download")
-    links = re.findall(r'https://[^"\'\s<>]+linux[^"\'\s<>]+\.(?:tar\.gz|deb)', body)
+    links = [l for l in re.findall(r'https://[^"\'\s<>]+linux-x64/[^"\'\s<>]+\.(?:tar\.gz|deb)', body)
+             if kind in l]
     if not links:
         raise RuntimeError("no Linux download link on the page")
     m = re.search(r"/(\d+\.\d+\.\d+[^/]*)/", links[0])
-    return "Antigravity", m.group(1) if m else links[0], links[0]
+    return (m.group(1) if m else links[0]), links[0]
+
+
+def _antigravity():
+    ver, url = _antigravity_link("/antigravity-hub/")
+    return "Antigravity", ver, url
+
+
+def _antigravity_ide():
+    ver, url = _antigravity_link("/antigravity/")
+    return "Antigravity IDE", ver, url
 
 
 def _kiro():
@@ -68,7 +88,8 @@ def _chatgpt_mac():
     return "ChatGPT for Mac", ver.group(1) if ver else url, url
 
 
-RESOLVERS = {"cursor": _cursor, "windsurf": _windsurf, "antigravity": _antigravity,
+RESOLVERS = {"cursor": _cursor, "windsurf": _windsurf, "windsurf-next": _windsurf_next,
+             "antigravity": _antigravity, "antigravity-ide": _antigravity_ide,
              "kiro": _kiro, "chatgpt-mac": _chatgpt_mac}
 
 
@@ -119,10 +140,28 @@ def _download(url, path):
         os.replace(path + ".raw", path)
 
 
+class _Tee:
+    """Passes reads through and collects feature strings from them on the way."""
+    def __init__(self, f, feats):
+        self.f, self.feats, self.tail = f, feats, b""
+
+    def read(self, n=-1):
+        data = self.f.read(n)
+        if data:
+            features.extract(self.tail + data, self.feats)
+            self.tail = data[-200:]
+        return data
+
+
+_FEATS = None  # set of feature strings for the app being scanned
+
+
 def _scan_stream(name, size, fileobj, found):
     is_text = name.lower().endswith(TEXT_EXT)
     if not is_text and size < 1_000_000:
         return  # icons, small assets
+    if is_text and _FEATS is not None:
+        fileobj = _Tee(fileobj, _FEATS)
     scan_stream(fileobj, "text" if is_text else "binary", found, CHUNK)
 
 
@@ -178,7 +217,9 @@ def _scan_file(path, url, found):
             _scan_stream(url, os.path.getsize(path), f, found)
 
 
-def scan_url(url):
+def scan_url(url, feats=None):
+    global _FEATS
+    _FEATS = feats
     found = set()
     tmp = tempfile.mkdtemp(prefix="tracker-")
     try:
@@ -186,11 +227,32 @@ def scan_url(url):
         _download(url, path)
         _scan_file(path, url, found)
     finally:
+        _FEATS = None
         shutil.rmtree(tmp, ignore_errors=True)
     return found
 
 
 # ---------- source ----------
+
+ORG = {"antigravity": "Google", "antigravity-ide": "Google", "windsurf-next": "Windsurf", "chatgpt-mac": "OpenAI", "cursor": "Cursor", "windsurf": "Windsurf"}
+
+
+def _feature_items(cur, key, label, old_ver, ver, url, feats):
+    """Compare this version's feature strings with the last version's and add alert items."""
+    before = features.load(key)
+    features.save(key, feats)
+    if before is None or not old_ver or not feats:
+        return  # first scan of this app: baseline only
+    added = feats - before
+    print("  %s: %d new feature strings" % (label, len(added)))
+    if not added:
+        return
+    for n, (name, detail) in enumerate(features.bullets(label, old_ver, ver, added)):
+        cur["_feat:%s:%s:%d" % (key, ver, n)] = {
+            "id": "feat:%s:%s:%d" % (key, ver, n), "name": name, "detail": detail, "url": url,
+            "group": key, "org": ORG.get(key, key + " " + label), "always": True,
+            "title": "New %s features" % label,
+            "subline": "Version: %s → %s" % (old_ver, ver)}
 
 def collect(prev):
     prev = prev or {}
@@ -211,7 +273,8 @@ def collect(prev):
     for key, label, ver, url in targets:
         vkey = "_version:" + key
         old = prev.get(vkey, {})
-        if old.get("id") == ver or (old.get("ver") == ver and old.get("tries", 0) >= 3):
+        if (old.get("id") == ver and old.get("fv") == FEATURES_VERSION) or (
+                old.get("ver") == ver and old.get("tries", 0) >= 3):
             for k, v in prev.items():
                 if k == vkey or k.startswith(key + ":"):
                     cur[k] = v
@@ -223,16 +286,19 @@ def collect(prev):
                     cur[k] = v
             continue
         t0 = time.time()
+        feats = set()
         try:
-            ids = scan_url(url)
+            ids = scan_url(url, feats)
         except Exception as e:
             errors.append("%s %s: %s" % (key, ver, str(e)[:80]))
             tries = old.get("tries", 0) + 1 if old.get("ver") == ver else 1
             # give up on this version after 3 failed downloads (they can be large)
             cur[vkey] = {"id": old.get("id"), "ver": ver, "tries": tries, "silent": True, "group": key}
             continue
-        print("  scanned %s %s: %d model IDs in %ds" % (label, ver, len(ids), time.time() - t0))
-        cur[vkey] = {"id": ver, "silent": True, "group": key}
+        print("  scanned %s %s: %d model IDs, %d feature strings in %ds"
+              % (label, ver, len(ids), len(feats), time.time() - t0))
+        cur[vkey] = {"id": ver, "fv": FEATURES_VERSION, "silent": True, "group": key}
+        _feature_items(cur, key, label, old.get("id"), ver, url, feats)
         for mid in ids:
             cur["%s:%s" % (key, mid)] = {
                 "id": mid,

@@ -1,0 +1,130 @@
+"""Feature changes between two versions of an app.
+
+Each scanned app version leaves a list of "feature strings": quoted setting
+keys (jetski.dictation.native_audio), component and command names
+(computer-live-window-tab-dismiss) and flag names (enable_native_audio). The
+strings that are in the new version but not the old one are the changes.
+
+With GEMINI_API_KEY set, Gemini turns that list into a few readable bullets
+(feature name, the key, what it seems to do). Without it, the most telling
+strings are sent as they are.
+"""
+import json
+import os
+import re
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STORE = os.path.join(ROOT, "state", "features")
+
+_DOTTED = re.compile(rb"""["'`]([a-z][A-Za-z0-9_]{1,30}(?:\.[a-z][A-Za-z0-9_]{1,40}){1,5})["'`]""")
+_KEBAB = re.compile(rb"""["'`]([a-z]{2,15}(?:-[a-z]{2,15}){2,7})["'`]""")
+_SNAKE = re.compile(rb"""["'`]([a-z]{2,15}(?:_[a-z0-9]{2,15}){2,7})["'`]""")
+# file names, domains, module paths and other strings that are not features
+_NOT_FEATURE = re.compile(
+    r"\.(js|mjs|cjs|ts|tsx|json|css|scss|html|md|png|svg|jpg|gif|woff2?|ttf|wasm|node|map|txt|"
+    r"ya?ml|py|sh|exe|dll|so|dylib|zip|gz)$|^(www|http|https|com|org|net|io|node|npm|vs|"
+    r"vscode-|monaco|webpack|babel|react|lodash|core-js|aws|azure)\b|\.(com|org|net|io|dev|ai|"
+    r"google|microsoft)\b|^(application|text|image|audio|video|font)\.|^(text|application)-|"
+    r"-(webkit|moz|ms)-|^(webkit|moz|ms)-|^(aria|data)-|^(sans|serif|mono)-|(^|_)(x|y|z|i|n)_\d")
+_PREFIXES = ("jetski", "antigravity", "cascade", "windsurf", "cursor", "codex", "claude", "chatgpt",
+             "copilot", "gemini", "agent", "computer", "voice", "dictation", "browser", "memory",
+             "tengu", "kiro", "cline", "kilo", "trae", "lingma", "qwen", "codebuddy", "q.")
+
+
+def extract(data, out):
+    """Add the feature strings found in a chunk of bundled JavaScript (bytes) to `out`."""
+    for rx in (_DOTTED, _KEBAB, _SNAKE):
+        for m in rx.finditer(data):
+            s = m.group(1).decode("ascii", "ignore")
+            if 8 <= len(s) <= 90 and not _NOT_FEATURE.search(s):
+                out.add(s)
+
+
+def load(key):
+    p = os.path.join(STORE, re.sub(r"[^A-Za-z0-9_.-]", "_", key) + ".txt")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return set(f.read().split("\n")) - {""}
+
+
+def save(key, feats):
+    os.makedirs(STORE, exist_ok=True)
+    p = os.path.join(STORE, re.sub(r"[^A-Za-z0-9_.-]", "_", key) + ".txt")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("\n".join(sorted(feats)) + "\n")
+
+
+def _score(s):
+    low = s.lower()
+    sc = 0
+    if low.startswith(_PREFIXES) or any(("." + p) in low or ("-" + p) in low for p in _PREFIXES[:8]):
+        sc += 5
+    if "." in s:
+        sc += 3
+    sc += min(s.count("-") + s.count("_") + s.count("."), 4)
+    return sc
+
+
+def rank(strings):
+    return sorted(strings, key=lambda s: (-_score(s), s))
+
+
+_PROMPT = """You read a diff of strings from the bundled code of {app}, version {old} -> {new}.
+These quoted strings are new in this version: setting keys, component names, command IDs, flags.
+Most are noise (library internals, CSS, telemetry plumbing). Pick at most 6 that point to a
+user-facing feature or a model, and group strings that belong to one feature.
+
+Return JSON: a list of objects with
+  "feature": a short name, 2 to 4 words, Title Case (e.g. "Voice Dictation", "Computer Use UI")
+  "key": one string copied exactly from the list
+  "what": one sentence of at most 16 words saying what it adds, plain English, present tense,
+          no hype, no guessing beyond what the names say
+Return [] if nothing is user-facing.
+
+Strings:
+{strings}"""
+
+
+def summarize(app, old, new, strings):
+    """[(feature, key, what)] from Gemini, or None if there is no key or the call fails."""
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    listed = rank(strings)[:700]
+    body = json.dumps({
+        "contents": [{"parts": [{"text": _PROMPT.format(app=app, old=old, new=new,
+                                                        strings="\n".join(listed))}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+    }).encode()
+    for model in ("gemini-flash-latest", "gemini-2.5-flash"):
+        url = ("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model)
+        req = urllib.request.Request(url, data=body, headers={
+            "Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                res = json.loads(r.read())
+            text = res["candidates"][0]["content"]["parts"][0]["text"]
+            items = json.loads(text)
+        except Exception as e:
+            print("  ! feature summary with %s failed: %s" % (model, str(e)[:120]))
+            continue
+        out = []
+        for it in items if isinstance(items, list) else []:
+            if not isinstance(it, dict):
+                continue
+            k = str(it.get("key", "")).strip()
+            if k in strings and it.get("feature") and it.get("what"):
+                out.append((str(it["feature"])[:40], k, str(it["what"])[:160]))
+        return out[:6]
+    return None
+
+
+def bullets(app, old, new, strings):
+    """Items for the alert card: (name, detail)."""
+    s = summarize(app, old, new, strings)
+    if s is not None:
+        return [(f, "%s · %s" % (k, w)) for f, k, w in s]
+    top = [x for x in rank(strings) if _score(x) >= 6][:8]
+    return [(x, "new in this version's code") for x in top]

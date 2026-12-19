@@ -31,6 +31,8 @@ def _multipart(fields, files):
 
 def _caption(alert):
     lines = ["<b>%s</b>" % html.escape(alert["headline"])]
+    if alert.get("subline"):
+        lines.append(html.escape(alert["subline"]))
     for it in alert["items"]:
         name = html.escape(it["name"])
         if it.get("url"):
