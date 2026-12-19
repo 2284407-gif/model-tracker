@@ -58,6 +58,18 @@ def _logo(company):
     return Image.open(path).convert("RGBA")
 
 
+def _avatar(size):
+    """Round avatar shown before the brand name in the footer."""
+    path = os.path.join(os.path.dirname(LOGOS), "avatar.png")
+    if not os.path.exists(path):
+        return None
+    im = Image.open(path).convert("RGBA").resize((size, size), Image.LANCZOS)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+    im.putalpha(mask)
+    return im
+
+
 def render(company, color, headline, items, discovered, source, brand, more=0):
     """items: list of (name, detail). Returns PNG bytes."""
     s = SCALE
@@ -133,7 +145,12 @@ def render(company, color, headline, items, discovered, source, brand, more=0):
     # footer
     fy = y1 - 70 * s
     d.line((x, fy, x1 - inner, fy), fill=(63, 65, 71), width=s)
-    d.text((x, fy + 22 * s), brand, font=f_foot, fill=MUTED)
+    av = _avatar(44 * s)
+    if av is not None:
+        img.paste(av, (x, fy + 14 * s), av)
+        d.text((x + 56 * s, fy + 22 * s), brand, font=_font("DejaVuSans-Bold.ttf", 22), fill=MUTED)
+    else:
+        d.text((x, fy + 22 * s), brand, font=f_foot, fill=MUTED)
 
     out = io.BytesIO()
     img.save(out, "PNG", optimize=True)

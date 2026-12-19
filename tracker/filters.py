@@ -36,11 +36,11 @@ _LAUNCH = re.compile(
     r"(?i)\b(introduc\w*|launch\w*|announc\w*|now available|available (?:now|today|in)|"
     r"rolling out|roll out|releas\w*|preview|beta|new model|meet\b|early access|waitlist|"
     r"coming soon|is here|open[- ]source[sd]?)\b")
-# Interface text worth a look: names a product or feature, or sounds like a launch.
+# Interface text worth a look: sounds like something not released yet.
 _UI_KEYWORDS = re.compile(
-    r"(?i)\b(new|beta|preview|coming soon|try|introducing|early access|waitlist|labs|"
-    r"experimental|upgrade|model|agent|agents|mode|research|voice|video|canvas|memory|"
-    r"connector|subscription|plan)\b")
+    r"(?i)\b(beta|preview|coming soon|early access|waitlist|labs|experimental|introducing|"
+    r"new model|research preview|try (?:the )?new|now available|rolling out|limited time)\b")
+_SMALL = {"a", "an", "the", "and", "or", "to", "of", "in", "on", "for", "with", "your", "you", "is"}
 
 
 def core(mid):
@@ -118,8 +118,13 @@ def useful(source, it, seen):
     if source == "web_apps" and str(it.get("id", "")).startswith("text:"):
         if cores and _novel(cores, seen):
             return True
-        proper = re.search(r"\s[A-Z][a-z]", name)  # a named feature ("Deep Research")
-        return bool(proper or _UI_KEYWORDS.search(name))
+        if _UI_KEYWORDS.search(name):
+            return True
+        words = [w for w in name.split()[1:] if w.lower() not in _SMALL]
+        caps = [w for w in words if w[:1].isupper()]
+        # a named feature inside a normal sentence ("Try Deep Think in Gemini");
+        # Title Case buttons ("Download The App") do not count
+        return bool(caps) and len(caps) <= len(words) / 2
     if source == "huggingface":
         cores.add(core(it["id"]))
         return _novel(cores, seen)

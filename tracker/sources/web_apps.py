@@ -61,7 +61,7 @@ def _ui_text(js):
 def collect(prev):
     prev = prev or {}
     cur, errors = {}, []
-    for label, page, follow in config.WEB_APPS:
+    for label, page, follow, texts in config.WEB_APPS:
         try:
             html = _get(page)
         except Exception as e:
@@ -94,7 +94,7 @@ def collect(prev):
                 cur["%s:id:%s" % (label, mid)] = {
                     "id": mid, "name": mid, "detail": "%s web app code" % label, "url": page,
                     "group": label, "title": "New model ID in %s web app" % label}
-            for text in _ui_text(js):
+            for text in (_ui_text(js) if texts else ()):
                 cur["%s:text:%s" % (label, text.lower())] = {
                     "id": "text:" + text.lower(), "name": text, "detail": "%s web app" % label,
                     "url": page, "group": label, "org": label,

@@ -174,16 +174,17 @@ DESKTOP_APPS = ["cursor", "windsurf", "antigravity", "chatgpt-mac"]  # Kiro: no 
 # Web apps whose browser code is scanned on every deploy: (label, page, follow
 # chunk references inside the scripts one level deeper).
 WEB_APPS = [
-    ("ChatGPT", "https://chatgpt.com/", False),
-    ("Gemini", "https://gemini.google.com/app", False),
-    ("Google AI Studio", "https://aistudio.google.com/", False),
-    ("Grok", "https://grok.com/", False),
-    ("Microsoft Copilot", "https://copilot.microsoft.com/", False),
-    ("Z.ai GLM", "https://chat.z.ai/", True),
-    ("Kimi", "https://www.kimi.com/", True),
-    ("MiniMax Agent", "https://agent.minimax.io/", False),
-    ("Doubao", "https://www.doubao.com/chat/", False),
-    ("Yuanbao Tencent", "https://yuanbao.tencent.com/", False),
+    # (label, page, follow chunk references, also report new interface text)
+    ("ChatGPT", "https://chatgpt.com/", False, True),
+    ("Gemini", "https://gemini.google.com/app", False, True),
+    ("Google AI Studio", "https://aistudio.google.com/", False, True),
+    ("Grok", "https://grok.com/", False, True),
+    ("Microsoft Copilot", "https://copilot.microsoft.com/", False, True),
+    ("Z.ai GLM", "https://chat.z.ai/", True, False),
+    ("Kimi", "https://www.kimi.com/", True, False),
+    ("MiniMax Agent", "https://agent.minimax.io/", False, False),
+    ("Doubao", "https://www.doubao.com/chat/", False, False),
+    ("Yuanbao Tencent", "https://yuanbao.tencent.com/", False, False),
 ]
 
 # Official blogs, release notes and changelogs: (label, url, kind, link pattern).
