@@ -188,18 +188,18 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
     accent = _hex(color)
     light = _bright(accent)
 
-    f_company = _font("Inter-SemiBold.otf", 40)
-    f_source = _font("Inter-Regular.otf", 30)
-    f_eyebrow = _font("Inter-SemiBold.otf", 24)
-    f_sub = _font("Inter-Medium.otf", 34)
-    f_label = _font("Inter-SemiBold.otf", 20)
-    f_val = _font("JetBrainsMono-Regular.ttf", 30)
-    f_item = _font("Inter-SemiBold.otf", 50)
-    f_detail = _font("JetBrainsMono-Regular.ttf", 28)
-    f_brand = _font("Inter-SemiBold.otf", 32)
-    f_foot = _font("JetBrainsMono-Medium.ttf", 28)
-    BADGE, CHIP_H, AVATAR = 104, 64, 68
-    ITEM_H, DETAIL_LH = 66, 40
+    f_company = _font("Inter-SemiBold.otf", 52)
+    f_source = _font("Inter-Regular.otf", 38)
+    f_eyebrow = _font("Inter-SemiBold.otf", 30)
+    f_sub = _font("Inter-Medium.otf", 40)
+    f_label = _font("Inter-SemiBold.otf", 25)
+    f_val = _font("JetBrainsMono-Regular.ttf", 37)
+    f_item = _font("Inter-SemiBold.otf", 58)
+    f_detail = _font("JetBrainsMono-Regular.ttf", 34)
+    f_brand = _font("Inter-SemiBold.otf", 40)
+    f_foot = _font("JetBrainsMono-Medium.ttf", 35)
+    BADGE, CHIP_H, AVATAR = 140, 78, 92
+    ITEM_H, DETAIL_LH = 78, 48
 
     tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     content_w = (W - 2 * P) * s
@@ -277,24 +277,24 @@ def render(company, color, headline, items, discovered, source, brand, more=0, s
         m = logo.resize((ls, ls), Image.LANCZOS)
         img.paste(m, (int(x + (bd - ls) / 2), int(y + (bd - ls) / 2)), m)
     else:
-        f_init = _font("InterDisplay-Bold.otf", 50)
+        f_init = _font("InterDisplay-Bold.otf", 64)
         d.text((x + bd / 2, cy), company[:1].upper(), font=f_init, fill=(255, 255, 255, 255), anchor="mm")
-    nx = x + bd + 26 * s
-    d.text((nx, cy - 4 * s), company, font=f_company, fill=TEXT + (255,), anchor="ls")
-    d.text((nx, cy + 8 * s), "via " + source, font=f_source, fill=MUTED + (255,), anchor="lt")
+    nx = x + bd + 32 * s
+    d.text((nx, cy - 6 * s), company, font=f_company, fill=TEXT + (255,), anchor="ls")
+    d.text((nx, cy + 10 * s), "via " + source, font=f_source, fill=MUTED + (255,), anchor="lt")
 
     tr = 3 * s
     eb = headline.upper() if single else "%d NEW" % (len(items) + more)
-    while len(eb) > 4 and _tracked_len(d, eb, f_eyebrow, tr) > 620 * s:
+    while len(eb) > 4 and _tracked_len(d, eb, f_eyebrow, tr) > 760 * s:
         eb = eb[:-2].rstrip() + "…"
     ew = _tracked_len(d, eb, f_eyebrow, tr)
-    ph = 60 * s
-    pw = ew + 80 * s
+    ph = 74 * s
+    pw = ew + 96 * s
     px, py = right - pw, cy - ph / 2
     d.rounded_rectangle((px, py, px + pw, py + ph), radius=ph / 2,
                         fill=accent + (46,), outline=light + (120,), width=s)
-    d.ellipse((px + 26 * s, cy - 6 * s, px + 38 * s, cy + 6 * s), fill=light + (255,))
-    _tracked(d, (px + 54 * s, cy), eb, f_eyebrow, light + (255,), tr, "lm")
+    d.ellipse((px + 30 * s, cy - 7 * s, px + 44 * s, cy + 7 * s), fill=light + (255,))
+    _tracked(d, (px + 62 * s, cy), eb, f_eyebrow, light + (255,), tr, "lm")
 
     # centre the body between header and footer (a little above centre)
     room = H - foot - (y + bd) - body
