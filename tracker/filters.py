@@ -7,7 +7,7 @@ stealth model, a launch post, new interface text for a named feature).
 "Seen" is kept as model "cores": the ID without dates, quantisation tags,
 effort levels and other variant words, with dots written as dashes, so
 gpt-6.3-astra-2026-12-19, gpt-6-3-astra-max and GPT 6.3 Astra are all the same
-model as gpt-6.3-astra.
+model as gpt-6.3-astra. Fireworks writes 5.3 as 5p3 (glm-5p3).
 """
 import re
 
@@ -19,6 +19,7 @@ input output tokens token cached cache batch instruct it chat base hf gguf awq g
 fp4 nvfp4 int4 int8 w4a16 w8a8 bnb mlx onnx 4bit 8bit amd rocm latest default preview exp
 experimental high low medium max xhigh minimal none fast us eu global wm thinking reasoning
 non nonreasoning online free beta stable dev customtools tee highspeed lightning
+ultrafast spot flex instant priority
 """.split())
 _DATE = re.compile(r"^(20\d\d\d{2,4}|\d{4}|\d{6}|\d{8})$")
 _QUANT = re.compile(r"^(q\d.*|\d+bit|bf16|f16|fp16|w\d+a\d+|exl\d.*|mlx.*|bnb.*)$")
@@ -46,7 +47,7 @@ _SMALL = {"a", "an", "the", "and", "or", "to", "of", "in", "on", "for", "with", 
 def core(mid):
     s = mid.lower().strip().rsplit("/", 1)[-1]
     s = re.sub(r"-20\d\d-\d\d-\d\d$", "", s)
-    s = re.sub(r"(?<=\d)\.(?=\d)", "-", s)
+    s = re.sub(r"(?<=\d)[.p](?=\d)", "-", s)  # 5.3, and Fireworks' 5p3
     s = s.replace("_", "-").replace(" ", "-")
     segs = [x for x in s.split("-") if x]
     while len(segs) > 2 and (segs[-1] in VARIANT or _DATE.match(segs[-1]) or _QUANT.match(segs[-1])):
