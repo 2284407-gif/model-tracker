@@ -120,7 +120,7 @@ def _fonts(sc):
         "meta_b": _font("Inter-SemiBold.otf", 22, sc),
         "item": _font("Inter-SemiBold.otf", 34, sc),
         "detail": _font("JetBrainsMono-Regular.ttf", 20, sc),
-        "brand": _font("Inter-SemiBold.otf", 22, sc),
+        "brand": _font("Inter-SemiBold.otf", 26, sc),
     }
 
 
@@ -141,7 +141,7 @@ def _measure(grid, headline, items, subline, more):
     item_w = text_w + u(150)
     details = [_wrap(tmp, d_, f["detail"], item_w)[:3] if d_ else [] for _, d_ in items]
     h = u(56) + u(40) + len(head_lines) * u(60) + u(30) + u(60) + (u(44) if subline else 0)
-    h += sum(u(50) + max(1, len(dl)) * u(28) for dl in details) + (u(40) if more else 0) + u(140)
+    h += sum(u(50) + max(1, len(dl)) * u(28) for dl in details) + (u(40) if more else 0) + u(162)
     return h, f, f_head, head_lines, details, text_w, item_w
 
 
@@ -301,13 +301,13 @@ def _draw(grid, company, color, headline, items, discovered, source, brand, more
                fill=(255, 255, 255, 255), anchor="mm")
 
     # footer
-    fy = y1 - u(70)
+    fy = y1 - u(92)
     d.line((x, fy, x1 - inner, fy), fill=(255, 255, 255, 26), width=max(1, u(1)))
-    av = _avatar(u(44))
-    my = fy + u(14) + u(22)
+    av = _avatar(u(64))
+    my = fy + u(14) + u(32)
     if av is not None:
         img.paste(av, (x, fy + u(14)), av)
-        d.text((x + u(56), my), brand, font=f_brand, fill=(205, 209, 216, 255), anchor="lm")
+        d.text((x + u(80), my), brand, font=f_brand, fill=(205, 209, 216, 255), anchor="lm")
     else:
         d.text((x, my), brand, font=f_brand, fill=(205, 209, 216, 255), anchor="lm")
 
