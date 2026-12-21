@@ -9,14 +9,16 @@ from ..util import get_json
 
 NAME = "gcp_billing"
 BASE = "https://cloudbilling.googleapis.com/v1/"
+BASE2 = "https://cloudbilling.googleapis.com/v2beta/"  # newer catalogue; may list SKUs before v1
+V2_PRICE_LOOKUPS = 150
 WANTED = ("gemini api", "vertex ai", "generative language api")
 
 
-def _pages(path, key, field):
+def _pages(path, key, field, base=BASE, extra=""):
     out, token = [], ""
     for _ in range(50):
-        url = "%s%s?key=%s&pageSize=5000%s" % (BASE, path, quote(key),
-                                               "&pageToken=" + quote(token) if token else "")
+        url = "%s%s?key=%s&pageSize=5000%s%s" % (base, path, quote(key), extra,
+                                                 "&pageToken=" + quote(token) if token else "")
         data = get_json(url, timeout=120)
         out += data.get(field, [])
         token = data.get("nextPageToken", "")
@@ -33,6 +35,51 @@ def _usd(sku):
         return int(rate.get("units", 0) or 0) + rate.get("nanos", 0) / 1e9, pi.get("usageUnitDescription", "")
     except (KeyError, IndexError, TypeError):
         return None, ""
+
+
+def _usd2(price):
+    """v2beta Price -> (USD of the top tier per unitDescription, unitDescription) or (None, "")."""
+    try:
+        rate = price.get("rate") or {}
+        lp = rate["tiers"][-1]["listPrice"]
+        usd = int(lp.get("units", 0) or 0) + (lp.get("nanos", 0) or 0) / 1e9
+        info = rate.get("unitInfo") or {}
+        unit = info.get("unitDescription") or info.get("unit") or ""
+        return usd, unit
+    except (KeyError, IndexError, TypeError, ValueError):
+        return None, ""
+
+
+def _fmt_price(usd, unit):
+    if usd is None:
+        return ""
+    if usd == 0:
+        return "free"
+    return "$%s per %s" % (("%.9f" % usd).rstrip("0").rstrip("."), unit)
+
+
+def _v2_extra(services, key, known, prev):
+    """SKUs the v2beta catalogue lists that v1 does not have yet: [(svc, sku_id, desc, usd, unit)]."""
+    out, lookups = [], 0
+    for svc in services:
+        flt = "&filter=" + quote('service="services/%s"' % svc["serviceId"])
+        rows = _pages("skus", key, "skus", base=BASE2, extra=flt)
+        print("  v2beta %s: %d SKUs" % (svc["displayName"], len(rows)))
+        for sku in rows:
+            sid = sku.get("skuId") or (sku.get("name") or "").split("/")[-1]
+            if not sid or (svc["serviceId"], sid) in known:
+                continue
+            old = prev.get("%s/%s" % (svc["serviceId"], sid)) or {}
+            usd, unit = old.get("usd"), old.get("unit", "")
+            if usd is None and lookups < V2_PRICE_LOOKUPS:
+                lookups += 1
+                try:
+                    usd, unit = _usd2(get_json("%sskus/%s/price?key=%s" % (BASE2, quote(sid), quote(key)),
+                                               timeout=30))
+                except Exception as e:  # a missing price still gives a card
+                    print("  v2beta price %s: %s" % (sid, e))
+            out.append((svc, sid, sku.get("displayName") or "", usd, unit))
+    return out
 
 
 def _price(sku):
@@ -197,18 +244,35 @@ def collect(prev):
                 if (s.get("displayName") or "").lower() in WANTED]
     if not services:
         raise RuntimeError("Gemini API / Vertex AI services not found in billing catalogue")
-    cur, skus = {}, []
+    cur, skus, known = {}, [], set()
     for svc in services:
         sname = svc["displayName"]
         for sku in _pages(svc["name"] + "/skus", key, "skus"):
             desc = sku.get("description") or ""
             usd, unit = _usd(sku)
             skus.append((sname, desc, usd, unit))
+            known.add((svc["serviceId"], sku.get("skuId")))
             # single price lines are kept as a record only; the alert is the per-model card
             cur["%s/%s" % (svc["serviceId"], sku.get("skuId"))] = {
                 "id": desc.lower(), "name": desc, "silent": True, "group": sname,
                 "detail": " · ".join(x for x in (_price(sku), sname) if x),
                 "title": "Google Cloud Billing · %s" % sname,
             }
+    print("  v1: %d SKUs" % len(skus))
+    try:
+        extra = _v2_extra(services, key, known, prev)
+    except Exception as e:  # v1 keeps working if v2beta fails
+        print("  v2beta failed: %s" % e)
+        extra = []
+    if extra:
+        print("  v2beta only: %d SKUs, e.g. %s" % (len(extra), "; ".join(x[2] for x in extra[:5])))
+    for svc, sid, desc, usd, unit in extra:
+        sname = svc["displayName"]
+        skus.append((sname, desc, usd, unit))
+        cur["%s/%s" % (svc["serviceId"], sid)] = {
+            "id": desc.lower(), "name": desc, "silent": True, "group": sname,
+            "detail": " · ".join(x for x in (_fmt_price(usd, unit), sname) if x),
+            "title": "Google Cloud Billing · %s" % sname, "usd": usd, "unit": unit,
+        }
     cur.update(_model_items(skus, prev))
     return cur
