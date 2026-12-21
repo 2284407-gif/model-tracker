@@ -51,6 +51,12 @@ _ID_RE = re.compile(
     % "|".join(config.MODEL_ID_FAMILIES),
     re.IGNORECASE,
 )
+# Compiled programs store strings back to back ("claude-sonnet-5-6AZURE_USERNAME"),
+# so in binaries a lower-case ID may also end, or start, at an upper-case letter.
+_ID_RE_BIN = re.compile(
+    r"(?<![a-z0-9_./-])((?:%s)(?:\d+(?:\.\d+)?)?)-([a-z0-9](?:[a-z0-9.\-]{0,48}[a-z0-9])?)(?![a-z0-9_/])"
+    % "|".join(config.MODEL_ID_FAMILIES),
+)
 # Things that look like model IDs but are not.
 _NOISE = re.compile(
     r"(\.(js|ts|json|md|py|png|svg|txt|css|html|map|mjs|cjs|rs|gz|zip|exe)$)|"
@@ -124,7 +130,10 @@ def extract_model_ids(text, mode="text"):
     out = set()
     if len(text) > 200_000:
         text = _candidate_windows(text)
-    for m in _ID_RE.finditer(text):
+    matches = list(_ID_RE.finditer(text))
+    if mode == "binary":
+        matches += _ID_RE_BIN.finditer(text)
+    for m in matches:
         fam, suffix = m.group(1).lower(), m.group(2).lower().rstrip(".-")
         s = fam + "-" + suffix
         if len(s) < 5 or _NOISE.search(s):

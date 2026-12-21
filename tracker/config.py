@@ -53,6 +53,15 @@ SDK_FILES = [
 ]
 
 # npm packages: each new version is downloaded and scanned for model IDs.
+# Claude Code's own release bucket (the native installer downloads from here). A new
+# build is uploaded here, "staged", hours before the same version reaches npm, so
+# npm_packages also checks this for versions newer than the one on npm.
+STAGED_BUILDS = {
+    "@anthropic-ai/claude-code":
+        "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819"
+        "/claude-code-releases",
+}
+
 NPM_PACKAGES = [
     # official CLIs and SDKs
     "@anthropic-ai/claude-code", "@google/gemini-cli", "@openai/codex",
