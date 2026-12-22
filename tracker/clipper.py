@@ -42,6 +42,13 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip().strip('"'))
 
 
+def cookies_file():
+    """A YouTube cookies.txt dropped in the repository folder (any name with 'cookies')."""
+    import glob
+    found = sorted(glob.glob(os.path.join(ROOT, "*cookies*.txt")), key=os.path.getmtime)
+    return found[-1] if found else None
+
+
 # ---------- captions ----------
 
 def _caption_track(info):
@@ -217,6 +224,9 @@ def clip(url, who="the speaker"):
     import yt_dlp
     from .notify import telegram_video
     base = {"quiet": True, "no_warnings": True, "noplaylist": True, "noprogress": True}
+    cookies = cookies_file()
+    if cookies:
+        base["cookiefile"] = cookies
     with yt_dlp.YoutubeDL(base) as ydl:
         info = ydl.extract_info(url, download=False)
         duration = info.get("duration") or 0
@@ -269,6 +279,8 @@ def check():
             ok = clip(it["url"], who)
         except Exception as e:
             log("  failed:", str(e)[:300])
+            if "not a bot" in str(e):
+                log("  " + BOT_HINT)
             ok = False
         seen[key] = "sent" if ok else "failed"
     seen.setdefault("_since", time.strftime("%Y-%m-%d %H:%M"))  # later runs are not "first"
@@ -278,8 +290,17 @@ def check():
         log("first run: recorded %d videos already out, nothing sent" % (len(seen) - 1))
 
 
+BOT_HINT = ("YouTube 要求登录：把浏览器导出的 youtube.com_cookies.txt 放进 %s 再试" % ROOT)
+
 if __name__ == "__main__":
     load_env()
     if len(sys.argv) > 1:
-        sys.exit(0 if clip(sys.argv[1]) else 1)
+        try:
+            ok = clip(sys.argv[1])
+        except Exception as e:
+            ok = False
+            log("failed:", str(e)[:300])
+            if "not a bot" in str(e) or "Sign in" in str(e):
+                log(BOT_HINT)
+        sys.exit(0 if ok else 1)
     check()
