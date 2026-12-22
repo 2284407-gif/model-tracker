@@ -218,3 +218,37 @@ NEWS = [
     ("Gemini CLI releases", "https://github.com/google-gemini/gemini-cli/releases.atom", "feed", ""),
     ("Cursor changelog", "https://cursor.com/changelog", "links", r"^/changelog/[\w.-]+/?$"),
 ]
+
+
+# ---------- interviews: Altman / Amodei videos taking off on YouTube ----------
+INTERVIEW_PEOPLE = [
+    ("openai", r"\baltman\b|\bopenai(?:'s)? ceo\b"),
+    ("anthropic", r"\bdario\b|(?<!daniela )\bamodei\b|\banthropic(?:'s)? ceo\b"),
+]
+INTERVIEW_MIN_VIEWS = 50000
+INTERVIEW_MAX_AGE_DAYS = 10
+INTERVIEW_CHANNELS = [
+    ("60 Minutes", "UCsN32BtMd0IoByjJRNF12cw"),
+    ("CBS Mornings", "UC-SJ6nODDmufqBzPBwCvYvQ"),
+    ("a16z", "UC9cn0TuPq4dnbTY-CBsm8XA"),
+    ("Lex Fridman", "UCSHZKyawb77ixDdsGog4iWA"),
+    ("Dwarkesh Patel", "UCXl4i9dYBrFOabk0xGmbkRA"),
+    ("Cleo Abram", "UC415bOPUcGSamy543abLmRA"),
+    ("Fortune", "UCP2gdh7HfjgCoi8lO50dA5w"),
+    ("CNBC", "UCvJJ_dzjViJCoLf5uKUTwoA"),
+    ("CNBC Television", "UCrp_UI8XtuYfpiqluWLD7Lw"),
+    ("Y Combinator", "UCcefcZRL2oaA_uBNeo5UOWg"),
+    ("OpenAI", "UCXZCJLdBC09xxGZ6gcdrc6A"),
+    ("Anthropic", "UCrDwWp7EBBv4NwvScIpBDOA"),
+    ("The Diary Of A CEO", "UCGq-a57w-aPwyi3pW7XLiHw"),
+    ("Theo Von", "UC5AQEUAwCh1sGDvkQtkDWUQ"),
+    ("All-In Podcast", "UCESLZhusAkFfsNsApnjF_Cg"),
+    ("Big Technology", "UCaKiCexVhZ459j9sZ2e7XdQ"),
+    ("TED", "UCAuUUnT6oDeKwE6v1NGQxug"),
+    ("Axios", "UCfU4-ArXuSX0tpyApyklMAg"),
+    ("WSJ", "UCK7tptUDHh-RYDsdxO1-5QQ"),
+    ("Stripe", "UCM1guA1E-RHLO2OyfQPOkEQ"),
+    ("Hard Fork", "UCZcR2SVWaGWNlMqPxvQS3vw"),
+    ("No Priors", "UCSI7h9hydQ40K5MJHnCrQvw"),
+    ("Lenny's Podcast", "UC6t1O76G0jYXOAoYCm153dA"),
+]

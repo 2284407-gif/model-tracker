@@ -65,6 +65,19 @@ def telegram(alert, png):
     return True
 
 
+def telegram_video(path, caption):
+    """Send an mp4 to the Telegram chat. False without credentials."""
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not (tok and chat):
+        return False
+    with open(path, "rb") as f:
+        data = f.read()
+    body, ctype = _multipart({"chat_id": chat, "caption": caption[:1000], "supports_streaming": "true"},
+                             {"video": (os.path.basename(path), data, "video/mp4")})
+    _post("https://api.telegram.org/bot%s/sendVideo" % tok, body, ctype)
+    return True
+
+
 def discord(alert, png):
     hook = os.environ.get("DISCORD_WEBHOOK_URL")
     if not hook:

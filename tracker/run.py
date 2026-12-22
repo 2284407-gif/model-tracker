@@ -18,7 +18,7 @@ from . import config, filters, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
-           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "apps"]
+           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "apps", "interviews"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
@@ -52,6 +52,7 @@ SOURCE_LABEL = {
     "web_apps": "web app code",
     "news": "official blog",
     "api_probe": "official API",
+    "interviews": "YouTube",
 }
 
 
@@ -106,7 +107,9 @@ def render_png(alert):
 
 
 def deliver(alert, dry, n=[0]):
-    if alert.get("company") != "Tracker":  # health and flood notices always go out
+    if alert["source"] == SOURCE_LABEL["interviews"]:
+        alert["verdict"] = "🎬 采访在火，可以截片段"  # not a leak: the judge would drop it
+    elif alert.get("company") != "Tracker":  # health and flood notices always go out
         from .judge import judge
         v = judge(alert, fmt_et())
         if v:
@@ -132,6 +135,11 @@ def deliver(alert, dry, n=[0]):
                 f.write(png)
         return
     notify.send(alert, png)
+    if alert["source"] == SOURCE_LABEL["interviews"]:
+        from .video import send as send_video
+        for it in alert["items"]:
+            if it.get("url"):
+                send_video(it["url"], "%s\n%s" % (it["name"], it["url"]))
 
 
 def main(argv=None):
