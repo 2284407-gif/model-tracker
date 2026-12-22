@@ -2,3 +2,5 @@ out/
 __pycache__/
 *.pyc
 state/*.json
+clipper.env
+clipper.log

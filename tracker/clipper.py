@@ -1,0 +1,287 @@
+"""Runs on Anika's own computer (YouTube refuses downloads from cloud servers).
+
+Every run: finds Altman / Amodei interviews taking off on YouTube (same channels
+and rules as the `interviews` source), and for each new one cuts the most
+newsworthy ~1 minute, burns English captions into it and sends it to Telegram.
+
+    python -m tracker.clipper              check the channels (run every 10 minutes)
+    python -m tracker.clipper URL          clip one video now, whatever its views
+
+Settings come from clipper.env next to this repository's README (never committed):
+    TELEGRAM_BOT_TOKEN=...
+    TELEGRAM_CHAT_ID=...
+    ANTHROPIC_API_KEY=...
+The first check only records what is already out, so it does not send a flood.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = os.path.join(ROOT, "state", "clipper.json")
+FONTS = os.path.join(ROOT, "fonts")
+MODEL = "claude-opus-5-6"
+SHORT = 100          # a video up to this many seconds is sent whole
+MIN_CLIP, MAX_CLIP = 35, 80
+
+
+def log(*a):
+    print(time.strftime("%Y-%m-%d %H:%M:%S"), *a, flush=True)
+
+
+def load_env():
+    p = os.path.join(ROOT, "clipper.env")
+    if os.path.exists(p):
+        for line in open(p, encoding="utf-8-sig"):
+            k, _, v = line.strip().partition("=")
+            if k and v and not k.startswith("#"):
+                os.environ.setdefault(k.strip(), v.strip().strip('"'))
+
+
+# ---------- captions ----------
+
+def _caption_track(info):
+    for key in ("subtitles", "automatic_captions"):
+        tracks = info.get(key) or {}
+        for lang in ("en", "en-US", "en-orig", "en-GB"):
+            for t in tracks.get(lang) or []:
+                if t.get("ext") == "json3":
+                    return t["url"]
+    return None
+
+
+def words_of(ydl, info):
+    """[(start_seconds, word)] from the video's English captions, or []."""
+    url = _caption_track(info)
+    if not url:
+        return []
+    data = json.loads(ydl.urlopen(url).read().decode("utf-8"))
+    out = []
+    for ev in data.get("events", []):
+        t0 = ev.get("tStartMs", 0)
+        for s in ev.get("segs") or []:
+            txt = (s.get("utf8") or "").replace("\n", " ").strip()
+            if txt:
+                for i, w in enumerate(txt.split()):
+                    out.append(((t0 + s.get("tOffsetMs", 0)) / 1000 + i * 0.05, w))
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def transcript(words):
+    """'[mm:ss] text' lines, about one every 8 seconds, for the model to read."""
+    lines, cur, start = [], [], None
+    for t, w in words:
+        if start is None:
+            start = t
+        cur.append(w)
+        if t - start >= 8 and w[-1:] in ".?!," or t - start >= 14:
+            lines.append("[%d:%02d] %s" % (start // 60, start % 60, " ".join(cur)))
+            cur, start = [], None
+    if cur:
+        lines.append("[%d:%02d] %s" % (start // 60, start % 60, " ".join(cur)))
+    return "\n".join(lines)
+
+
+# ---------- choosing the minute ----------
+
+_PROMPT = """You pick clips for an X (Twitter) account about AI. Below is the transcript of
+"{title}" ({minutes} minutes), with [m:ss] timestamps.
+
+Pick the single stretch of {lo} to {hi} seconds that would do best as a standalone clip on X:
+a clear, quotable claim, prediction, reveal or provocative opinion from {who}, that makes
+sense without the rest of the video. Start where the thought starts (not mid-sentence) and
+end right after the point lands. Prefer news (new models, dates, numbers, plans) and
+statements people will argue about over general philosophy.
+
+Transcript:
+{text}"""
+
+_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "start": {"type": "number", "description": "clip start, seconds from the beginning"},
+        "end": {"type": "number", "description": "clip end, seconds from the beginning"},
+        "quote": {"type": "string", "description": "the key sentence, in English, as said"},
+        "why_zh": {"type": "string", "description": "one short sentence in Simplified Chinese: what he says and why it will get attention"},
+    },
+    "required": ["start", "end", "quote", "why_zh"],
+    "additionalProperties": False,
+}
+
+
+def choose(title, duration, words, who):
+    import anthropic
+    client = anthropic.Anthropic()
+    text = transcript(words)
+    for attempt in range(2):
+        resp = client.beta.messages.create(
+            model=MODEL,
+            max_tokens=4000,
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",  # a refused request is re-run on a fallback model
+            output_config={"effort": "medium",
+                           "format": {"type": "json_schema", "schema": _SCHEMA}},
+            messages=[{"role": "user", "content": _PROMPT.format(
+                title=title, minutes=int(duration // 60), lo=MIN_CLIP, hi=MAX_CLIP - 10,
+                who=who, text=text)}],
+        )
+        if resp.stop_reason in ("refusal", "schema_enforcement_failed"):
+            log("  model stopped:", resp.stop_reason)
+            continue
+        body = "".join(b.text for b in resp.content if b.type == "text")
+        try:
+            pick = json.loads(body)
+        except ValueError:
+            continue
+        start, end = float(pick["start"]), float(pick["end"])
+        start = max(0.0, min(start, duration - MIN_CLIP))
+        end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
+        pick["start"], pick["end"] = start, end
+        return pick
+    return None
+
+
+# ---------- cutting and captions ----------
+
+def _ass_time(t):
+    t = max(0.0, t)
+    return "%d:%02d:%05.2f" % (t // 3600, t % 3600 // 60, t % 60)
+
+
+def write_ass(words, start, end, path):
+    seg = [(t - start, w) for t, w in words if start <= t < end]
+    cues, cur = [], []
+    for t, w in seg:
+        if cur and (len(" ".join(x for _, x in cur)) + len(w) > 42 or t - cur[0][0] > 3.2):
+            cues.append(cur)
+            cur = []
+        cur.append((t, w))
+    if cur:
+        cues.append(cur)
+    lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1280", "PlayResY: 720", "",
+             "[V4+ Styles]",
+             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
+             "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
+             "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+             "Style: Default,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,"
+             "0,0,0,0,100,100,0,0,1,2.8,0,2,70,70,50,1", "",
+             "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    for i, c in enumerate(cues):
+        a = c[0][0]
+        b = cues[i + 1][0][0] if i + 1 < len(cues) else end - start
+        b = min(b, c[-1][0] + 1.5)
+        lines.append("Dialogue: 0,%s,%s,Default,,0,0,0,,%s"
+                     % (_ass_time(a), _ass_time(b), " ".join(w for _, w in c)))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+def cut(ydl_opts, url, start, end, folder, words):
+    """Download [start, end] of the video and burn the captions in. Path of the mp4."""
+    import yt_dlp
+    from yt_dlp.utils import download_range_func
+    opts = dict(ydl_opts, outtmpl=os.path.join(folder, "raw.%(ext)s"),
+                format="bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+                merge_output_format="mp4",
+                download_ranges=download_range_func(None, [(start, end)]),
+                force_keyframes_at_cuts=True)
+    with yt_dlp.YoutubeDL(opts) as ydl:
+        ydl.download([url])
+    raw = os.path.join(folder, "raw.mp4")
+    out = os.path.join(folder, "clip.mp4")
+    if not words:
+        shutil.move(raw, out)
+        return out
+    write_ass(words, start, end, os.path.join(folder, "sub.ass"))
+    fonts = os.path.join(folder, "fonts")
+    shutil.copytree(FONTS, fonts, dirs_exist_ok=True)
+    # relative names: the ass filter mangles Windows drive letters
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", "raw.mp4",
+           "-vf", "scale=-2:'min(720,ih)',ass=sub.ass:fontsdir=fonts",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "clip.mp4"]
+    r = subprocess.run(cmd, cwd=folder)
+    if r.returncode != 0 or not os.path.exists(out):
+        log("  burning captions failed, sending without them")
+        shutil.move(raw, out)
+    return out
+
+
+# ---------- one video ----------
+
+def clip(url, who="the speaker"):
+    import yt_dlp
+    from .notify import telegram_video
+    base = {"quiet": True, "no_warnings": True, "noplaylist": True, "noprogress": True}
+    with yt_dlp.YoutubeDL(base) as ydl:
+        info = ydl.extract_info(url, download=False)
+        duration = info.get("duration") or 0
+        title = info.get("title") or url
+        words = words_of(ydl, info)
+    log("  %s (%ds, %d caption words)" % (title, duration, len(words)))
+    if duration <= SHORT:
+        pick = {"start": 0.0, "end": float(duration), "quote": "", "why_zh": "短视频，整段发"}
+    else:
+        if not words:
+            log("  no English captions, cannot pick the minute")
+            return False
+        pick = choose(title, duration, words, who)
+        if not pick:
+            log("  the model gave no usable pick")
+            return False
+    log("  clip %d-%ds: %s" % (pick["start"], pick["end"], pick.get("quote", "")[:100]))
+    with tempfile.TemporaryDirectory() as d:
+        path = cut(base, url, pick["start"], pick["end"], d, words)
+        if os.path.getsize(path) > 48 * 1024 * 1024:
+            log("  clip over 48 MB, not sent")
+            return False
+        link = "%s&t=%ds" % (url, pick["start"]) if "?" in url else url
+        caption = "🎬 %s\n%s%s\n%s" % (
+            pick.get("why_zh", ""), ("“%s”\n" % pick["quote"]) if pick.get("quote") else "",
+            title, link)
+        ok = telegram_video(path, caption)
+    log("  sent" if ok else "  not sent: Telegram settings missing")
+    return ok
+
+
+# ---------- the regular check ----------
+
+def check():
+    from .sources import interviews
+    seen = {}
+    if os.path.exists(STATE):
+        seen = json.load(open(STATE, encoding="utf-8"))
+    first = not seen
+    cur = interviews.collect({})
+    for key, it in cur.items():
+        if not key.startswith("yt:") or key in seen:
+            continue
+        if first:
+            seen[key] = "baseline"
+            continue
+        log("new:", it["name"], "|", it["detail"])
+        who = it["title"].split("·")[-1].strip()
+        try:
+            ok = clip(it["url"], who)
+        except Exception as e:
+            log("  failed:", str(e)[:300])
+            ok = False
+        seen[key] = "sent" if ok else "failed"
+    seen.setdefault("_since", time.strftime("%Y-%m-%d %H:%M"))  # later runs are not "first"
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    json.dump(seen, open(STATE, "w", encoding="utf-8"), indent=0)
+    if first:
+        log("first run: recorded %d videos already out, nothing sent" % (len(seen) - 1))
+
+
+if __name__ == "__main__":
+    load_env()
+    if len(sys.argv) > 1:
+        sys.exit(0 if clip(sys.argv[1]) else 1)
+    check()
