@@ -14,13 +14,13 @@ $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" +
             "$env:LOCALAPPDATA\Microsoft\WinGet\Links"
 
 py -3.12 -m pip install --upgrade pip
-py -3.12 -m pip install -r requirements.txt anthropic "yt-dlp[default]"
+py -3.12 -m pip install -r requirements.txt "yt-dlp[default]"
 
 if (-not (Test-Path clipper.env)) {
     @"
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
-ANTHROPIC_API_KEY=
+GEMINI_API_KEY=
 "@ | Set-Content -Encoding UTF8 clipper.env
     Write-Host "Fill in clipper.env (same values as the GitHub secrets), then save and close Notepad."
     notepad clipper.env | Out-Null

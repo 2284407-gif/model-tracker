@@ -10,7 +10,7 @@ newsworthy ~1 minute, burns English captions into it and sends it to Telegram.
 Settings come from clipper.env next to this repository's README (never committed):
     TELEGRAM_BOT_TOKEN=...
     TELEGRAM_CHAT_ID=...
-    ANTHROPIC_API_KEY=...
+    GEMINI_API_KEY=...        (free tier, picks the minute)
 The first check only records what is already out, so it does not send a flood.
 """
 import json
@@ -25,7 +25,6 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "clipper.json")
 FONTS = os.path.join(ROOT, "fonts")
-MODEL = "claude-opus-5-6"
 SHORT = 100          # a video up to this many seconds is sent whole
 MIN_CLIP, MAX_CLIP = 35, 80
 
@@ -102,47 +101,46 @@ statements people will argue about over general philosophy.
 Transcript:
 {text}"""
 
-_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "start": {"type": "number", "description": "clip start, seconds from the beginning"},
-        "end": {"type": "number", "description": "clip end, seconds from the beginning"},
-        "quote": {"type": "string", "description": "the key sentence, in English, as said"},
-        "why_zh": {"type": "string", "description": "one short sentence in Simplified Chinese: what he says and why it will get attention"},
-    },
-    "required": ["start", "end", "quote", "why_zh"],
-    "additionalProperties": False,
-}
+_MODELS = ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest")
 
 
 def choose(title, duration, words, who):
-    import anthropic
-    client = anthropic.Anthropic()
-    text = transcript(words)
-    for attempt in range(2):
-        resp = client.beta.messages.create(
-            model=MODEL,
-            max_tokens=4000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",  # a refused request is re-run on a fallback model
-            output_config={"effort": "medium",
-                           "format": {"type": "json_schema", "schema": _SCHEMA}},
-            messages=[{"role": "user", "content": _PROMPT.format(
-                title=title, minutes=int(duration // 60), lo=MIN_CLIP, hi=MAX_CLIP - 10,
-                who=who, text=text)}],
-        )
-        if resp.stop_reason in ("refusal", "schema_enforcement_failed"):
-            log("  model stopped:", resp.stop_reason)
-            continue
-        body = "".join(b.text for b in resp.content if b.type == "text")
+    """{start, end, quote, why_zh} picked by Gemini (free tier), or None."""
+    import urllib.request
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        log("  GEMINI_API_KEY missing in clipper.env")
+        return None
+    prompt = _PROMPT.format(title=title, minutes=int(duration // 60), lo=MIN_CLIP,
+                            hi=MAX_CLIP - 10, who=who, text=transcript(words))
+    prompt += ("\n\nReply with JSON only: {\"start\": seconds, \"end\": seconds, "
+               "\"quote\": \"the key sentence in English, as said\", "
+               "\"why_zh\": \"one short sentence in Simplified Chinese: what he says and why it will get attention\"}")
+    for model in _MODELS:
+        body = {"contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+        req = urllib.request.Request(
+            "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model,
+            data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
-            pick = json.loads(body)
-        except ValueError:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                res = json.loads(r.read())
+            text = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
+            pick = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+            start, end = float(pick["start"]), float(pick["end"])
+        except Exception as e:
+            why = ""
+            if hasattr(e, "read"):
+                try:
+                    why = json.loads(e.read()).get("error", {}).get("message", "")
+                except Exception:
+                    pass
+            log("  %s failed: %s %s" % (model, str(e)[:80], why[:160]))
             continue
-        start, end = float(pick["start"]), float(pick["end"])
         start = max(0.0, min(start, duration - MIN_CLIP))
         end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
-        pick["start"], pick["end"] = start, end
+        pick.update(start=start, end=end)
         return pick
     return None
 
