@@ -1,6 +1,7 @@
-# One-time setup of the interview clipper on Windows. Run in PowerShell from this folder:
-#   powershell -ExecutionPolicy Bypass -File .\setup-clipper.ps1
-$ErrorActionPreference = "Stop"
+# One-time setup of the interview clipper on Windows: double-click install-clipper.cmd
+# (or: powershell -ExecutionPolicy Bypass -File .\setup-clipper.ps1)
+$ErrorActionPreference = "Continue"
+Get-ChildItem -Recurse | Unblock-File  # files from a downloaded zip are marked as unsafe
 Set-Location $PSScriptRoot
 
 foreach ($id in "Python.Python.3.12", "Gyan.FFmpeg", "DenoLand.Deno") {
