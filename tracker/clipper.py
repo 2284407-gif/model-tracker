@@ -120,19 +120,49 @@ def transcript(words):
 
 # ---------- choosing the minute ----------
 
-_PROMPT = """You pick clips for an X (Twitter) account about AI. Below is the transcript of
-"{title}" ({minutes} minutes), with [m:ss] timestamps.
+_PROMPT = """You pick clips for an X (Twitter) account about AI. Below is part of the transcript of
+"{title}" ({minutes} minutes), with [m:ss] timestamps. The opening teaser is left out.
 
 Pick the single stretch of {lo} to {hi} seconds that would do best as a standalone clip on X:
-a clear, quotable claim, prediction, reveal or provocative opinion from {who}, that makes
-sense without the rest of the video. Start where the thought starts (not mid-sentence) and
-end right after the point lands. Prefer news (new models, dates, numbers, plans) and
-statements people will argue about over general philosophy.
+a clear, quotable claim, prediction, reveal or provocative opinion said by {who} himself
+(not by the host), that makes sense without the rest of the video. Start where his thought
+starts (not mid-sentence, not on the host's question) and end right after the point lands.
+Prefer news (new models, dates, numbers, plans) and statements people will argue about over
+general philosophy.
 
 Transcript:
 {text}"""
 
+_REPLY = (
+    "\n\nReply with JSON only:\n"
+    "{{\"start\": seconds, \"end\": seconds,\n"
+    " \"first_words\": \"the first 8 words of the clip, copied exactly from the transcript\",\n"
+    " \"last_words\": \"the last 8 words of the clip, copied exactly from the transcript\",\n"
+    " \"quote\": \"the key sentence in English, as said\",\n"
+    " \"why_zh\": \"one short sentence in Simplified Chinese: what he says and why it will get attention\"}}")
+
 _MODELS = ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest")
+TEASER = 120   # seconds at the start of a long video that are usually a montage of highlights
+
+
+def _find(words, phrase, after=0.0, before=None, last=False):
+    """Time of the first (or, with last, the final) word of `phrase` in the captions, or None."""
+    q = [_norm(w) for w in (phrase or "").split()]
+    q = [w for w in q if w]
+    if len(q) < 3:
+        return None
+    toks = [_norm(w) for _, w in words]
+    best, at = 0, None
+    for i in range(len(words)):
+        t = words[i][0]
+        if t < after or (before is not None and t > before):
+            continue
+        score = sum(1 for j, w in enumerate(q) if i + j < len(toks) and toks[i + j] == w)
+        if score > best:
+            best, at = score, i
+    if at is None or best < max(3, int(len(q) * 0.6)):
+        return None
+    return words[min(at + len(q) - 1, len(words) - 1)][0] if last else words[at][0]
 
 
 def choose(title, duration, words, who):
@@ -142,11 +172,10 @@ def choose(title, duration, words, who):
     if not key:
         log("  GEMINI_API_KEY missing in clipper.env")
         return None
+    skip = TEASER if duration > 600 else 0
+    body_words = [(t, w) for t, w in words if t >= skip] or words
     prompt = _PROMPT.format(title=title, minutes=int(duration // 60), lo=MIN_CLIP,
-                            hi=MAX_CLIP - 10, who=who, text=transcript(words))
-    prompt += ("\n\nReply with JSON only: {\"start\": seconds, \"end\": seconds, "
-               "\"quote\": \"the key sentence in English, as said\", "
-               "\"why_zh\": \"one short sentence in Simplified Chinese: what he says and why it will get attention\"}")
+                            hi=MAX_CLIP - 10, who=who, text=transcript(body_words)) + _REPLY
     for model in _MODELS:
         body = {"contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
@@ -169,9 +198,21 @@ def choose(title, duration, words, who):
                     pass
             log("  %s failed: %s %s" % (model, str(e)[:80], why[:160]))
             continue
-        start = max(0.0, min(start, duration - MIN_CLIP))
-        end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
-        pick.update(start=start, end=end)
+        # the model's seconds are often off: trust the words it copied, found in the captions
+        s2 = _find(words, pick.get("first_words"), after=skip)
+        if s2 is None:
+            s2 = _find(words, pick.get("quote"), after=skip)
+        if s2 is not None:
+            start = s2 - 0.3
+            e2 = _find(words, pick.get("last_words"), after=start, before=start + MAX_CLIP + 15, last=True)
+            end = e2 + 1.0 if e2 is not None else end
+            log("  matched in captions: %.1f-%.1f" % (start, end))
+        else:
+            log("  could not match the words, using the model's times")
+        start = max(float(skip), min(start, duration - MIN_CLIP))
+        if not start + 20 <= end <= start + MAX_CLIP:
+            end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
+        pick.update(start=start, end=min(end, duration))
         return pick
     return None
 
