@@ -66,15 +66,39 @@ def words_of(ydl, info):
     url = _caption_track(info)
     if not url:
         return []
-    data = json.loads(ydl.urlopen(url).read().decode("utf-8"))
+    return parse_json3(json.loads(ydl.urlopen(url).read().decode("utf-8")))
+
+
+def _norm(w):
+    return re.sub(r"[^\w']", "", w.lower())
+
+
+def parse_json3(data):
     out = []
     for ev in data.get("events", []):
-        t0 = ev.get("tStartMs", 0)
-        for s in ev.get("segs") or []:
-            txt = (s.get("utf8") or "").replace("\n", " ").strip()
-            if txt:
-                for i, w in enumerate(txt.split()):
-                    out.append(((t0 + s.get("tOffsetMs", 0)) / 1000 + i * 0.05, w))
+        t0 = ev.get("tStartMs", 0) / 1000
+        dur = ev.get("dDurationMs", 0) / 1000
+        segs = [s for s in ev.get("segs") or [] if (s.get("utf8") or "").strip()]
+        words = []
+        for n, s in enumerate(segs):
+            ws = s["utf8"].replace("\n", " ").split()
+            a = t0 + s.get("tOffsetMs", 0) / 1000
+            nxt = segs[n + 1].get("tOffsetMs") if n + 1 < len(segs) else None
+            b = t0 + nxt / 1000 if nxt is not None else max(a + 0.3 * len(ws), t0 + dur)
+            if len(segs) == 1 and dur:  # a whole line in one piece: spread it over the line
+                b = t0 + dur
+            step = (b - a) / max(1, len(ws))
+            words += [(a + i * step, w) for i, w in enumerate(ws)]
+        if not words:
+            continue
+        # roll-up captions repeat the end of the previous line: drop that overlap
+        tail = [_norm(w) for _, w in out[-30:]]
+        head = [_norm(w) for _, w in words]
+        for k in range(min(len(tail), len(head)), 0, -1):
+            if tail[-k:] == head[:k]:
+                words = words[k:]
+                break
+        out += words
     out.sort(key=lambda x: x[0])
     return out
 
