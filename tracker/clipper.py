@@ -189,7 +189,7 @@ def snap_start(words, start, end):
     """Start on the first word of a sentence. If that sentence opens with a connector
     ("And so I looked at it"), take in the sentence before it too, so the clip does not
     begin on a reference to something cut off. Never more than 8 s earlier, never past MAX_CLIP."""
-    idx = [i for i, (t, _) in enumerate(words) if t >= start - 0.5]
+    idx = [i for i, (t, _) in enumerate(words) if t >= start - 0.15]
     if not idx:
         return start
     i = idx[0]
