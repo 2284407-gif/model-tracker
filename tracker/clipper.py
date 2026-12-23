@@ -207,7 +207,10 @@ def snap_start(words, start, end):
         i = sentence_start(i - 1)
     if words[i][0] < floor:
         return start
-    return max(0.0, words[i][0] - 0.3)
+    lead = 0.3
+    if i > 0 and words[i][0] - words[i - 1][0] < 0.8:
+        lead = 0.05   # the previous word (often the end of the host's question) is right before
+    return max(0.0, words[i][0] - lead)
 
 
 def snap_end(words, start, end):
