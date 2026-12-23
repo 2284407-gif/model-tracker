@@ -146,7 +146,7 @@ _REPLY = (
     "{{\"start\": seconds, \"end\": seconds,\n"
     " \"first_words\": \"the first 8 words of the clip, copied exactly from the transcript\",\n"
     " \"last_words\": \"the last 8 words of the clip, copied exactly from the transcript\",\n"
-    " \"quote\": \"the key sentence in English, as said\",\n"
+    " \"quote\": \"the key sentence of the highlight, copied exactly from the transcript; it must be inside the clip\",\n"
     " \"news\": true or false,\n"
     " \"why_zh\": \"one short sentence in Simplified Chinese: what the highlight is and why people will share it\"}}")
 
@@ -272,22 +272,28 @@ def choose(title, duration, words, who):
                     pass
             log("  %s failed: %s %s" % (model, str(e)[:80], why[:160]))
             continue
-        # the model's seconds are often off: trust the words it copied, found in the captions
-        s2 = _find(words, pick.get("first_words"), after=skip)
-        if s2 is None:
-            s2 = _find(words, pick.get("quote"), after=skip)
-        if s2 is not None:
-            start = s2 - 0.3
-            e2 = _find(words, pick.get("last_words"), after=start, before=start + MAX_CLIP + 15, last=True)
-            end = e2 + 1.0 if e2 is not None else end
-            log("  matched in captions: %.1f-%.1f" % (start, end))
-        else:
-            log("  could not match the words, using the model's times")
+        # the model's seconds are often off, and its words can point elsewhere: the clip must
+        # contain the quote we show in the message, found in the captions, or nothing is sent
+        q0 = _find(words, pick.get("quote"), after=skip)
+        q1 = _find(words, pick.get("quote"), after=skip, last=True)
+        if q0 is None or q1 is None or q1 < q0:
+            log("  %s: quote not found in the captions, not trusted" % model)
+            continue
+        s2 = _find(words, pick.get("first_words"), after=max(skip, q1 - MAX_CLIP), before=q0 + 0.5)
+        start = s2 - 0.3 if s2 is not None and s2 >= q0 - 30 else max(skip, q0 - 12)   # short lead-in
+        e2 = _find(words, pick.get("last_words"), after=q1 - 0.5, before=start + MAX_CLIP + 15, last=True)
+        end = e2 + 1.0 if e2 is not None else q1 + 3
+        if end - start > MAX_CLIP:   # keep the quote, drop lead-in first
+            start = max(start, min(q0 - 3, end - MAX_CLIP))
+        log("  quote at %.1f-%.1f, clip %.1f-%.1f" % (q0, q1, start, end))
         start = max(float(skip), min(start, duration - MIN_CLIP))
         if not start + 20 <= end <= start + MAX_CLIP:
             end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
         start = snap_start(words, start, min(end, duration))
         end = snap_end(words, start, min(end, duration))
+        if start > q0 + 0.5 or end < q1:
+            log("  %s: cut %.1f-%.1f would miss the quote, not trusted" % (model, start, end))
+            continue
         log("  %.1f-%.1f (whole sentences)" % (start, end))
         pick.update(start=start, end=min(end, duration))
         return pick
