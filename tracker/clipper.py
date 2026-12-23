@@ -210,6 +210,12 @@ def snap_start(words, start, end):
         i = sentence_start(i - 1)
     if words[i][0] < floor:
         return start
+    j = i   # opening sentence is a question and the answer follows within 8 s: start on the answer
+    while j + 1 < len(words) and words[j][0] - words[i][0] <= 8 and not _ends_sentence(words, j):
+        j += 1
+    if words[j][1].rstrip('"\u201d)').endswith("?") and j + 1 < len(words) \
+            and words[j + 1][0] - words[i][0] <= 9:
+        i = j + 1
     lead = 0.3
     if i > 0 and words[i][0] - words[i - 1][0] < 0.8:
         lead = 0.05   # the previous word (often the end of the host's question) is right before
@@ -235,7 +241,7 @@ def snap_end(words, start, end):
     def full_stop(i):   # a real sentence end; a pause or the host cutting in can be mid-sentence
         return words[i][1].rstrip('"\u201d)').endswith((".", "?", "!"))
     for ok in (full_stop, done):   # captions without punctuation fall back to pauses
-        before = [i for i in idx if start + 20 <= words[i][0] <= end - 1.0 and ok(i)]
+        before = [i for i in idx if start + MIN_CLIP - 10 <= words[i][0] <= end - 1.0 and ok(i)]
         if before:
             return cut_after(before[-1])
         after = [i for i in idx if end - 1.0 < words[i][0] <= start + MAX_CLIP and ok(i)]
@@ -292,7 +298,7 @@ def choose(title, duration, words, who):
             start = max(start, min(q0 - 3, end - MAX_CLIP))
         log("  quote at %.1f-%.1f, clip %.1f-%.1f" % (q0, q1, start, end))
         start = max(float(skip), min(start, duration - MIN_CLIP))
-        if not start + 20 <= end <= start + MAX_CLIP:
+        if not start + MIN_CLIP <= end <= start + MAX_CLIP:   # about a minute, never a 20 s scrap
             end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
         start = snap_start(words, start, min(end, duration))
         end = snap_end(words, start, min(end, duration))
