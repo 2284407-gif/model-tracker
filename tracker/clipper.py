@@ -174,8 +174,7 @@ def _find(words, phrase, after=0.0, before=None, last=False):
     return words[min(at + len(q) - 1, len(words) - 1)][0] if last else words[at][0]
 
 
-CONNECTORS = {"and", "so", "but", "because", "which", "or", "then", "also", "like", "that",
-              "and,", "so,", "but,", "um", "uh"}
+CONNECTORS = {"and", "but", "which", "because", "or", "also", "and,", "but,"}
 
 
 def _ends_sentence(words, i):
@@ -203,7 +202,11 @@ def snap_start(words, start, end):
 
     i = sentence_start(i)
     first = words[i][1].lstrip(">").strip().lower().strip(",")
-    if first in CONNECTORS and i > 0 and words[i - 1][0] >= floor:
+    prev = words[i - 1][1] if i > 0 else ""
+    # back up over "And ..." only into the speaker's own sentence, never into a question
+    # (usually the host's) or across a speaker change
+    if first in CONNECTORS and i > 0 and words[i - 1][0] >= floor \
+            and not prev.rstrip('"\u201d)').endswith("?") and not words[i][1].startswith(">>"):
         i = sentence_start(i - 1)
     if words[i][0] < floor:
         return start
