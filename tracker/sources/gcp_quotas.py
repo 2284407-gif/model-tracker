@@ -126,6 +126,6 @@ def collect(prev):
             cur["%s/%s" % (service, mid.lower())] = {
                 "id": mid.lower(), "name": mid, "group": label,
                 "detail": "%s · %s quotas" % (_nice(mid), label),
-                "url": "", "title": "New Google model in cloud quotas",
+                "url": "", "title": "New model in Google Cloud quotas",
             }
     return cur

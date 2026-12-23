@@ -98,6 +98,10 @@ _COMMUNITY = re.compile(
     r"bartowski|unsloth|thebloke|lmstudio-community|nousresearch/hermes)")
 
 
+_QUOTA_NOISE = re.compile(r"^(?=[a-z0-9]*\d)[a-z0-9]{6,12}$|^xyz-\d+$|^gqi-cst-|e2e|-test\b|^test-|"
+                          r"playground|^fake-|^gdm-eval|^gdm-lc-eval|^kdxlq$", re.I)
+
+
 def useful(source, it, seen):
     """True if the item should be sent. Adds what it names to `seen`."""
     name = it.get("name", "")
@@ -120,6 +124,11 @@ def useful(source, it, seen):
             seen |= cores
             return False
         return bool(cores) and _novel(cores, seen)
+    if source == "gcp_quotas":
+        # every new quota name is news (the list is baselined), except hashes and test entries
+        seen |= cores
+        mixed = re.fullmatch(r"[A-Za-z0-9]{8,12}", name) and name != name.lower()  # qgsAKtKtlw
+        return not (_QUOTA_NOISE.search(it.get("id", "")) or mixed)
     if source == "gcp_billing":
         return bool(cores) and _novel(cores, seen)
     if source == "news":

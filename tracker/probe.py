@@ -2,6 +2,7 @@
 sources return from a runner. Prints status, size and model IDs found.
 Sends nothing and saves nothing."""
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -230,7 +231,7 @@ def probe_quotas():
 if __name__ == "__main__":
     if sys.argv[1:]:
         probe_urls(sys.argv[1:])
-    elif True:
+    elif os.environ.get("PROBE") == "quotas":
         probe_quotas()
     else:
         from .judge import judge

@@ -18,7 +18,7 @@ from . import config, filters, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
-           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "apps", "interviews"]
+           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "gcp_quotas", "apps", "interviews"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
@@ -52,6 +52,7 @@ SOURCE_LABEL = {
     "web_apps": "web app code",
     "news": "official blog",
     "api_probe": "official API",
+    "gcp_quotas": "Google Cloud quotas",
     "interviews": "YouTube",
 }
 
@@ -115,7 +116,7 @@ def deliver(alert, dry, n=[0]):
         if v:
             verdict, reason = v
             print("JUDGE %s: %s" % (verdict, reason))
-            if verdict == "skip" and alert["source"] in ("LMArena", "OpenRouter API", "official API"):
+            if verdict == "skip" and alert["source"] in ("LMArena", "OpenRouter API", "official API", "Google Cloud quotas"):
                 verdict = "look"  # these sources rarely carry junk: never drop them
             if verdict == "skip":
                 print("SKIPPED [%s] %s" % (alert["company"], alert["headline"]))
