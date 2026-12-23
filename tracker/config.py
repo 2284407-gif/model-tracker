@@ -224,6 +224,7 @@ NEWS = [
 INTERVIEW_PEOPLE = [
     ("openai", r"\baltman\b|\bopenai(?:'s)? ceo\b"),
     ("anthropic", r"\bdario\b|(?<!daniela )\bamodei\b|\banthropic(?:'s)? ceo\b"),
+    ("nvidia", r"\bjensen\b|\bnvidia(?:'s)? ceo\b"),
 ]
 INTERVIEW_MIN_VIEWS = 50000
 INTERVIEW_MAX_AGE_DAYS = 10

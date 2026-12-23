@@ -1,4 +1,4 @@
-"""Interviews with Sam Altman or Dario Amodei that are taking off on YouTube.
+"""Interviews with Sam Altman, Dario Amodei or Jensen Huang that are taking off on YouTube.
 
 Reads the public RSS feed of each channel in config.INTERVIEW_CHANNELS (the feed
 carries the view count), keeps videos whose title names one of
@@ -59,7 +59,7 @@ def collect(prev):
                     (now - published).days > config.INTERVIEW_MAX_AGE_DAYS:
                 continue
             org = " ".join(who)
-            person = " & ".join({"anthropic": "Dario Amodei", "openai": "Sam Altman"}[w] for w in who)
+            person = " & ".join({"anthropic": "Dario Amodei", "openai": "Sam Altman", "nvidia": "Jensen Huang"}[w] for w in who)
             cur["yt:" + vid] = {
                 "id": "interview " + org, "org": org, "group": "interviews", "always": True,
                 "name": title, "url": "https://www.youtube.com/watch?v=" + vid,

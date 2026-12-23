@@ -1,6 +1,6 @@
 """Runs on Anika's own computer (YouTube refuses downloads from cloud servers).
 
-Every run: finds Altman / Amodei interviews taking off on YouTube (same channels
+Every run: finds Altman / Amodei / Jensen Huang interviews taking off on YouTube (same channels
 and rules as the `interviews` source), and for each new one cuts the most
 newsworthy ~1 minute, burns English captions into it and sends it to Telegram.
 
@@ -168,15 +168,54 @@ def _find(words, phrase, after=0.0, before=None, last=False):
     return words[min(at + len(q) - 1, len(words) - 1)][0] if last else words[at][0]
 
 
+CONNECTORS = {"and", "so", "but", "because", "which", "or", "then", "also", "like", "that",
+              "and,", "so,", "but,", "um", "uh"}
+
+
+def _ends_sentence(words, i):
+    """True if word i closes a sentence: end punctuation, a clear pause, or a speaker change next."""
+    t, w = words[i]
+    nxt_t, nxt_w = words[i + 1] if i + 1 < len(words) else (t + 2, "")
+    return (w.rstrip('"\u201d)').endswith((".", "?", "!")) or nxt_t - t >= 0.9
+            or nxt_w.startswith(">>"))
+
+
+def snap_start(words, start, end):
+    """Start on the first word of a sentence. If that sentence opens with a connector
+    ("And so I looked at it"), take in the sentence before it too, so the clip does not
+    begin on a reference to something cut off. Never more than 20 s earlier, never past MAX_CLIP."""
+    idx = [i for i, (t, _) in enumerate(words) if t >= start - 0.5]
+    if not idx:
+        return start
+    i = idx[0]
+    floor = max(start - 20, end - MAX_CLIP)
+
+    def sentence_start(j):
+        while j > 0 and not _ends_sentence(words, j - 1) and words[j - 1][0] >= floor:
+            j -= 1
+        return j
+
+    i = sentence_start(i)
+    first = words[i][1].lstrip(">").strip().lower().strip(",")
+    if first in CONNECTORS and i > 0 and words[i - 1][0] >= floor:
+        i = sentence_start(i - 1)
+    if words[i][0] < floor:
+        return start
+    return max(0.0, words[i][0] - 0.3)
+
+
 def snap_end(words, start, end):
     """Move `end` to just after the last finished sentence (or clear pause) before it, so the
     clip never stops halfway through a sentence ("Which is what this"). If none is found
     late enough, the first one after it, up to MAX_CLIP."""
     idx = [i for i, (t, _) in enumerate(words) if t >= start]
+    # captions mark a new speaker with ">>": once the host cuts in, the clip is over
+    for i in idx:
+        if words[i][0] >= start + 20 and i + 1 < len(words) and words[i + 1][1].startswith(">>"):
+            end = min(end, words[i + 1][0] - 0.05)
+            break
     def done(i):
-        t, w = words[i]
-        nxt = words[i + 1][0] if i + 1 < len(words) else t + 2
-        return w.rstrip('"\u201d)').endswith((".", "?", "!")) or nxt - t >= 0.9
+        return _ends_sentence(words, i)
     def cut_after(i):
         t = words[i][0]
         nxt = words[i + 1][0] if i + 1 < len(words) else t + 2
@@ -235,8 +274,9 @@ def choose(title, duration, words, who):
         start = max(float(skip), min(start, duration - MIN_CLIP))
         if not start + 20 <= end <= start + MAX_CLIP:
             end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
+        start = snap_start(words, start, min(end, duration))
         end = snap_end(words, start, min(end, duration))
-        log("  ends at %.1f (end of a sentence)" % end)
+        log("  %.1f-%.1f (whole sentences)" % (start, end))
         pick.update(start=start, end=min(end, duration))
         return pick
     return None
@@ -300,6 +340,7 @@ def cut(ydl_opts, url, start, end, folder, words):
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", "raw.mp4",
            "-vf", "scale=-2:'min(720,ih)',ass=sub.ass:fontsdir=fonts",
            "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+           "-af", "afade=t=in:d=0.25,areverse,afade=t=in:d=0.4,areverse",
            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "clip.mp4"]
     r = subprocess.run(cmd, cwd=folder)
     if r.returncode != 0 or not os.path.exists(out):
@@ -354,17 +395,19 @@ def clip(url, who="the speaker", only_news=False):
 # ---------- the regular check ----------
 
 def check():
+    from . import config
     from .sources import interviews
     seen = {}
     if os.path.exists(STATE):
         seen = json.load(open(STATE, encoding="utf-8"))
     first = not seen
     cur = interviews.collect({})
+    known = set(seen.get("_people") or ["anthropic", "openai"])
     for key, it in cur.items():
         if not key.startswith("yt:") or key in seen:
             continue
-        if first:
-            seen[key] = "baseline"
+        if first or not set(it.get("org", "").split()) <= known:
+            seen[key] = "baseline"   # someone just added to the list: start from now
             continue
         log("new:", it["name"], "|", it["detail"])
         who = it["title"].split("·")[-1].strip()
@@ -377,6 +420,7 @@ def check():
             ok = False
         seen[key] = "sent" if ok else "failed"
     seen.setdefault("_since", time.strftime("%Y-%m-%d %H:%M"))  # later runs are not "first"
+    seen["_people"] = sorted(w for w, _ in config.INTERVIEW_PEOPLE)
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     json.dump(seen, open(STATE, "w", encoding="utf-8"), indent=0)
     if first:
