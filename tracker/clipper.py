@@ -232,11 +232,16 @@ def snap_end(words, start, end):
         t = words[i][0]
         nxt = words[i + 1][0] if i + 1 < len(words) else t + 2
         return min(nxt - 0.05, t + 1.2)
-    before = [i for i in idx if start + 20 <= words[i][0] <= end - 1.0 and done(i)]
-    if before:
-        return cut_after(before[-1])
-    after = [i for i in idx if end - 1.0 < words[i][0] <= start + MAX_CLIP and done(i)]
-    return cut_after(after[0]) if after else end
+    def full_stop(i):   # a real sentence end; a pause or the host cutting in can be mid-sentence
+        return words[i][1].rstrip('"\u201d)').endswith((".", "?", "!"))
+    for ok in (full_stop, done):   # captions without punctuation fall back to pauses
+        before = [i for i in idx if start + 20 <= words[i][0] <= end - 1.0 and ok(i)]
+        if before:
+            return cut_after(before[-1])
+        after = [i for i in idx if end - 1.0 < words[i][0] <= start + MAX_CLIP and ok(i)]
+        if after:
+            return cut_after(after[0])
+    return end
 
 
 def choose(title, duration, words, who):
