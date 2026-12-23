@@ -203,9 +203,35 @@ def probe_channels():
         get(u)
 
 
+def probe_quotas():
+    """List model names in our project's Google Cloud quota lists."""
+    from .sources import gcp_quotas as q
+    sa = q.load_sa()
+    if not sa:
+        print("QUOTAS: GCP_QUOTA_SA_JSON not set")
+        return
+    tok = q.token(sa)
+    print("QUOTAS: token ok for", sa["client_email"].split("@")[0])
+    for service, label in q.SERVICES:
+        try:
+            infos = q.quota_infos(sa["project_id"], service, tok)
+        except Exception as e:
+            body = e.read()[:400] if hasattr(e, "read") else ""
+            print("QUOTAS", label, "failed:", e, body)
+            continue
+        found = q.models_in(infos)
+        dims = sorted({k for i in infos for d in i.get("dimensionsInfos") or [] for k in (d.get("dimensions") or {})})
+        print("QUOTAS", label, len(infos), "quotas; dimension keys:", dims)
+        print("QUOTAS", label, len(found), "models:", ", ".join(sorted(found)))
+        if infos and not found:
+            print("QUOTAS sample:", json.dumps(infos[0])[:600])
+
+
 if __name__ == "__main__":
     if sys.argv[1:]:
         probe_urls(sys.argv[1:])
+    elif True:
+        probe_quotas()
     else:
         from .judge import judge
         from .util import fmt_et
