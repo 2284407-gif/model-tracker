@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "clipper.json")
 FONTS = os.path.join(ROOT, "fonts")
 SHORT = 100          # a video up to this many seconds is sent whole
-MIN_CLIP, MAX_CLIP = 35, 80
+MIN_CLIP, MAX_CLIP = 45, 75   # about a minute
 
 
 def log(*a):
@@ -120,17 +120,23 @@ def transcript(words):
 
 # ---------- choosing the minute ----------
 
-_PROMPT = """You pick clips for an X (Twitter) account about AI. Below is part of the transcript of
-"{title}" ({minutes} minutes), with [m:ss] timestamps. The opening teaser is left out.
+_PROMPT = """You cut highlight clips for an X (Twitter) account about AI. Below is part of the
+transcript of "{title}" ({minutes} minutes), with [m:ss] timestamps. The opening teaser is left out.
 
-Pick the single stretch of {lo} to {hi} seconds that would do best as a standalone clip on X:
-a clear, quotable claim, prediction, reveal or provocative opinion said by {who}
-(not by the host), that makes sense without the rest of the video. Start where the thought
-starts (not mid-sentence, not on the host's question) and end right after the point lands.
-Prefer news (new models, dates, numbers, plans) and statements people will argue about over
-general philosophy. Then say honestly whether that stretch is worth posting: "news" is true only
-if it has something new (a model, date, number, plan, reveal) or a sharp claim people will
-argue about; general musing, framing advice or values talk is false.
+Find the single most exciting moment of the whole conversation: the part people would replay and
+share. Something surprising, bold, funny, emotional or revealing said by {who} (not by the host):
+a striking prediction, a number nobody expected, a sharp jab, a confession, a strong opinion
+people will argue about. Pick about a minute ({lo} to {hi} seconds) around it.
+
+Cut tight. Start right where that moment begins, not on background, setup, the host's question,
+"so", "and", "you know", or a long lead-in. End right after the punchline lands; no wind-down,
+no "anyway", no summing up. A viewer who sees only this minute must get it and feel something.
+Skip stretches that only explain, define, list or wander from point to point, even if they
+are on topic.
+
+Then say honestly whether it is a real highlight: "news" is true only if a stranger scrolling X
+would stop for it (new model, date, number, plan, reveal, or a sharp, surprising or funny line);
+calm explaining, general musing, framing advice or values talk is false.
 
 Transcript:
 {text}"""
@@ -142,7 +148,7 @@ _REPLY = (
     " \"last_words\": \"the last 8 words of the clip, copied exactly from the transcript\",\n"
     " \"quote\": \"the key sentence in English, as said\",\n"
     " \"news\": true or false,\n"
-    " \"why_zh\": \"one short sentence in Simplified Chinese: what is said and why it will get attention\"}}")
+    " \"why_zh\": \"one short sentence in Simplified Chinese: what the highlight is and why people will share it\"}}")
 
 _MODELS = ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest")
 TEASER = 120   # seconds at the start of a long video that are usually a montage of highlights
@@ -183,12 +189,12 @@ def _ends_sentence(words, i):
 def snap_start(words, start, end):
     """Start on the first word of a sentence. If that sentence opens with a connector
     ("And so I looked at it"), take in the sentence before it too, so the clip does not
-    begin on a reference to something cut off. Never more than 20 s earlier, never past MAX_CLIP."""
+    begin on a reference to something cut off. Never more than 8 s earlier, never past MAX_CLIP."""
     idx = [i for i, (t, _) in enumerate(words) if t >= start - 0.5]
     if not idx:
         return start
     i = idx[0]
-    floor = max(start - 20, end - MAX_CLIP)
+    floor = max(start - 8, end - MAX_CLIP)
 
     def sentence_start(j):
         while j > 0 and not _ends_sentence(words, j - 1) and words[j - 1][0] >= floor:
