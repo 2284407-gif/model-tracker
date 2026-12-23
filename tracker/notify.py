@@ -1,10 +1,17 @@
-"""Send alerts to Telegram and/or Discord. Without credentials it only prints."""
+"""Send alerts to Telegram and/or Discord. Without credentials it only prints.
+
+Telegram: alerts go to the connected group (see groups.py), or to the private chat when
+no group is connected or none could be reached. Notices about the tracker itself always
+go to the private chat.
+"""
 import html
 import json
 import os
 import uuid
+import urllib.error
 import urllib.request
 
+from . import groups
 from .util import UA
 
 
@@ -29,10 +36,13 @@ def _multipart(fields, files):
     return bytes(out), "multipart/form-data; boundary=" + b
 
 
-def _caption(alert):
+def _caption(alert, private=True):
     lines = ["<b>%s</b>" % html.escape(alert["headline"])]
     if alert.get("verdict"):
-        lines.insert(0, html.escape(alert["verdict"]))
+        if private:
+            lines.insert(0, html.escape(alert["verdict"]))
+        else:  # the reason is a note to the owner: a group only sees its emoji
+            lines[0] = html.escape(alert["verdict"].split(" ")[0]) + " " + lines[0]
     if alert.get("subline"):
         lines.append(html.escape(alert["subline"]))
     for it in alert["items"]:
@@ -48,33 +58,65 @@ def _caption(alert):
     return text if len(text) <= 1000 else text[:990] + "…"
 
 
+def _to_groups(send_one):
+    """Call send_one(chat_id) for every connected group. True if at least one got it."""
+    ok = False
+    for cid in groups.connected():
+        try:
+            try:
+                send_one(cid)
+            except urllib.error.HTTPError as e:
+                try:
+                    new = json.loads(e.read()).get("parameters", {}).get("migrate_to_chat_id")
+                except Exception:
+                    new = None
+                if not new:
+                    raise
+                groups.move(cid, new)
+                send_one(new)
+            ok = True
+        except Exception as e:  # the log is public: no chat ids here
+            print("  ! a group could not be reached:", str(e)[:80])
+    return ok
+
+
 def telegram(alert, png):
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (tok and chat):
         return False
-    base = "https://api.telegram.org/bot%s/" % tok
-    cap = _caption(alert)
-    if png:
-        body, ctype = _multipart({"chat_id": chat, "caption": cap, "parse_mode": "HTML"},
-                                 {"photo": ("card.png", png, "image/png")})
-        _post(base + "sendPhoto", body, ctype)
-    else:
-        body = json.dumps({"chat_id": chat, "text": cap, "parse_mode": "HTML",
-                           "disable_web_page_preview": True}).encode()
-        _post(base + "sendMessage", body, "application/json")
+    base = "%s/bot%s/" % (groups.API, tok)
+
+    def send_one(cid, private=False):
+        cap = _caption(alert, private)
+        if png:
+            body, ctype = _multipart({"chat_id": cid, "caption": cap, "parse_mode": "HTML"},
+                                     {"photo": ("card.png", png, "image/png")})
+            _post(base + "sendPhoto", body, ctype)
+        else:
+            body = json.dumps({"chat_id": cid, "text": cap, "parse_mode": "HTML",
+                               "disable_web_page_preview": True}).encode()
+            _post(base + "sendMessage", body, "application/json")
+
+    if alert.get("company") == "Tracker" or not _to_groups(send_one):
+        send_one(chat, private=True)
     return True
 
 
 def telegram_video(path, caption):
-    """Send an mp4 to the Telegram chat. False without credentials."""
+    """Send an mp4 to the same place as the alerts. False without credentials."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (tok and chat):
         return False
     with open(path, "rb") as f:
         data = f.read()
-    body, ctype = _multipart({"chat_id": chat, "caption": caption[:1000], "supports_streaming": "true"},
-                             {"video": (os.path.basename(path), data, "video/mp4")})
-    _post("https://api.telegram.org/bot%s/sendVideo" % tok, body, ctype)
+
+    def send_one(cid):
+        body, ctype = _multipart({"chat_id": cid, "caption": caption[:1000], "supports_streaming": "true"},
+                                 {"video": (os.path.basename(path), data, "video/mp4")})
+        _post("%s/bot%s/sendVideo" % (groups.API, tok), body, ctype)
+
+    if not _to_groups(send_one):
+        send_one(chat)
     return True
 
 

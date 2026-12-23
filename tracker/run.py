@@ -14,7 +14,7 @@ import sys
 import time
 import traceback
 
-from . import config, filters, notify
+from . import config, filters, groups, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
@@ -150,6 +150,9 @@ def main(argv=None):
     ap.add_argument("--only", default="")
     a = ap.parse_args(argv)
 
+    # a test run does not keep its state, so it must not use up the bot's updates
+    if not (a.dry or a.test):
+        groups.sync()
     if a.test:
         alert = build_alerts("openrouter", [{
             "id": "example-model-1", "name": "Test alert from your tracker",

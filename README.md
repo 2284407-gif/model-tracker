@@ -53,6 +53,15 @@ SpaceXSI 的接口地址如果不是 `https://api.x.ai/v1/models`，在 Settings
    - `TELEGRAM_CHAT_ID`
 4. 打开 **Actions → tracker → Run workflow**，mode 选 **test**，点运行。Telegram 收到一张测试卡片就说明通了。
 
+### 发到群里
+
+你本人（`TELEGRAM_CHAT_ID` 对应的账号）把机器人拉进群，最多几分钟后它会在群里打个招呼，之后新消息**只发群里**，不再发私聊。
+
+- 没认出来：在群里输入 `/`，点菜单里的 `/here`。不想发了：点 `/stop`，或把机器人移出群，就改回私聊。
+- 只认你本人。别人把机器人拉进自己的群，什么也收不到。
+- 群里不显示中文点评，只留 🔥 / 👀。来源故障、数量异常这类维护提醒仍发私聊。
+- 群里发送失败时，那条消息会改发私聊。
+
 想同时推 Discord：再加一个 `DISCORD_WEBHOOK_URL`。
 
 **Token 和 Webhook 只存在 Secrets 里，不要发在任何聊天里，也不要写进代码。**
