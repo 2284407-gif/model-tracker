@@ -124,11 +124,13 @@ _PROMPT = """You pick clips for an X (Twitter) account about AI. Below is part o
 "{title}" ({minutes} minutes), with [m:ss] timestamps. The opening teaser is left out.
 
 Pick the single stretch of {lo} to {hi} seconds that would do best as a standalone clip on X:
-a clear, quotable claim, prediction, reveal or provocative opinion said by {who} himself
-(not by the host), that makes sense without the rest of the video. Start where his thought
+a clear, quotable claim, prediction, reveal or provocative opinion said by {who}
+(not by the host), that makes sense without the rest of the video. Start where the thought
 starts (not mid-sentence, not on the host's question) and end right after the point lands.
 Prefer news (new models, dates, numbers, plans) and statements people will argue about over
-general philosophy.
+general philosophy. Then say honestly whether that stretch is worth posting: "news" is true only
+if it has something new (a model, date, number, plan, reveal) or a sharp claim people will
+argue about; general musing, framing advice or values talk is false.
 
 Transcript:
 {text}"""
@@ -139,7 +141,8 @@ _REPLY = (
     " \"first_words\": \"the first 8 words of the clip, copied exactly from the transcript\",\n"
     " \"last_words\": \"the last 8 words of the clip, copied exactly from the transcript\",\n"
     " \"quote\": \"the key sentence in English, as said\",\n"
-    " \"why_zh\": \"one short sentence in Simplified Chinese: what he says and why it will get attention\"}}")
+    " \"news\": true or false,\n"
+    " \"why_zh\": \"one short sentence in Simplified Chinese: what is said and why it will get attention\"}}")
 
 _MODELS = ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest")
 TEASER = 120   # seconds at the start of a long video that are usually a montage of highlights
@@ -163,6 +166,26 @@ def _find(words, phrase, after=0.0, before=None, last=False):
     if at is None or best < max(3, int(len(q) * 0.6)):
         return None
     return words[min(at + len(q) - 1, len(words) - 1)][0] if last else words[at][0]
+
+
+def snap_end(words, start, end):
+    """Move `end` to just after the last finished sentence (or clear pause) before it, so the
+    clip never stops halfway through a sentence ("Which is what this"). If none is found
+    late enough, the first one after it, up to MAX_CLIP."""
+    idx = [i for i, (t, _) in enumerate(words) if t >= start]
+    def done(i):
+        t, w = words[i]
+        nxt = words[i + 1][0] if i + 1 < len(words) else t + 2
+        return w.rstrip('"\u201d)').endswith((".", "?", "!")) or nxt - t >= 0.9
+    def cut_after(i):
+        t = words[i][0]
+        nxt = words[i + 1][0] if i + 1 < len(words) else t + 2
+        return min(nxt - 0.05, t + 1.2)
+    before = [i for i in idx if start + 20 <= words[i][0] <= end - 1.0 and done(i)]
+    if before:
+        return cut_after(before[-1])
+    after = [i for i in idx if end - 1.0 < words[i][0] <= start + MAX_CLIP and done(i)]
+    return cut_after(after[0]) if after else end
 
 
 def choose(title, duration, words, who):
@@ -212,6 +235,8 @@ def choose(title, duration, words, who):
         start = max(float(skip), min(start, duration - MIN_CLIP))
         if not start + 20 <= end <= start + MAX_CLIP:
             end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
+        end = snap_end(words, start, min(end, duration))
+        log("  ends at %.1f (end of a sentence)" % end)
         pick.update(start=start, end=min(end, duration))
         return pick
     return None
@@ -239,8 +264,8 @@ def write_ass(words, start, end, path):
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
              "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
              "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-             "Style: Default,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,"
-             "0,0,0,0,100,100,0,0,1,2.8,0,2,70,70,50,1", "",
+             "Style: Default,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H4D000000,&H4D000000,"
+             "0,0,0,0,100,100,0,0,3,9,0,2,70,70,40,1", "",
              "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     for i, c in enumerate(cues):
         a = c[0][0]
@@ -285,7 +310,7 @@ def cut(ydl_opts, url, start, end, folder, words):
 
 # ---------- one video ----------
 
-def clip(url, who="the speaker"):
+def clip(url, who="the speaker", only_news=False):
     import yt_dlp
     from .notify import telegram_video
     base = {"quiet": True, "no_warnings": True, "noplaylist": True, "noprogress": True}
@@ -308,6 +333,9 @@ def clip(url, who="the speaker"):
         if not pick:
             log("  the model gave no usable pick")
             return False
+        if only_news and pick.get("news") is False:
+            log("  no news in this video, not sent: %s" % pick.get("why_zh", ""))
+            return True   # handled: do not try again
     log("  clip %d-%ds: %s" % (pick["start"], pick["end"], pick.get("quote", "")[:100]))
     with tempfile.TemporaryDirectory() as d:
         path = cut(base, url, pick["start"], pick["end"], d, words)
@@ -341,7 +369,7 @@ def check():
         log("new:", it["name"], "|", it["detail"])
         who = it["title"].split("·")[-1].strip()
         try:
-            ok = clip(it["url"], who)
+            ok = clip(it["url"], who, only_news=True)
         except Exception as e:
             log("  failed:", str(e)[:300])
             if "not a bot" in str(e):
