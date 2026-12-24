@@ -258,6 +258,12 @@ def scan_url(url, feats=None):
 ORG = {"antigravity": "Google", "antigravity-ide": "Google", "antigravity-cli": "Google", "windsurf-next": "Windsurf", "chatgpt-mac": "OpenAI", "cursor": "Cursor", "windsurf": "Windsurf"}
 
 
+# Apps whose new features always go out, whatever the judge says. Gemini has already
+# picked them from the code; for the smaller apps the judge has the last word.
+MAJOR = {"cursor", "windsurf", "antigravity", "antigravity-ide", "antigravity-cli", "chatgpt-mac",
+         "anthropic.claude-code", "openai.chatgpt", "GitHub.copilot-chat", "Google.geminicodeassist"}
+
+
 def _feature_items(cur, key, label, old_ver, ver, url, feats, rules_changed=False):
     """Compare this version's feature strings with the last version's and add alert items."""
     if not feats:
@@ -290,6 +296,7 @@ def _report(cur, job):
         cur["_feat:%s:%s:%d" % (key, ver, n)] = {
             "id": "feat:%s:%s:%d" % (key, ver, n), "name": name, "detail": detail, "url": job["url"],
             "group": key, "org": ORG.get(key, key + " " + label), "always": True,
+            "must_send": key in MAJOR or detail == features.RAW,
             "title": "New %s features" % label,
             "subline": "Version: %s → %s" % (job["old"].split("-")[0], ver.split("-")[0])}
 

@@ -12,6 +12,7 @@ strings are sent as they are.
 import json
 import os
 import re
+import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -104,6 +105,8 @@ def rank(strings):
     return sorted(strings, key=lambda s: (-_score(s), s))
 
 
+RAW = "new in this version's code"  # detail of a string no AI model has explained
+
 _PROMPT = """You read a diff of strings from the bundled code of {app}, version {old} -> {new}.
 These quoted strings are new in this version: setting keys, component names, command IDs, flags,
 interface text, and Go type names (model.BotsModel).
@@ -172,6 +175,11 @@ def summarize(app, old, new, strings):
 def bullets(app, old, new, strings, last_try=False):
     """Items for the alert card: (name, detail). None: no AI model answered, ask again later."""
     s = summarize(app, old, new, strings)
+    for wait in (20, 60) + ((120, 180) if last_try else ()):
+        if s is not None or not os.environ.get("GEMINI_API_KEY"):
+            break
+        time.sleep(wait)  # all models busy: usually over in a minute or two
+        s = summarize(app, old, new, strings)
     if s is not None:
         if not s:
             print("  nothing user-facing, top strings:", ", ".join(rank(strings)[:12]))
@@ -179,4 +187,4 @@ def bullets(app, old, new, strings, last_try=False):
     if os.environ.get("GEMINI_API_KEY") and not last_try:
         return None
     top = [x for x in rank(strings) if _score(x) >= 6][:8]
-    return [(x, "new in this version's code") for x in top]
+    return [(x, RAW) for x in top]

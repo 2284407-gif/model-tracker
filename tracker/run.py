@@ -121,6 +121,8 @@ def deliver(alert, dry, n=[0]):
                 verdict = "look"  # first weights of a model people already talk about
             if verdict == "skip" and alert["source"] in ("LMArena", "OpenRouter API", "official API", "Google Cloud quotas"):
                 verdict = "look"  # these sources rarely carry junk: never drop them
+            if verdict == "skip" and any(i.get("must_send") for i in alert["items"]):
+                verdict = "look"
             if verdict == "skip":
                 print("SKIPPED [%s] %s" % (alert["company"], alert["headline"]))
                 for it in alert["items"]:
