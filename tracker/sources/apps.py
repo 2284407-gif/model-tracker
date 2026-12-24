@@ -25,7 +25,7 @@ MAX_DOWNLOAD = 2 * 1024 ** 3
 TIME_BUDGET = 6 * 60
 # Raise this to re-scan every app once (to build the feature-string lists).
 FEATURES_VERSION = 3
-RETRIES = 100  # runs to wait for an AI model (about 10 hours) before sending raw names
+RETRIES = 8  # runs to wait for an AI model (about an hour) before sending raw names
 MARKETPLACE = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery"
 
 
