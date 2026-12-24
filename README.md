@@ -130,5 +130,5 @@ Vertex AI 各多少条，标准输入输出、缓存、Batch & Flex、Priority �
 ## 采访视频
 
 盯 48 个 YouTube 频道，标题里出现名单上的人（奥特曼、Dario、黄仁勋、马斯克、扎克伯格、哈萨比斯、皮查伊、纳德拉、Suleyman、
-Ilya、Karpathy、Brockman），播放满 1 万、发布 5 天以内就推链接。名单、频道和门槛在 `tracker/config.py` 的 `INTERVIEW_` 几项里。
+Ilya、Karpathy、Brockman），播放满 1 万、发布 5 天以内就推链接。谷歌的 Release Notes 节目每期一出就推，不看人名和播放量（`INTERVIEW_SHOWS`）。名单、频道和门槛在 `tracker/config.py` 的 `INTERVIEW_` 几项里。
 YouTube 不让 GitHub 的服务器下载，剪好的片段由电脑上的剪辑器发（`install-clipper.cmd`，改了名单要双击 `update-clipper.cmd`）。

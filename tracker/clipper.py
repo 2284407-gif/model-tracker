@@ -444,7 +444,7 @@ def check():
             seen[key] = "baseline"   # someone just added to the list: start with the last 3 days
             continue
         log("new:", it["name"], "|", it["detail"])
-        who = it["title"].split("·")[-1].strip()
+        who = it.get("who") or it["title"].split("·")[-1].strip()
         try:
             ok = clip(it["url"], who, only_news=True)
         except Exception as e:

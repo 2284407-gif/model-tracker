@@ -238,6 +238,11 @@ INTERVIEW_PEOPLE = [
 ]
 INTERVIEW_MIN_VIEWS = 10000
 INTERVIEW_MAX_AGE_DAYS = 4
+# Whole shows: every new episode counts, whoever is on it and from the first view.
+# (name, YouTube playlist, word that gives the company, who speaks)
+INTERVIEW_SHOWS = [
+    ("Release Notes", "PLOU2XLYxmsIIJoHc47Lg92gfgzZPyfW7Y", "google", "the guests from Google"),
+]
 INTERVIEW_CHANNELS = [
     ("60 Minutes", "UCsN32BtMd0IoByjJRNF12cw"),
     ("CBS Mornings", "UC-SJ6nODDmufqBzPBwCvYvQ"),

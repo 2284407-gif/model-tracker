@@ -32,15 +32,17 @@ def _age(published, now):
     return "%d hours ago" % max(1, h) if h < 48 else "%d days ago" % (h // 24)
 
 
+def _get(query):
+    return re.findall(r"<entry>.*?</entry>", http_get(
+        FEED + query, {"User-Agent": BROWSER_UA}, timeout=20, retries=2).decode("utf-8", "replace"),
+        flags=re.S)
+
+
 def _entries(channel):
     """The <entry> blocks of a channel's two feeds. Raises if the main one cannot be read."""
-    def get(query):
-        return re.findall(r"<entry>.*?</entry>", http_get(
-            FEED + query, {"User-Agent": BROWSER_UA}, timeout=20, retries=2).decode("utf-8", "replace"),
-            flags=re.S)
-    out = get("channel_id=" + channel)
+    out = _get("channel_id=" + channel)
     try:
-        out += get("playlist_id=UULF" + channel[2:])
+        out += _get("playlist_id=UULF" + channel[2:])
     except Exception:
         pass  # a channel without long videos has no such list
     return out
@@ -87,6 +89,27 @@ def collect(prev):
                 "detail": "%s views · %s · %s" % (_views(views), label, _age(published, now)),
                 "title": "Interview taking off · %s" % person,
                 "published": published.isoformat(),
+            }
+    for show, playlist, org, who in config.INTERVIEW_SHOWS:
+        try:
+            blocks = _get("playlist_id=" + playlist)
+        except Exception as e:
+            errors.append("%s: %s" % (show, str(e)[:60]))
+            continue
+        for block in blocks:
+            vid, m = _text(block, "yt:videoId"), re.search(r'views="(\d+)"', block)
+            try:
+                published = datetime.fromisoformat(_text(block, "published").replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if not vid or (now - published).days > config.INTERVIEW_MAX_AGE_DAYS:
+                continue
+            cur["yt:" + vid] = {
+                "id": "interview " + org, "org": org, "group": "interviews", "always": True,
+                "name": _text(block, "title"), "url": "https://www.youtube.com/watch?v=" + vid,
+                "detail": "%s views · %s · %s" % (_views(int(m.group(1)) if m else 0), show,
+                                                  _age(published, now)),
+                "title": "Interview · %s" % show, "who": who, "published": published.isoformat(),
             }
     if errors:
         print("  interviews warnings:", "; ".join(errors))
