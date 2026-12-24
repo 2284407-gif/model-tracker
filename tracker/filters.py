@@ -87,7 +87,9 @@ def cores_of(source, it):
 
 
 def _novel(cores, seen):
-    fresh = [c for c in cores if c not in seen]
+    # hosts spell the same model gpt-6-luna-decision and gpt-6-luna-decisions
+    fresh = [c for c in cores if c not in seen and c + "s" not in seen
+             and not (re.search(r"[a-z]{4,}s$", c) and c[:-1] in seen)]
     seen |= set(cores)
     return bool(fresh)
 
