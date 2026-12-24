@@ -38,7 +38,9 @@ def _multipart(fields, files):
 
 
 def _caption(alert, private=True):
-    lines = ["<b>%s</b>" % html.escape(alert["headline"])]
+    """English for groups, Chinese (alert["zh"], see chinese.py) for the owner."""
+    zh = (alert.get("zh") or {}) if private else {}
+    lines = ["<b>%s</b>" % html.escape(zh.get("title") or alert["headline"])]
     if alert.get("verdict"):
         if private:
             lines.insert(0, html.escape(alert["verdict"]))
@@ -46,14 +48,17 @@ def _caption(alert, private=True):
             lines[0] = html.escape(alert["verdict"].split(" ")[0]) + " " + lines[0]
     if alert.get("subline"):
         lines.append(html.escape(alert["subline"]))
-    foot = "<i>%s · %s</i>" % (html.escape(alert["discovered"]), html.escape(alert["source"]))
+    foot = ("<i>发现时间 %s · 来源 %s</i>" if private else "<i>%s · %s</i>") % (html.escape(alert["discovered"]), html.escape(alert["source"]))
     more, size = alert.get("more") or 0, sum(map(len, lines)) + len(foot) + 40
     for n, it in enumerate(alert["items"]):
         name = html.escape(it["name"])
         if it.get("url"):
             name = '<a href="%s">%s</a>' % (html.escape(it["url"], quote=True), name)
-        line = "• " + name + (("\n   <code>%s</code>" % html.escape(it["detail"]))
-                              if it.get("detail") else "")
+        if zh.get("items"):
+            line = "• " + name + "\n   " + html.escape(zh["items"][n])
+        else:
+            line = "• " + name + (("\n   <code>%s</code>" % html.escape(it["detail"]))
+                                  if it.get("detail") else "")
         # Telegram counts the text without tags and refuses a cut-off tag: drop whole items
         seen = len(html.unescape(re.sub(r"<[^>]+>", "", line))) + 1
         if size + seen > 1000:
@@ -62,7 +67,7 @@ def _caption(alert, private=True):
         size += seen
         lines.append(line)
     if more:
-        lines.append("+ %d more" % more)
+        lines.append(("还有 %d 条" if private else "+ %d more") % more)
     lines.append(foot)
     return "\n".join(lines)
 

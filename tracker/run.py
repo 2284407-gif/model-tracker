@@ -138,6 +138,9 @@ def deliver(alert, dry, n=[0]):
             with open(os.path.join(OUT, "alert-%02d.png" % n[0]), "wb") as f:
                 f.write(png)
         return
+    if alert.get("company") != "Tracker":
+        from .chinese import translate
+        alert["zh"] = translate(alert)
     notify.send(alert, png)
     if alert["source"] == SOURCE_LABEL["interviews"]:
         from .video import send as send_video
