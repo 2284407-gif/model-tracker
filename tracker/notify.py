@@ -134,6 +134,10 @@ def telegram(alert, png):
         body = json.dumps({"chat_id": cid, "text": "\n".join([html.unescape(text)] + urls)}).encode()
         _post(base + "sendMessage", body, "application/json")
 
+    if alert.get("group_only"):
+        ok = _to_groups(send_one)
+        print("  group only:", "sent" if ok else "NOT sent")
+        return ok
     try:
         _retry(lambda: send_one(chat, private=True))
     except Exception as e:
@@ -164,7 +168,7 @@ def telegram_video(path, caption):
 
 def discord(alert, png):
     hook = os.environ.get("DISCORD_WEBHOOK_URL")
-    if not hook or alert.get("private"):
+    if not hook or alert.get("private") or alert.get("group_only"):
         return False
     desc = "\n".join(
         "• **%s**%s" % (("[%s](%s)" % (it["name"], it["url"])) if it.get("url") else it["name"],

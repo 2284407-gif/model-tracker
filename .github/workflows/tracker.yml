@@ -12,7 +12,7 @@ on:
         options: [run, test, probe, video, replay]
         default: run
       url:
-        description: "video: the YouTube link. replay: app:word, e.g. antigravity-cli:bot"
+        description: "video: the YouTube link. replay: app:word, e.g. antigravity-cli:bot (group/app:word for the group)"
         required: false
 
 permissions:

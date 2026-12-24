@@ -165,9 +165,11 @@ def main(argv=None):
     if a.replay:
         # "antigravity-cli:bots?" = pretend the last version had nothing matching bots?
         from .sources import apps
-        key, _, hidden = a.replay.partition(":")
+        # "group/antigravity-cli:bots?" = send it to the groups only
+        to_group = a.replay.startswith("group/")
+        key, _, hidden = a.replay.removeprefix("group/").partition(":")
         for alert in build_alerts("apps", apps.replay(key, hidden)):
-            alert["private"] = True
+            alert["group_only" if to_group else "private"] = True
             deliver(alert, a.dry)
         return 0
     if a.test:
