@@ -7,6 +7,7 @@ go to the private chat.
 import html
 import json
 import os
+import re
 import uuid
 import urllib.error
 import urllib.request
@@ -45,17 +46,25 @@ def _caption(alert, private=True):
             lines[0] = html.escape(alert["verdict"].split(" ")[0]) + " " + lines[0]
     if alert.get("subline"):
         lines.append(html.escape(alert["subline"]))
-    for it in alert["items"]:
+    foot = "<i>%s · %s</i>" % (html.escape(alert["discovered"]), html.escape(alert["source"]))
+    more, size = alert.get("more") or 0, sum(map(len, lines)) + len(foot) + 40
+    for n, it in enumerate(alert["items"]):
         name = html.escape(it["name"])
         if it.get("url"):
             name = '<a href="%s">%s</a>' % (html.escape(it["url"], quote=True), name)
-        lines.append("• " + name + (("\n   <code>%s</code>" % html.escape(it["detail"]))
-                                    if it.get("detail") else ""))
-    if alert.get("more"):
-        lines.append("+ %d more" % alert["more"])
-    lines.append("<i>%s · %s</i>" % (html.escape(alert["discovered"]), html.escape(alert["source"])))
-    text = "\n".join(lines)
-    return text if len(text) <= 1000 else text[:990] + "…"
+        line = "• " + name + (("\n   <code>%s</code>" % html.escape(it["detail"]))
+                              if it.get("detail") else "")
+        # Telegram counts the text without tags and refuses a cut-off tag: drop whole items
+        seen = len(html.unescape(re.sub(r"<[^>]+>", "", line))) + 1
+        if size + seen > 1000:
+            more += len(alert["items"]) - n
+            break
+        size += seen
+        lines.append(line)
+    if more:
+        lines.append("+ %d more" % more)
+    lines.append(foot)
+    return "\n".join(lines)
 
 
 def _to_groups(send_one):

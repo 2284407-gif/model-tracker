@@ -24,7 +24,7 @@ MAX_DOWNLOAD = 2 * 1024 ** 3
 # Downloads stop for this run after this many seconds; the rest wait for the next run.
 TIME_BUDGET = 6 * 60
 # Raise this to re-scan every app once (to build the feature-string lists).
-FEATURES_VERSION = 2
+FEATURES_VERSION = 3
 MARKETPLACE = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery"
 
 
@@ -76,6 +76,20 @@ def _antigravity_ide():
     return "Antigravity IDE", ver, url
 
 
+def _antigravity_cli():
+    """The terminal version (agy). It gets some features the desktop app does not have."""
+    try:
+        url = json.loads(_page("https://antigravity-cli-auto-updater-974169037036.us-central1.run.app"
+                               "/manifests/linux_amd64.json"))["url"]
+        return "Antigravity CLI", re.search(r"/antigravity-cli/([^/]+)/", url).group(1), url
+    except Exception:  # Homebrew's copy of the version, a little behind
+        body = _page("https://raw.githubusercontent.com/Homebrew/homebrew-cask/HEAD/Casks/a/antigravity-cli.rb")
+        ver = re.search(r'version "([\d.]+),(\d+)"', body)
+        ver = "%s-%s" % ver.groups()
+        return "Antigravity CLI", ver, ("https://storage.googleapis.com/antigravity-public/antigravity-cli/"
+                                        "%s/linux-x64/cli_linux_x64.tar.gz" % ver)
+
+
 def _kiro():
     body = _page("https://kiro.dev/downloads/")
     links = re.findall(r'https://prod\.download\.desktop\.kiro\.dev/[^"\'\s<>]+linux[^"\'\s<>]+\.(?:tar\.gz|deb)',
@@ -95,6 +109,7 @@ def _chatgpt_mac():
 
 RESOLVERS = {"cursor": _cursor, "windsurf": _windsurf, "windsurf-next": _windsurf_next,
              "antigravity": _antigravity, "antigravity-ide": _antigravity_ide,
+             "antigravity-cli": _antigravity_cli,
              "kiro": _kiro, "chatgpt-mac": _chatgpt_mac}
 
 
@@ -147,13 +162,13 @@ def _download(url, path):
 
 class _Tee:
     """Passes reads through and collects feature strings from them on the way."""
-    def __init__(self, f, feats):
-        self.f, self.feats, self.tail = f, feats, b""
+    def __init__(self, f, feats, extract):
+        self.f, self.feats, self.extract, self.tail = f, feats, extract, b""
 
     def read(self, n=-1):
         data = self.f.read(n)
         if data:
-            features.extract(self.tail + data, self.feats)
+            self.extract(self.tail + data, self.feats)
             self.tail = data[-200:]
         return data
 
@@ -165,8 +180,8 @@ def _scan_stream(name, size, fileobj, found):
     is_text = name.lower().endswith(TEXT_EXT)
     if not is_text and size < 1_000_000:
         return  # icons, small assets
-    if is_text and _FEATS is not None:
-        fileobj = _Tee(fileobj, _FEATS)
+    if _FEATS is not None:
+        fileobj = _Tee(fileobj, _FEATS, features.extract if is_text else features.extract_binary)
     scan_stream(fileobj, "text" if is_text else "binary", found, CHUNK)
 
 
@@ -239,10 +254,10 @@ def scan_url(url, feats=None):
 
 # ---------- source ----------
 
-ORG = {"antigravity": "Google", "antigravity-ide": "Google", "windsurf-next": "Windsurf", "chatgpt-mac": "OpenAI", "cursor": "Cursor", "windsurf": "Windsurf"}
+ORG = {"antigravity": "Google", "antigravity-ide": "Google", "antigravity-cli": "Google", "windsurf-next": "Windsurf", "chatgpt-mac": "OpenAI", "cursor": "Cursor", "windsurf": "Windsurf"}
 
 
-def _feature_items(cur, key, label, old_ver, ver, url, feats):
+def _feature_items(cur, key, label, old_ver, ver, url, feats, rules_changed=False):
     """Compare this version's feature strings with the last version's and add alert items."""
     if not feats:
         return  # nothing readable (e.g. a compressed binary): keep the last list
@@ -251,6 +266,8 @@ def _feature_items(cur, key, label, old_ver, ver, url, feats):
     if not before or not old_ver or old_ver == ver:
         return  # first scan of this app, or a re-scan: baseline only
     added = feats - before
+    if rules_changed:  # the last list was made without sentences and Go field names
+        added = {s for s in added if features.in_old_rules(s)}
     print("  %s: %d new feature strings" % (label, len(added)))
     if not added:
         return
@@ -305,7 +322,8 @@ def collect(prev):
         print("  scanned %s %s: %d model IDs, %d feature strings in %ds"
               % (label, ver, len(ids), len(feats), time.time() - t0))
         cur[vkey] = {"id": ver, "fv": FEATURES_VERSION, "silent": True, "group": key}
-        _feature_items(cur, key, label, old.get("id"), ver, url, feats)
+        _feature_items(cur, key, label, old.get("id"), ver, url, feats,
+                       rules_changed=old.get("fv") != FEATURES_VERSION)
         for mid in ids:
             cur["%s:%s" % (key, mid)] = {
                 "id": mid,

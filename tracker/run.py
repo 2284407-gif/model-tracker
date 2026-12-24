@@ -121,6 +121,12 @@ def deliver(alert, dry, n=[0]):
                 verdict = "look"  # first weights of a model people already talk about
             if verdict == "skip" and alert["source"] in ("LMArena", "OpenRouter API", "official API", "Google Cloud quotas"):
                 verdict = "look"  # these sources rarely carry junk: never drop them
+            if verdict == "skip" and alert["headline"].endswith(" features"):
+                verdict = "look"  # the owner wants to see every new app feature
+            if verdict == "skip" and alert["headline"].startswith("New text in"):
+                keep = [i for i in alert["items"] if not filters.ERROR_TEXT.search(i["name"])]
+                if keep:  # interface text is a feature too; error messages are not
+                    alert["items"], verdict = keep, "look"
             if verdict == "skip":
                 print("SKIPPED [%s] %s" % (alert["company"], alert["headline"]))
                 for it in alert["items"]:

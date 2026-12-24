@@ -20,6 +20,16 @@ STORE = os.path.join(ROOT, "state", "features")
 _DOTTED = re.compile(rb"""["'`]([a-z][A-Za-z0-9_]{1,30}(?:\.[a-z][A-Za-z0-9_]{1,40}){1,5})["'`]""")
 _KEBAB = re.compile(rb"""["'`]([a-z]{2,15}(?:-[a-z]{2,15}){2,7})["'`]""")
 _SNAKE = re.compile(rb"""["'`]([a-z]{2,15}(?:_[a-z0-9]{2,15}){2,7})["'`]""")
+# interface text and tool descriptions: 3 to 12 words, starting with a capital letter
+_SENTENCE = re.compile(rb"""["'`]([A-Z][a-z'\xe2\x80\x99]+(?: [A-Za-z][A-Za-z'-]*){2,11}[.!?]?)["'`]""")
+_NOT_SENTENCE = re.compile(
+    r"(?i)\b(failed|cannot|can't|could not|couldn't|unable|invalid|unexpected|unknown|missing|must|"
+    r"expected|error|undefined|deprecated|unsupported|not supported|copyright|license|"
+    r"lorem|javascript|webpack|css)\b")
+# field names in a compiled Go program (`json:"singleUserBotDm"`)
+_GO_JSON = re.compile(rb'json:"([a-z][A-Za-z0-9_]{7,60})')
+# types in Google's Go programs (Antigravity): jetski/cli/model/model.(*BotsModel).Open
+_GO_TYPE = re.compile(rb"google3/third_party/jetski/(?:[a-z0-9_]+/)*([a-z0-9_]+)\.(?:\(\*)?([A-Za-z][A-Za-z0-9_]{4,60})")
 # file names, domains, module paths and other strings that are not features
 _NOT_FEATURE = re.compile(
     r"\.(js|mjs|cjs|ts|tsx|json|css|scss|html|md|png|svg|jpg|gif|woff2?|ttf|wasm|node|map|txt|"
@@ -39,6 +49,24 @@ def extract(data, out):
             s = m.group(1).decode("ascii", "ignore")
             if 8 <= len(s) <= 90 and not _NOT_FEATURE.search(s):
                 out.add(s)
+    for m in _SENTENCE.finditer(data):
+        s = m.group(1).decode("utf-8", "ignore")
+        if 12 <= len(s) <= 90 and not _NOT_SENTENCE.search(s):
+            out.add(s)
+
+
+def in_old_rules(s):
+    """True if FEATURES_VERSION 2 already collected this kind of string."""
+    return any(rx.fullmatch(b'"' + s.encode() + b'"') for rx in (_DOTTED, _KEBAB, _SNAKE))
+
+
+def extract_binary(data, out):
+    """Same for a chunk of a compiled program: Go field names and Go type names are readable."""
+    for m in _GO_JSON.finditer(data):
+        out.add(m.group(1).decode("ascii"))
+    for m in _GO_TYPE.finditer(data):
+        if not m.group(1).endswith(b"_go_proto"):
+            out.add("%s.%s" % (m.group(1).decode("ascii"), m.group(2).decode("ascii")))
 
 
 def load(key):
@@ -63,6 +91,11 @@ def _score(s):
         sc += 5
     if "." in s:
         sc += 3
+    if " " in s:
+        sc += 3
+    sc += 2 * bool(re.search(r"(?<![a-z])bots?(?![a-z])|Bots?(?![a-z])|[Tt]eam|[Vv]oice|[Mm]emory|[Ss]warm", s))
+    if s.startswith(("commands.", "model.")):  # Go: a command or a screen, not plumbing
+        sc += 3
     sc += min(s.count("-") + s.count("_") + s.count("."), 4)
     return sc
 
@@ -72,7 +105,8 @@ def rank(strings):
 
 
 _PROMPT = """You read a diff of strings from the bundled code of {app}, version {old} -> {new}.
-These quoted strings are new in this version: setting keys, component names, command IDs, flags.
+These quoted strings are new in this version: setting keys, component names, command IDs, flags,
+interface text, and Go type names (model.BotsModel).
 Most are noise (library internals, CSS, telemetry plumbing). Pick at most 6 that point to a
 user-facing feature or a model, and group strings that belong to one feature.
 
@@ -130,7 +164,8 @@ def summarize(app, old, new, strings):
 def bullets(app, old, new, strings):
     """Items for the alert card: (name, detail)."""
     s = summarize(app, old, new, strings)
-    if s is not None:
+    if s:
         return [(f, "%s · %s" % (k, w)) for f, k, w in s]
-    top = [x for x in rank(strings) if _score(x) >= 6][:8]
+    # no summary, or Gemini found nothing worth naming: still show the strings themselves
+    top = [x for x in rank(strings) if _score(x) >= 6][:8] or rank(strings)[:5]
     return [(x, "new in this version's code") for x in top]
