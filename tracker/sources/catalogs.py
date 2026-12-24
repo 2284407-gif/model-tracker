@@ -13,8 +13,26 @@ _VENDOR = re.compile(r"^(?:[a-z]{2,6}(?:-[a-z]+)?\.)?(?:anthropic|meta|amazon|mi
                      r"moonshotai|twelvelabs|stability)\.(?=[a-z])")
 
 
+def _fal_model(full):
+    """fal.ai names end in what the endpoint does, not in the model:
+    'fal_ai/minimax/h3-max/text-to-video/loop' -> 'h3-max', 'fal_ai/meshy/v7.1/retexture' -> 'meshy-v7.1'."""
+    segs = [s for s in full.lower().split("/")[1:]
+            if s != "fal-ai" and "-to-" not in s and not re.fullmatch(r"\d+-x-\d+|low|medium|high|auto", s)]
+    at = next((i for i, s in enumerate(segs) if re.search(r"\d", s)), None)
+    if at is None:
+        return "-".join(segs[:3]) or full.lower()
+    end = at + 1
+    while end < len(segs) and re.search(r"\d", segs[end]):
+        end += 1
+    if re.fullmatch(r"v?\d[\d.]*", segs[at]) and at:
+        at -= 1  # a bare version number needs the name before it
+    return "-".join(segs[at:end])
+
+
 def bare_id(full):
     """'bedrock/us.anthropic.claude-x-v1:0' -> 'claude-x-v1'."""
+    if full.startswith("fal_ai/"):
+        return _fal_model(full)
     s = full.lower().rsplit("/", 1)[-1]
     s, vendor = _VENDOR.subn("", s)
     if vendor:
@@ -40,6 +58,8 @@ def _entries(kind, data):
 
 def collect(prev):
     cur, errors = {}, []
+    fal_known = {_fal_model(v["name"]) for v in (prev or {}).values()
+                 if v.get("name", "").startswith("fal_ai/")}
     for label, url, kind, curated in config.CATALOGS:
         try:
             data = json.loads(http_get(url, {"User-Agent": BROWSER_UA}, timeout=60, retries=2))
@@ -61,6 +81,8 @@ def collect(prev):
                 "group": label,
                 "title": "New model on %s" % label,
             }
+            if full.startswith("fal_ai/") and mid in fal_known and "%s:%s" % (label, full) not in prev:
+                cur["%s:%s" % (label, full)]["silent"] = True  # one more endpoint of a known model
     if errors:
         print("  catalog warnings:", "; ".join(errors))
     if not cur:

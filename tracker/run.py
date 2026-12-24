@@ -76,6 +76,8 @@ def build_alerts(source, new_items):
     groups = {}
     for it in new_items:
         company, color = company_of(it["id"] + " " + it.get("org", "") + " " + it.get("group", ""))
+        if company == "Other":  # the id can be cut short: fal_ai/minimax/h3-max
+            company, color = company_of(it["name"])
         groups.setdefault((it["title"], company, color), []).append(it)
     alerts = []
     for (title, company, color), items in sorted(groups.items()):
