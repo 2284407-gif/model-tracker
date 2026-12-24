@@ -220,14 +220,24 @@ NEWS = [
 ]
 
 
-# ---------- interviews: Altman / Amodei videos taking off on YouTube ----------
+# ---------- interviews: videos with AI leaders taking off on YouTube ----------
+# (name on the card, word that gives the company, pattern in the title)
 INTERVIEW_PEOPLE = [
-    ("openai", r"\baltman\b|\bopenai(?:'s)? ceo\b"),
-    ("anthropic", r"\bdario\b|(?<!daniela )\bamodei\b|\banthropic(?:'s)? ceo\b"),
-    ("nvidia", r"\bjensen\b|\bnvidia(?:'s)? ceo\b"),
+    ("Sam Altman", "openai", r"\baltman\b|\bopenai(?:'s)? ceo\b"),
+    ("Greg Brockman", "openai", r"\bbrockman\b"),
+    ("Dario Amodei", "anthropic", r"\bdario\b|(?<!daniela )\bamodei\b|\banthropic(?:'s)? ceo\b"),
+    ("Jensen Huang", "nvidia", r"\bjensen\b|\bnvidia(?:'s)? ceo\b"),
+    ("Elon Musk", "xai", r"\belon\b|\bmusk\b"),
+    ("Mark Zuckerberg", "facebook", r"\bzuckerberg\b|\bzuck\b|\bmeta(?:'s)? ceo\b"),
+    ("Demis Hassabis", "google", r"\bhassabis\b|\bdemis\b|\bdeepmind(?:'s)? ceo\b"),
+    ("Sundar Pichai", "google", r"\bpichai\b|\bsundar\b|\bgoogle(?:'s)? ceo\b"),
+    ("Satya Nadella", "microsoft", r"\bnadella\b|\bsatya\b|\bmicrosoft(?:'s)? ceo\b"),
+    ("Mustafa Suleyman", "microsoft", r"\bsuleyman\b"),
+    ("Ilya Sutskever", "sutskever", r"\bsutskever\b|\bilya\b"),
+    ("Andrej Karpathy", "karpathy", r"\bkarpathy\b"),
 ]
-INTERVIEW_MIN_VIEWS = 50000
-INTERVIEW_MAX_AGE_DAYS = 10
+INTERVIEW_MIN_VIEWS = 10000
+INTERVIEW_MAX_AGE_DAYS = 4
 INTERVIEW_CHANNELS = [
     ("60 Minutes", "UCsN32BtMd0IoByjJRNF12cw"),
     ("CBS Mornings", "UC-SJ6nODDmufqBzPBwCvYvQ"),
@@ -252,4 +262,29 @@ INTERVIEW_CHANNELS = [
     ("Hard Fork", "UCZcR2SVWaGWNlMqPxvQS3vw"),
     ("No Priors", "UCSI7h9hydQ40K5MJHnCrQvw"),
     ("Lenny's Podcast", "UC6t1O76G0jYXOAoYCm153dA"),
+    ("Bloomberg Television", "UCIALMKvObZNtJ6AmdCLP7Lg"),
+    ("Bloomberg Originals", "UCUMZ7gohGI9HcU9VNsr2FJQ"),
+    ("Bloomberg Podcasts", "UChF5O40UBqAc82I7-i5ig6A"),
+    ("Google DeepMind", "UCP7jMXSY2xbc3KCAE0MHQ-A"),
+    ("Sequoia Capital", "UCWrF0oN6unbXrWsTN7RctTw"),
+    ("20VC", "UCf0PBRjhf0rF8fWBIxTuoWA"),
+    ("Acquired", "UCyFqFYfTW2VoIQKylJ04Rtw"),
+    ("Joe Rogan", "UCzQUP1qoWDoEbmsQxvdjxgQ"),
+    ("Nikhil Kamath", "UCnC8SAZzQiBGYVSKZ_S3y4Q"),
+    ("The Verge", "UCddiUEpeqJcYeBxX1IVBKvQ"),
+    ("Peter Diamandis", "UCvxm0qTrGN_1LMYgUaftWyQ"),
+    ("TBPN", "UC-DRzaGnL_vtBUpCFH5M0tg"),
+    ("Norges Bank", "UCRhQsN8AVIfZuBNeRV1A37w"),
+    ("World Economic Forum", "UCw-kH-Od73XDAt7qtH9uBYA"),
+    ("Latent Space", "UCxBcwypKK-W3GHd_RZ9FZrQ"),
+    ("The Economist", "UC0p5jTq6Xx_DosDFxVXnWaQ"),
+    ("Machine Learning Street Talk", "UCMLtBahI5DMrt0NPvDSoIRQ"),
+    ("Unsupervised Learning", "UCnCikd0s4i9KoDtaHPlK-JA"),
+    ("Bg2 Pod", "UC-yRDvpR99LUc5l7i7jLzew"),
+    ("NVIDIA", "UCHuiy8bXnmK5nisYHUd1J5g"),
+    ("Microsoft", "UCFtEEv80fQVKkD4h1PF-Xqw"),
+    ("WIRED", "UCftwRNsjfRo08xYE31tkiyw"),
+    ("The New York Times", "UCqnbDFdCpuN8CMEg0VuEBqA"),
+    ("Andrew Huberman", "UC2D2CMWXMOVWx7giW1n3LIg"),
+    ("Tucker Carlson", "UCGttrUON87gWfU6dMWm1fcA"),
 ]

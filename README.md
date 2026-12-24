@@ -126,3 +126,9 @@ Vertex AI 各多少条，标准输入输出、缓存、Batch & Flex、Priority �
 新模型常常先在谷歌云的额度清单里出现（每个模型的调用上限），然后才上价格表、才发布。机器人每轮用只读服务账号读 Vertex AI 和 Gemini API 两份清单，出现没见过的模型名就发卡，乱码名和测试条目会过滤掉。第一次运行只记下现有名字，不发卡。
 
 需要 GitHub Secret `GCP_QUOTA_SA_JSON`：谷歌云服务账号的 JSON 钥匙，这个账号只给 `Cloud Quotas Viewer` 角色。
+
+## 采访视频
+
+盯 48 个 YouTube 频道，标题里出现名单上的人（奥特曼、Dario、黄仁勋、马斯克、扎克伯格、哈萨比斯、皮查伊、纳德拉、Suleyman、
+Ilya、Karpathy、Brockman），播放满 1 万、发布 5 天以内就推链接。名单、频道和门槛在 `tracker/config.py` 的 `INTERVIEW_` 几项里。
+YouTube 不让 GitHub 的服务器下载，剪好的片段由电脑上的剪辑器发（`install-clipper.cmd`，改了名单要双击 `update-clipper.cmd`）。

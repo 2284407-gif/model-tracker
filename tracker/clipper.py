@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "clipper.json")
@@ -433,10 +434,14 @@ def check():
     cur = interviews.collect({})
     known = set(seen.get("_people") or ["anthropic", "openai"])
     for key, it in cur.items():
-        if not key.startswith("yt:") or key in seen:
+        # a failed one (Gemini busy or out of quota, no network) is tried again, 12 times in all
+        failed = re.fullmatch(r"failed ?(\d*)", seen.get(key, ""))
+        tries = int(failed.group(1) or 1) if failed else 0
+        if not key.startswith("yt:") or (key in seen and not failed) or tries >= 12:
             continue
-        if first or not set(it.get("org", "").split()) <= known:
-            seen[key] = "baseline"   # someone just added to the list: start from now
+        old = (datetime.now(timezone.utc) - datetime.fromisoformat(it["published"])).days >= 3
+        if first or (not failed and old and not set(it.get("org", "").split()) <= known):
+            seen[key] = "baseline"   # someone just added to the list: start with the last 3 days
             continue
         log("new:", it["name"], "|", it["detail"])
         who = it["title"].split("·")[-1].strip()
@@ -447,9 +452,9 @@ def check():
             if "not a bot" in str(e):
                 log("  " + BOT_HINT)
             ok = False
-        seen[key] = "sent" if ok else "failed"
+        seen[key] = "sent" if ok else "failed %d" % (tries + 1)
     seen.setdefault("_since", time.strftime("%Y-%m-%d %H:%M"))  # later runs are not "first"
-    seen["_people"] = sorted(w for w, _ in config.INTERVIEW_PEOPLE)
+    seen["_people"] = sorted({o for _, o, _ in config.INTERVIEW_PEOPLE})
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     json.dump(seen, open(STATE, "w", encoding="utf-8"), indent=0)
     if first:
