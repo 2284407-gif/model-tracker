@@ -107,8 +107,11 @@ def rank(strings):
 _PROMPT = """You read a diff of strings from the bundled code of {app}, version {old} -> {new}.
 These quoted strings are new in this version: setting keys, component names, command IDs, flags,
 interface text, and Go type names (model.BotsModel).
-Most are noise (library internals, CSS, telemetry plumbing). Pick at most 6 that point to a
-user-facing feature or a model, and group strings that belong to one feature.
+Most are noise (library internals, CSS, telemetry plumbing, error handling). Pick at most 6 that
+point to something new a user can see or do, or to a model. The strongest sign is one new word that
+turns up in many strings (botsCommand, BotsModel, BotDecisionModel -> bots you can message, with
+decisions to answer). Group strings that belong to one feature, the biggest feature first. Leave
+out small settings, labels and error messages.
 
 Return JSON: a list of objects with
   "feature": a short name, 2 to 4 words, Title Case (e.g. "Voice Dictation", "Computer Use UI")
@@ -126,13 +129,13 @@ def summarize(app, old, new, strings):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
-    listed = rank(strings)[:700]
+    empty, listed = 0, rank(strings)[:700]
     body = json.dumps({
         "contents": [{"parts": [{"text": _PROMPT.format(app=app, old=old, new=new,
                                                         strings="\n".join(listed))}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
     }).encode()
-    for model in ("gemini-flash-latest", "gemini-2.5-flash"):
+    for model in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"):
         url = ("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model)
         req = urllib.request.Request(url, data=body, headers={
             "Content-Type": "application/json", "x-goog-api-key": key})
@@ -157,15 +160,23 @@ def summarize(app, old, new, strings):
             k = str(it.get("key", "")).strip()
             if k in strings and it.get("feature") and it.get("what"):
                 out.append((str(it["feature"])[:40], k, str(it["what"])[:160]))
-        return out[:6]
-    return None
+        if out:
+            return out[:6]
+        print("  %s found nothing to report in %s %s" % (model, app, new))
+        empty += 1
+        if empty == 2:
+            return []  # two models agree
+    return [] if empty else None
 
 
-def bullets(app, old, new, strings):
-    """Items for the alert card: (name, detail)."""
+def bullets(app, old, new, strings, last_try=False):
+    """Items for the alert card: (name, detail). None: no AI model answered, ask again later."""
     s = summarize(app, old, new, strings)
-    if s:
+    if s is not None:
+        if not s:
+            print("  nothing user-facing, top strings:", ", ".join(rank(strings)[:12]))
         return [(f, "%s · %s" % (k, w)) for f, k, w in s]
-    # no summary, or Gemini found nothing worth naming: still show the strings themselves
-    top = [x for x in rank(strings) if _score(x) >= 6][:8] or rank(strings)[:5]
+    if os.environ.get("GEMINI_API_KEY") and not last_try:
+        return None
+    top = [x for x in rank(strings) if _score(x) >= 6][:8]
     return [(x, "new in this version's code") for x in top]

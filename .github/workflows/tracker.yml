@@ -9,10 +9,10 @@ on:
       mode:
         description: "run = normal check, test = send one sample alert, probe = inspect sites, video = send the video at url"
         type: choice
-        options: [run, test, probe, video]
+        options: [run, test, probe, video, replay]
         default: run
       url:
-        description: "for mode video: the YouTube link"
+        description: "video: the YouTube link. replay: app:word, e.g. antigravity-cli:bot"
         required: false
 
 permissions:
@@ -74,18 +74,19 @@ jobs:
             test)  python -m tracker.run --test ;;
             probe) python -m tracker.probe ;;
             video) python -m tracker.video "${{ github.event.inputs.url }}" ;;
+            replay) python -m tracker.run --replay "${{ github.event.inputs.url }}" ;;
             *)     python -m tracker.run ;;
           esac
 
       - name: Save state
-        if: always() && github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'video'
+        if: always() && github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'video' && github.event.inputs.mode != 'replay'
         uses: actions/cache/save@v4
         with:
           path: state
           key: tracker-state-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Prune old state caches
-        if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'video'
+        if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'video' && github.event.inputs.mode != 'replay'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

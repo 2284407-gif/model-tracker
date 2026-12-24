@@ -1,8 +1,7 @@
 """Send alerts to Telegram and/or Discord. Without credentials it only prints.
 
 Telegram: every alert goes to the owner's private chat. A connected group (see groups.py)
-gets a copy. Notices about the tracker itself and "quiet" alerts (the judge found them
-weak) go to the private chat only.
+gets a copy. Notices about the tracker itself go to the private chat only.
 """
 import html
 import json
@@ -115,13 +114,11 @@ def telegram(alert, png):
     def send_one(cid, private=False):
         cap = _caption(alert, private)
         if png:
-            body, ctype = _multipart({"chat_id": cid, "caption": cap, "parse_mode": "HTML",
-                                      "disable_notification": "true" if alert.get("quiet") else "false"},
+            body, ctype = _multipart({"chat_id": cid, "caption": cap, "parse_mode": "HTML"},
                                      {"photo": ("card.png", png, "image/png")})
             _post(base + "sendPhoto", body, ctype)
         else:
             body = json.dumps({"chat_id": cid, "text": cap, "parse_mode": "HTML",
-                               "disable_notification": bool(alert.get("quiet")),
                                "disable_web_page_preview": True}).encode()
             _post(base + "sendMessage", body, "application/json")
 
@@ -137,7 +134,7 @@ def telegram(alert, png):
     except Exception as e:
         print("  ! private chat refused the card, sending text:", str(e)[:80])
         _retry(lambda: send_plain(chat))
-    if alert.get("company") != "Tracker" and not alert.get("quiet"):
+    if alert.get("company") != "Tracker" and not alert.get("private"):
         _to_groups(send_one)
     return True
 
@@ -162,7 +159,7 @@ def telegram_video(path, caption):
 
 def discord(alert, png):
     hook = os.environ.get("DISCORD_WEBHOOK_URL")
-    if not hook or alert.get("quiet"):
+    if not hook or alert.get("private"):
         return False
     desc = "\n".join(
         "• **%s**%s" % (("[%s](%s)" % (it["name"], it["url"])) if it.get("url") else it["name"],

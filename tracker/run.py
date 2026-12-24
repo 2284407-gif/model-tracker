@@ -121,18 +121,12 @@ def deliver(alert, dry, n=[0]):
                 verdict = "look"  # first weights of a model people already talk about
             if verdict == "skip" and alert["source"] in ("LMArena", "OpenRouter API", "official API", "Google Cloud quotas"):
                 verdict = "look"  # these sources rarely carry junk: never drop them
-            if verdict == "skip" and alert["headline"].endswith(" features"):
-                verdict = "look"  # the owner wants to see every new app feature
-            if verdict == "skip" and alert["headline"].startswith("New text in"):
-                keep = [i for i in alert["items"] if not filters.ERROR_TEXT.search(i["name"])]
-                if keep:  # interface text is a feature too; error messages are not
-                    alert["items"], verdict = keep, "look"
             if verdict == "skip":
-                # never dropped: the judge is sometimes wrong. Private chat only, no sound.
-                print("QUIET [%s] %s" % (alert["company"], alert["headline"]))
-                alert["quiet"], alert["verdict"] = True, "▫️ 可能没用：" + reason
-            else:
-                alert["verdict"] = ("🔥 值得发：" if verdict == "post" else "👀 可以看看：") + reason
+                print("SKIPPED [%s] %s" % (alert["company"], alert["headline"]))
+                for it in alert["items"]:
+                    print("   -", it["name"], "|", it.get("detail", ""))
+                return
+            alert["verdict"] = ("🔥 值得发：" if verdict == "post" else "👀 可以看看：") + reason
     png = render_png(alert)
     print("ALERT [%s] %s" % (alert["company"], alert["headline"]))
     for it in alert["items"]:
@@ -156,12 +150,21 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--replay", default="", help="app:regex, send the card for a feature already out")
     ap.add_argument("--only", default="")
     a = ap.parse_args(argv)
 
     # a test run does not keep its state, so it must not use up the bot's updates
     if not (a.dry or a.test):
         groups.sync()
+    if a.replay:
+        # "antigravity-cli:bots?" = pretend the last version had nothing matching bots?
+        from .sources import apps
+        key, _, hidden = a.replay.partition(":")
+        for alert in build_alerts("apps", apps.replay(key, hidden)):
+            alert["private"] = True
+            deliver(alert, a.dry)
+        return 0
     if a.test:
         alert = build_alerts("openrouter", [{
             "id": "example-model-1", "name": "Test alert from your tracker",

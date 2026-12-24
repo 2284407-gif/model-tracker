@@ -25,6 +25,7 @@ MAX_DOWNLOAD = 2 * 1024 ** 3
 TIME_BUDGET = 6 * 60
 # Raise this to re-scan every app once (to build the feature-string lists).
 FEATURES_VERSION = 3
+RETRIES = 100  # runs to wait for an AI model (about 10 hours) before sending raw names
 MARKETPLACE = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery"
 
 
@@ -271,12 +272,40 @@ def _feature_items(cur, key, label, old_ver, ver, url, feats, rules_changed=Fals
     print("  %s: %d new feature strings" % (label, len(added)))
     if not added:
         return
-    for n, (name, detail) in enumerate(features.bullets(label, old_ver, ver, added)):
+    _report(cur, {"key": key, "label": label, "old": old_ver, "ver": ver, "url": url,
+                  "added": features.rank(added)[:700], "tries": 0})
+
+
+def _report(cur, job):
+    """Alert items for the new strings of one version. If no AI model answers (busy, or the
+    free quota is used up), the job is kept and tried again on later runs."""
+    key, label, ver = job["key"], job["label"], job["ver"]
+    found = features.bullets(label, job["old"], ver, set(job["added"]), last_try=job["tries"] >= RETRIES)
+    if found is None:
+        print("  %s %s: no AI model answered, trying again next run" % (label, ver))
+        cur["_pending:" + key] = {"id": ver, "silent": True, "group": key,
+                                  "job": dict(job, tries=job["tries"] + 1)}
+        return
+    for n, (name, detail) in enumerate(found):
         cur["_feat:%s:%s:%d" % (key, ver, n)] = {
-            "id": "feat:%s:%s:%d" % (key, ver, n), "name": name, "detail": detail, "url": url,
+            "id": "feat:%s:%s:%d" % (key, ver, n), "name": name, "detail": detail, "url": job["url"],
             "group": key, "org": ORG.get(key, key + " " + label), "always": True,
             "title": "New %s features" % label,
-            "subline": "Version: %s → %s" % (old_ver, ver)}
+            "subline": "Version: %s → %s" % (job["old"].split("-")[0], ver.split("-")[0])}
+
+
+def replay(key, hidden):
+    """The items this version would have given if the last one had nothing matching `hidden`."""
+    label, ver, url = RESOLVERS[key]()
+    feats, cur = set(), {}
+    scan_url(url, feats)
+    rx = re.compile(hidden, re.I)
+    added = {s for s in feats if rx.search(s)}
+    print("  replay %s %s: %d strings match" % (label, ver, len(added)))
+    _report(cur, {"key": key, "label": label, "old": "", "ver": ver, "url": url,
+                  "added": features.rank(added)[:700], "tries": RETRIES})
+    return [dict(v, subline="Version: " + ver.split("-")[0]) for v in cur.values() if not v.get("silent")]
+
 
 def collect(prev):
     prev = prev or {}
@@ -293,6 +322,10 @@ def collect(prev):
     except Exception as e:
         errors.append("marketplace: %s" % str(e)[:80])
 
+    for k, v in prev.items():
+        if k.startswith("_pending:") and v.get("job"):
+            cur[k] = {"id": v["id"], "silent": True, "group": v["group"]}  # done, unless put back
+            _report(cur, v["job"])
     start, postponed = time.time(), []
     for key, label, ver, url in targets:
         vkey = "_version:" + key

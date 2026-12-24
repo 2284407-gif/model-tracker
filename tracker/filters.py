@@ -134,10 +134,6 @@ def _first_weights(it, seen):
     return True
 
 
-ERROR_TEXT = re.compile(r"(?i)\b(failed|could not|couldn't|cannot|can't|unable|missing|invalid|"
-                        r"too (large|long|many)|try again|error|went wrong)\b")
-
-
 def useful(source, it, seen):
     """True if the item should be sent. Adds what it names to `seen`."""
     name = it.get("name", "")

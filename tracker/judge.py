@@ -3,7 +3,7 @@ the alert is worth a post on an AI-leaks account.
 
 post  -> sent, marked 🔥 with a one-line reason in Chinese
 look  -> sent, marked 👀
-skip  -> private chat only, without sound (see run.deliver)
+skip  -> not sent (printed in the run log)
 
 Needs GEMINI_API_KEY. Without it, or if the call fails, every alert is sent as before.
 """
@@ -43,6 +43,14 @@ Decide:
   pull requests that add kernels, hardware support, routes, fixes, speed-ups or tests for a model
   (the model name in them is usually already out); developer, error or CSS strings; placeholders,
   random strings, docs pages.
+
+Alerts titled "New <app> features" or "New text in <app>" are about product features, not models;
+the rules above about models do not apply to them. Decide only this: does it show a new thing a user
+of that product could do, or a new product or plan name?
+- "post": yes, it is notable and from a well-known AI product (examples: bots you can message and team
+  bots in Antigravity, voice mode in Claude Code, "Grok Bot is included in your plan").
+- "look": yes, but small, or it is unclear what it is.
+- "skip": error messages, labels, permission or display settings, small tweaks, internal plumbing.
 
 Reply with JSON only:
 {{"verdict": "post|look|skip", "reason": "one short sentence in Simplified Chinese, at most 30 characters, saying what it is and why"}}"""
