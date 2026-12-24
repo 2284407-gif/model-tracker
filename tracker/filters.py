@@ -10,9 +10,10 @@ gpt-6.3-astra-2026-12-19, gpt-6-3-astra-max and GPT 6.3 Astra are all the same
 model as gpt-6.3-astra.
 """
 import re
+from datetime import date, timedelta
 
 from . import config
-from .util import _TIER, extract_model_ids
+from .util import _TIER, company_of, extract_model_ids
 
 VARIANT = set("""
 input output tokens token cached cache batch instruct it chat base hf gguf awq gptq fp8
@@ -102,6 +103,37 @@ _QUOTA_NOISE = re.compile(r"^(?=[a-z0-9]*\d)[a-z0-9]{6,12}$|^xyz-\d+$|^gqi-cst-|
                           r"playground|^fake-|^gdm-eval|^gdm-lc-eval|^kdxlq$", re.I)
 
 
+# Compressed copies that a lab uploads next to the real weights.
+_SMALLER = re.compile(r"(?i)[-_.](int[248]|fp[48]|nvfp4|w\d+a\d+|q\d\w*|[48]-?bit|gguf|awq|gptq|bnb|"
+                      r"onnx|mlx|openvino|coreml|smoothquant|rtn)(?=[-_.]|$)")
+
+
+def compressed(it):
+    return bool(_SMALLER.search(str(it.get("id", ""))))
+
+
+def weights_key(it):
+    return "hf:" + core(str(it.get("id", "")))
+
+
+def _first_weights(it, seen):
+    """True when a lab puts out weights of its own model that was already known from an
+    API, an app or a leaderboard. That is news of its own, once per model."""
+    key = weights_key(it)
+    if key in seen or compressed(it):
+        return False
+    # an old repo can surface in the list when a newer one is deleted
+    if it.get("created", "") < str(date.today() - timedelta(days=45)):
+        return False
+    org, _, repo = str(it.get("id", "")).partition("/")
+    maker = company_of(repo)[0]
+    if maker != "Other" and maker != company_of(org)[0]:
+        return False  # someone else's model, such as nvidia/Qwen4-...
+    seen.add(key)
+    it["known"] = True
+    return True
+
+
 def useful(source, it, seen):
     """True if the item should be sent. Adds what it names to `seen`."""
     name = it.get("name", "")
@@ -148,7 +180,10 @@ def useful(source, it, seen):
         return bool(caps) and len(caps) <= len(words) / 2
     if source == "huggingface":
         cores.add(core(it["id"]))
-        return _novel(cores, seen)
+        if _novel(cores, seen):
+            seen.add(weights_key(it))
+            return True
+        return _first_weights(it, seen)
     # model ID sources: the model itself must be new
     cores.add(core(it.get("id", "")))
     return _novel({c for c in cores if c}, seen)

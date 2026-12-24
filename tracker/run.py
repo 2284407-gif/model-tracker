@@ -116,6 +116,9 @@ def deliver(alert, dry, n=[0]):
         if v:
             verdict, reason = v
             print("JUDGE %s: %s" % (verdict, reason))
+            if verdict == "skip" and alert["headline"].startswith("Open weights") and any(
+                    i.get("known") for i in alert["items"]):
+                verdict = "look"  # first weights of a model people already talk about
             if verdict == "skip" and alert["source"] in ("LMArena", "OpenRouter API", "official API", "Google Cloud quotas"):
                 verdict = "look"  # these sources rarely carry junk: never drop them
             if verdict == "skip":
@@ -175,6 +178,9 @@ def main(argv=None):
             for v in (load(src) or {}).values():
                 seen_core |= filters.cores_of(src, v)
         print("learned %d known models" % len(seen_core))
+    if not any(c.startswith("hf:") for c in seen_core):
+        # models whose weights were already on Hugging Face are not news
+        seen_core |= {filters.weights_key(v) for v in (load("huggingface") or {}).values()}
     for name in only:
         print("== %s" % name)
         mod = importlib.import_module("tracker.sources." + name)
@@ -226,7 +232,16 @@ def main(argv=None):
                         ids.add(it["id"])
                 new = fresh
                 seen |= ids
+            if name == "huggingface":
+                new.sort(key=filters.compressed)  # the full weights speak for their INT4 copy
             useful = [it for it in new if filters.useful(name, it, seen_core)]
+            if name == "huggingface":
+                for it in list(useful):
+                    if mod.add_weights(it) is not True and it.get("known"):
+                        # nothing to download yet: forget the repo and look again next run
+                        useful.remove(it)
+                        cur.pop(it["key"], None)
+                        seen_core.discard(filters.weights_key(it))
             print("  %d items, %d new, %d worth sending" % (len(cur), len(new), len(useful)))
             for it in new:
                 if it not in useful:

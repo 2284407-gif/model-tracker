@@ -93,6 +93,7 @@ python -m tracker.run --test --dry # 只生成一张测试卡片
 
 - 只有**以前从没见过的模型**才推。同一个模型的日期版本、量化版本、推理档位（high、max）、preview 等变体，都算已经见过。
 - LMArena 的匿名代号、OpenRouter 的隐身模型一律推。
+- **开源权重单独推一次**：官方账号第一次放出某个模型的权重，就算这个模型已经在别处报过，也会再发一张 OPEN WEIGHTS 卡。仓库里真有权重文件才发，还没传完就下一轮再看。INT4、GGUF 这类压缩版和别家转载的不算。
 - GitHub 改动只推“新增某个没见过的模型”，修 bug、调性能、加显卡支持的不推。
 - 官方博客只推带新模型名或发布字眼（Introducing、launch、now available、preview 等）的文章；Claude Code、Codex、Gemini CLI 的版本更新只在提到新模型时推。
 - 网页版新文字只推像新功能的：带产品名或功能名，或者带 new、beta、agent、mode 这类词的。

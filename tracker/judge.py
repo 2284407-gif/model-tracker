@@ -29,7 +29,8 @@ model name, never for a speed/size variant of a known family or a code change.
 Decide:
 - "post": worth a post. An unreleased or just-surfaced model name or codename from a real lab,
   a stealth/anonymous model, a new Arena checkpoint, a price list or feature for something not
-  announced yet, a real launch from a lab today.
+  announced yet, a real launch from a lab today. "Open weights" alerts: a lab putting out the
+  weights of its own main model for the first time, even if the model was already in an API.
 - "look": might matter but is weak or unclear.
   A model you do not recognise from a known lab (OpenAI, Google, Anthropic, Meta, xAI, DeepSeek,
   Qwen, Moonshot, Zhipu, MiniMax, Mistral and so on) on OpenRouter, an official API or an Arena
