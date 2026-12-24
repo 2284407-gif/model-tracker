@@ -1,13 +1,14 @@
 """Send alerts to Telegram and/or Discord. Without credentials it only prints.
 
-Telegram: alerts go to the connected group (see groups.py), or to the private chat when
-no group is connected or none could be reached. Notices about the tracker itself always
-go to the private chat.
+Telegram: every alert goes to the owner's private chat. A connected group (see groups.py)
+gets a copy. Notices about the tracker itself and "quiet" alerts (the judge found them
+weak) go to the private chat only.
 """
 import html
 import json
 import os
 import re
+import time
 import uuid
 import urllib.error
 import urllib.request
@@ -67,6 +68,22 @@ def _caption(alert, private=True):
     return "\n".join(lines)
 
 
+def _retry(send, waits=(3, 15)):
+    """Network trouble or Telegram's rate limit must not lose an alert."""
+    for wait in waits + (None,):
+        try:
+            return send()
+        except urllib.error.HTTPError as e:
+            if wait is None or (e.code != 429 and e.code < 500):
+                raise  # refused: the same message would be refused again
+            if e.code == 429:
+                wait = min(60, int(e.headers.get("Retry-After") or wait) + 1)
+        except OSError:
+            if wait is None:
+                raise
+        time.sleep(wait)
+
+
 def _to_groups(send_one):
     """Call send_one(chat_id) for every connected group. True if at least one got it."""
     ok = False
@@ -98,16 +115,30 @@ def telegram(alert, png):
     def send_one(cid, private=False):
         cap = _caption(alert, private)
         if png:
-            body, ctype = _multipart({"chat_id": cid, "caption": cap, "parse_mode": "HTML"},
+            body, ctype = _multipart({"chat_id": cid, "caption": cap, "parse_mode": "HTML",
+                                      "disable_notification": "true" if alert.get("quiet") else "false"},
                                      {"photo": ("card.png", png, "image/png")})
             _post(base + "sendPhoto", body, ctype)
         else:
             body = json.dumps({"chat_id": cid, "text": cap, "parse_mode": "HTML",
+                               "disable_notification": bool(alert.get("quiet")),
                                "disable_web_page_preview": True}).encode()
             _post(base + "sendMessage", body, "application/json")
 
-    if alert.get("company") == "Tracker" or not _to_groups(send_one):
-        send_one(chat, private=True)
+    def send_plain(cid):
+        """Text only, no formatting: nothing in it that Telegram could refuse."""
+        text = re.sub(r"<[^>]+>", "", _caption(alert))
+        urls = [i["url"] for i in alert["items"] if i.get("url")][:1]
+        body = json.dumps({"chat_id": cid, "text": "\n".join([html.unescape(text)] + urls)}).encode()
+        _post(base + "sendMessage", body, "application/json")
+
+    try:
+        _retry(lambda: send_one(chat, private=True))
+    except Exception as e:
+        print("  ! private chat refused the card, sending text:", str(e)[:80])
+        _retry(lambda: send_plain(chat))
+    if alert.get("company") != "Tracker" and not alert.get("quiet"):
+        _to_groups(send_one)
     return True
 
 
@@ -124,14 +155,14 @@ def telegram_video(path, caption):
                                  {"video": (os.path.basename(path), data, "video/mp4")})
         _post("%s/bot%s/sendVideo" % (groups.API, tok), body, ctype)
 
-    if not _to_groups(send_one):
-        send_one(chat)
+    _retry(lambda: send_one(chat))
+    _to_groups(send_one)
     return True
 
 
 def discord(alert, png):
     hook = os.environ.get("DISCORD_WEBHOOK_URL")
-    if not hook:
+    if not hook or alert.get("quiet"):
         return False
     desc = "\n".join(
         "• **%s**%s" % (("[%s](%s)" % (it["name"], it["url"])) if it.get("url") else it["name"],

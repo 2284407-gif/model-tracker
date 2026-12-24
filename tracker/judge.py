@@ -3,7 +3,7 @@ the alert is worth a post on an AI-leaks account.
 
 post  -> sent, marked 🔥 with a one-line reason in Chinese
 look  -> sent, marked 👀
-skip  -> not sent (printed in the run log)
+skip  -> private chat only, without sound (see run.deliver)
 
 Needs GEMINI_API_KEY. Without it, or if the call fails, every alert is sent as before.
 """

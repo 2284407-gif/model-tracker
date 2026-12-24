@@ -128,11 +128,11 @@ def deliver(alert, dry, n=[0]):
                 if keep:  # interface text is a feature too; error messages are not
                     alert["items"], verdict = keep, "look"
             if verdict == "skip":
-                print("SKIPPED [%s] %s" % (alert["company"], alert["headline"]))
-                for it in alert["items"]:
-                    print("   -", it["name"], "|", it.get("detail", ""))
-                return
-            alert["verdict"] = ("🔥 值得发：" if verdict == "post" else "👀 可以看看：") + reason
+                # never dropped: the judge is sometimes wrong. Private chat only, no sound.
+                print("QUIET [%s] %s" % (alert["company"], alert["headline"]))
+                alert["quiet"], alert["verdict"] = True, "▫️ 可能没用：" + reason
+            else:
+                alert["verdict"] = ("🔥 值得发：" if verdict == "post" else "👀 可以看看：") + reason
     png = render_png(alert)
     print("ALERT [%s] %s" % (alert["company"], alert["headline"]))
     for it in alert["items"]:
@@ -167,6 +167,7 @@ def main(argv=None):
             "id": "example-model-1", "name": "Test alert from your tracker",
             "detail": "If you can see this, notifications work", "url": "",
             "group": "test", "title": "Tracker test message"}])[0]
+        alert["company"] = "Tracker"  # private chat only
         deliver(alert, a.dry)
         return 0
 
