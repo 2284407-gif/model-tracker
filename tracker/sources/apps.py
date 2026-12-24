@@ -299,7 +299,7 @@ def replay(key, hidden):
     label, ver, url = RESOLVERS[key]()
     feats, cur = set(), {}
     scan_url(url, feats)
-    rx = re.compile(hidden, re.I)
+    rx = re.compile(hidden)
     added = {s for s in feats if rx.search(s)}
     print("  replay %s %s: %d strings match" % (label, ver, len(added)))
     _report(cur, {"key": key, "label": label, "old": "", "ver": ver, "url": url,
