@@ -18,13 +18,14 @@ from . import config, filters, groups, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
-           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "gcp_quotas", "apps", "interviews"]
+           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "gcp_quotas", "apps", "interviews",
+           "clips"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
 FAIL_ALERT_AFTER = 6
 # A source that hangs is stopped after this many seconds so the others still run.
-SOURCE_TIMEOUT = {"apps": 15 * 60}
+SOURCE_TIMEOUT = {"apps": 15 * 60, "clips": 8 * 60}
 DEFAULT_TIMEOUT = 5 * 60
 
 
@@ -54,6 +55,7 @@ SOURCE_LABEL = {
     "api_probe": "official API",
     "gcp_quotas": "Google Cloud quotas",
     "interviews": "YouTube",
+    "clips": "Twitch",
 }
 
 
@@ -110,6 +112,17 @@ def render_png(alert):
 
 
 def deliver(alert, dry, n=[0]):
+    if alert["source"] == SOURCE_LABEL["clips"] and alert["company"] != "Tracker":
+        # Gemini watched it already; the clip itself is the message, without a card
+        from .sources import clips
+        for it in alert["items"]:
+            print("CLIP", it["who"], "|", it["name"], "|", it["url"])
+            if dry or clips.send(it):
+                continue
+            en = it.get("en") or it["name"]
+            notify.send(dict(alert, verdict="🎬 直播切片，视频没下下来，点链接看", more=0, items=[
+                dict(it, name=en)], zh={"title": alert["headline"], "items": [it.get("zh") or en]}), None)
+        return
     if alert["source"] == SOURCE_LABEL["interviews"]:
         alert["verdict"] = "🎬 新采访，可以截片段"  # not a leak: the judge would drop it
     elif alert.get("company") != "Tracker":  # health and flood notices always go out

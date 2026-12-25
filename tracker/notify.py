@@ -148,20 +148,21 @@ def telegram(alert, png):
     return True
 
 
-def telegram_video(path, caption):
-    """Send an mp4 to the same place as the alerts. False without credentials."""
+def telegram_video(path, caption, group_caption=None):
+    """Send an mp4 to the same place as the alerts. False without credentials.
+    group_caption: the English text for groups, when `caption` is in Chinese."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (tok and chat):
         return False
     with open(path, "rb") as f:
         data = f.read()
 
-    def send_one(cid):
-        body, ctype = _multipart({"chat_id": cid, "caption": caption[:1000], "supports_streaming": "true"},
+    def send_one(cid, text=group_caption or caption):
+        body, ctype = _multipart({"chat_id": cid, "caption": text[:1000], "supports_streaming": "true"},
                                  {"video": (os.path.basename(path), data, "video/mp4")})
         _post("%s/bot%s/sendVideo" % (groups.API, tok), body, ctype)
 
-    _retry(lambda: send_one(chat))
+    _retry(lambda: send_one(chat, caption))
     _to_groups(send_one)
     return True
 

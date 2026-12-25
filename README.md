@@ -127,6 +127,16 @@ Vertex AI 各多少条，标准输入输出、缓存、Batch & Flex、Priority �
 
 需要 GitHub Secret `GCP_QUOTA_SA_JSON`：谷歌云服务账号的 JSON 钥匙，这个账号只给 `Cloud Quotas Viewer` 角色。
 
+## AI 直播切片
+
+每轮看 38 个 Twitch 主播（xQc、Asmongold、LIRIK、ThePrimeagen 等）最近两天被观众切出来的片段，挑讲 AI 的，视频直接发到电报：私聊配中文，群里配英文。
+
+- 标题写了 AI、ChatGPT、Claude 这类词，满 300 播放就进候选。
+- 最火的片段标题常常看不出内容（比如只写“BAND”），所以同一场直播里有人切过 AI 片段时，满 2000 播放的也进候选。
+- 候选由 Gemini 看完视频再决定，不是真讲 AI 的、涉及政治或隐私的不发。同一个瞬间只发一次，每个主播 24 小时最多 3 条。
+
+主播名单和门槛在 `tracker/config.py` 的 `CLIP_` 几项里。想看它这周会挑什么又不发出去：在 Actions 手动运行，mode 选 `clips`，看日志。
+
 ## 采访视频
 
 盯 48 个 YouTube 频道，标题里出现名单上的人（奥特曼、Dario、黄仁勋、马斯克、扎克伯格、哈萨比斯、皮查伊、纳德拉、Suleyman、
