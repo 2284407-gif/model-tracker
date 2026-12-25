@@ -293,3 +293,15 @@ INTERVIEW_CHANNELS = [
     ("Andrew Huberman", "UC2D2CMWXMOVWx7giW1n3LIg"),
     ("Tucker Carlson", "UCGttrUON87gWfU6dMWm1fcA"),
 ]
+
+# ---------- live stream clips about AI (Twitch) ----------
+CLIP_MIN_VIEWS = 300        # when the clip's title names AI
+CLIP_POPULAR_VIEWS = 2000   # when only other clips of the same stream do
+CLIP_MAX_AGE_DAYS = 2
+CLIP_CHANNELS = [
+    "xqc", "zackrawrr", "asmongold", "lirik", "stableronaldo", "extraemily", "hasanabi", "kaicenat",
+    "theprimeagen", "tsoding", "theo", "piratesoftware", "quin69", "dougdoug", "jynxzi", "caseoh_",
+    "jasontheween", "sodapoppin", "moonmoon", "atrioc", "ludwig", "northernlion", "forsen", "nl_kripp",
+    "emiru", "plaqueboymax", "summit1g", "shroud", "tarik", "hutchmf", "pokimane", "jerma985",
+    "loltyler1", "ishowspeed", "willneff", "cinna", "cohhcarnage", "timthetatman",
+]

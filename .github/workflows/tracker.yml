@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = normal check, test = send one sample alert, probe = inspect sites, video = send the video at url"
+        description: "run = normal check, test = send one sample alert, probe = inspect sites, video = send the video at url, clips = show the week's AI stream clips, sends nothing"
         type: choice
-        options: [run, test, probe, video, replay]
+        options: [run, test, probe, video, replay, clips]
         default: run
       url:
         description: "video: the YouTube link. replay: app:word, e.g. antigravity-cli:bot (group/app:word for the group)"
@@ -75,18 +75,19 @@ jobs:
             probe) python -m tracker.probe ;;
             video) python -m tracker.video "${{ github.event.inputs.url }}" ;;
             replay) python -m tracker.run --replay "${{ github.event.inputs.url }}" ;;
+            clips) python -m tracker.sources.clips ;;
             *)     python -m tracker.run ;;
           esac
 
       - name: Save state
-        if: always() && github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'video' && github.event.inputs.mode != 'replay'
+        if: always() && github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'video' && github.event.inputs.mode != 'clips' && github.event.inputs.mode != 'replay'
         uses: actions/cache/save@v4
         with:
           path: state
           key: tracker-state-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Prune old state caches
-        if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'video' && github.event.inputs.mode != 'replay'
+        if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'probe' && github.event.inputs.mode != 'video' && github.event.inputs.mode != 'clips' && github.event.inputs.mode != 'replay'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
