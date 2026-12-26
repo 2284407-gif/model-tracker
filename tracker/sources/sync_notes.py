@@ -51,12 +51,16 @@ def collect(prev):
                     "name": mid,
                     "detail": "%s API · not in models.dev yet" % provider,
                     "url": pr.get("html_url", ""),
-                    "group": provider,
+                    # one group for all: a lab whose list turns up later must not be
+                    # taken for a new target and recorded without an alert
+                    "group": REPO,
+                    "org": provider,
                     "title": "New model ID in the provider API",
                     "must_send": provider.lower() in LABS,
                 })
         if len(batch) < 100:
             break
+    print("  Google: %s" % (", ".join(v["name"] for v in cur.values() if v["org"].lower() == "google") or "no list in these PRs"))
     if not prs:
         raise RuntimeError("no pull requests returned")
     return cur
