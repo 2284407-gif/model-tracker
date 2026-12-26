@@ -18,7 +18,7 @@ from . import config, filters, groups, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
-           "github_prs", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "gcp_quotas", "apps", "interviews",
+           "github_prs", "sync_notes", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "gcp_quotas", "apps", "interviews",
            "clips"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
@@ -33,7 +33,7 @@ def _timeout(signum, frame):
     raise TimeoutError("source took too long")
 # Sources that report bare model IDs: an ID already seen in any of them is not
 # reported again (the same model shows up in several SDKs and packages).
-ID_SOURCES = {"sdk_files", "npm_packages", "modelsdev", "apis", "web_pages", "catalogs", "apps", "web_apps"}
+ID_SOURCES = {"sync_notes", "sdk_files", "npm_packages", "modelsdev", "apis", "web_pages", "catalogs", "apps", "web_apps"}
 # A new model can add dozens of price lines at once, so these get a higher limit.
 FLOOD_LIMITS = {"gcp_billing": 600, "modelsdev": 300, "catalogs": 300, "web_apps": 400}
 
@@ -45,6 +45,7 @@ SOURCE_LABEL = {
     "gcp_billing": "Google Cloud Billing",
     "huggingface": "Hugging Face",
     "github_prs": "GitHub PRs",
+    "sync_notes": "models.dev sync",
     "sdk_files": "SDK source",
     "npm_packages": "npm",
     "web_pages": "web page",

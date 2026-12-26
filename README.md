@@ -13,6 +13,7 @@
 | models.dev | 开源的全网模型目录，覆盖几十家平台（含 Groq、Together、Fireworks、DeepInfra 等小众平台），任何一家第一次列出某个模型就推 | `tracker/sources/modelsdev.py` |
 | Hugging Face | 70 多个官方账号的新仓库：美国、欧洲、中国、韩国、印度的大小模型公司，加上图像、视频、语音模型公司 | `tracker/sources/huggingface.py` |
 | GitHub PR | 30 多个仓库：transformers、vLLM、llama.cpp、SGLang、MLX、ComfyUI 等推理框架，models.dev、LiteLLM，各家官方 SDK 和 CLI，Cline、Kilo、Roo、OpenCode 等编程工具。只推标题里“新增/支持某模型”的 PR | `tracker/sources/github_prs.py` |
+| models.dev 同步名单 | 同步机器人的 PR 正文里列的 Skipped remote IDs：厂商接口已经返回、但还没有公开资料的模型 ID（如 `gemini-4-cobalt-m-eap`） | `tracker/sources/sync_notes.py` |
 | SDK 源码 | OpenAI、Anthropic、Google 官方 SDK 里的模型名列表 | `tracker/sources/sdk_files.py` |
 | npm | 30 个安装包：Claude Code、Codex、Gemini CLI、Qwen Code、GitHub Copilot CLI、OpenCode、Kilo、Cline，以及 Vercel AI SDK 里各家平台的包。每出新版就下载下来扫一遍模型名 | `tracker/sources/npm_packages.py` |
 | 网页 | 29 个公开页面：OpenAI、Claude、Gemini、Vertex、xAI、Mistral、DeepSeek、Azure、Groq、Cerebras、Perplexity 的模型和价格文档，阿里百炼、智谱、Kimi、MiniMax、百度千帆、硅基流动，Ollama 模型库，Artificial Analysis、Design Arena、Yupp 排行榜，Antigravity 下载页。页面上第一次出现某个模型名就推 | `tracker/sources/web_pages.py` |
