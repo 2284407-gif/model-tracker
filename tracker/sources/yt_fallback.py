@@ -168,7 +168,7 @@ def playlist_entries(playlist):
         raise ValueError("invalid YouTube playlist")
     data = _data(_page("playlist?list=" + playlist + "&hl=en"), "ytInitialData")
     # Keep the extra boundary day; the caller filters using the actual watch date.
-    boundary = 24 * (config.INTERVIEW_MAX_AGE_DAYS + 1)
+    boundary = 24 * config.INTERVIEW_WINDOW_DAYS
     candidates = {}
     for card in _nodes(data.get("contents"), {"lockupViewModel", "playlistVideoRenderer"}):
         vid = card.get("contentId") or card.get("videoId") or ""

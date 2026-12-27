@@ -109,7 +109,7 @@ def _candidate(post, users, refs, videos, now, archive):
         key, original = "x:" + source["id"], "https://x.com/i/status/" + source["id"]
         date = _date(source.get("created_at"))
     if date:
-        if (now - date).days <= config.INTERVIEW_MAX_AGE_DAYS:
+        if (now - date).days < config.INTERVIEW_WINDOW_DAYS:
             return None
         detail = ("原片发布 " if vid else "原视频帖发布 ") + date.date().isoformat()
     else:
@@ -117,7 +117,7 @@ def _candidate(post, users, refs, videos, now, archive):
         hint = _hint(text, archive) if not ids and not source else None
         if hint:
             matched = _date(archive[hint].get("published"))
-            if matched and (now - matched).days <= config.INTERVIEW_MAX_AGE_DAYS:
+            if matched and (now - matched).days < config.INTERVIEW_WINDOW_DAYS:
                 return None
             if matched:
                 detail = "疑似旧片 · 对应片段 " + matched.date().isoformat()

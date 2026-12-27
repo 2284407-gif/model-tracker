@@ -125,7 +125,7 @@ def deliver(alert, dry, n=[0]):
                 dict(it, name=en)], zh={"title": alert["headline"], "items": [it.get("zh") or en]}), None)
         return
     if alert["source"] == SOURCE_LABEL["interviews"]:
-        alert["verdict"] = "🎬 新采访，可以截片段"  # not a leak: the judge would drop it
+        alert["verdict"] = "🎬 新采访 · 原片链接，剪辑由电脑另发"
     elif alert.get("company") != "Tracker":  # health and flood notices always go out
         from .judge import judge
         v = judge(alert, fmt_et())
@@ -160,11 +160,6 @@ def deliver(alert, dry, n=[0]):
         from .chinese import translate
         alert["zh"] = translate(alert)
     notify.send(alert, png)
-    if alert["source"] == SOURCE_LABEL["interviews"]:
-        from .video import send as send_video
-        for it in alert["items"]:
-            if it.get("url"):
-                send_video(it["url"], "%s\n%s" % (it["name"], it["url"]))
 
 
 def main(argv=None):

@@ -7,6 +7,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import time
 import uuid
 import urllib.error
@@ -148,22 +149,43 @@ def telegram(alert, png):
     return True
 
 
-def telegram_video(path, caption, group_caption=None):
+def _video_fields(path):
+    """Some Telegram clients initially show a square, zero-second placeholder."""
+    try:
+        raw = subprocess.check_output(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+             "stream=width,height:format=duration", "-of", "json", path],
+            stderr=subprocess.DEVNULL, timeout=12,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        info = json.loads(raw)
+        video = info["streams"][0]
+        return {"width": video["width"], "height": video["height"],
+                "duration": max(1, round(float(info["format"]["duration"])))}
+    except (OSError, subprocess.SubprocessError, KeyError, ValueError, IndexError, TypeError):
+        return {}
+
+
+def telegram_video(path, caption, group_caption=None, *, private=False):
     """Send an mp4 to the same place as the alerts. False without credentials.
-    group_caption: the English text for groups, when `caption` is in Chinese."""
+    group_caption: the English text for groups, when `caption` is in Chinese.
+    private=True sends a requested backfill to the owner only."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (tok and chat):
         return False
     with open(path, "rb") as f:
         data = f.read()
+    fields = _video_fields(path)
 
     def send_one(cid, text=group_caption or caption):
-        body, ctype = _multipart({"chat_id": cid, "caption": text[:1000], "supports_streaming": "true"},
+        body, ctype = _multipart({"chat_id": cid, "caption": text[:1000], "supports_streaming": "true", **fields},
                                  {"video": (os.path.basename(path), data, "video/mp4")})
-        _post("%s/bot%s/sendVideo" % (groups.API, tok), body, ctype)
+        response = json.loads(_post("%s/bot%s/sendVideo" % (groups.API, tok), body, ctype))
+        if not response.get("ok") or not response.get("result", {}).get("message_id"):
+            raise RuntimeError("Telegram did not confirm video delivery")
 
     _retry(lambda: send_one(chat, caption))
-    _to_groups(send_one)
+    if not private:
+        _to_groups(send_one)
     return True
 
 

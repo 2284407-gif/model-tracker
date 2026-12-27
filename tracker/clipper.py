@@ -11,7 +11,7 @@ Settings come from clipper.env next to this repository's README (never committed
     TELEGRAM_BOT_TOKEN=...
     TELEGRAM_CHAT_ID=...
     GEMINI_API_KEY=...        (free tier, picks the minute)
-The first check only records what is already out, so it does not send a flood.
+All qualifying interviews in the shared publication window are eligible from the first check.
 """
 import json
 import os
@@ -26,7 +26,6 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "clipper.json")
 FONTS = os.path.join(ROOT, "fonts")
-SHORT = 100          # a video up to this many seconds is sent whole
 MIN_CLIP, MAX_CLIP = 45, 75   # about a minute
 
 
@@ -135,10 +134,6 @@ no "anyway", no summing up. A viewer who sees only this minute must get it and f
 Skip stretches that only explain, define, list or wander from point to point, even if they
 are on topic.
 
-Then say honestly whether it is a real highlight: "news" is true only if a stranger scrolling X
-would stop for it (new model, date, number, plan, reveal, or a sharp, surprising or funny line);
-calm explaining, general musing, framing advice or values talk is false.
-
 Transcript:
 {text}"""
 
@@ -148,7 +143,6 @@ _REPLY = (
     " \"first_words\": \"the first 8 words of the clip, copied exactly from the transcript\",\n"
     " \"last_words\": \"the last 8 words of the clip, copied exactly from the transcript\",\n"
     " \"quote\": \"the key sentence of the highlight, copied exactly from the transcript; it must be inside the clip\",\n"
-    " \"news\": true or false,\n"
     " \"why_zh\": \"one short sentence in Simplified Chinese: what the highlight is and why people will share it\"}}")
 
 _MODELS = ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest")
@@ -303,11 +297,12 @@ def choose(title, duration, words, who):
             end = min(duration, max(end, start + MIN_CLIP), start + MAX_CLIP)
         start = snap_start(words, start, min(end, duration))
         end = snap_end(words, start, min(end, duration))
-        if start > q0 + 0.5 or end < q1:
+        end = min(end, start + MAX_CLIP, duration)
+        if end - start < MIN_CLIP or start > q0 + 0.5 or end < q1:
             log("  %s: cut %.1f-%.1f would miss the quote, not trusted" % (model, start, end))
             continue
         log("  %.1f-%.1f (whole sentences)" % (start, end))
-        pick.update(start=start, end=min(end, duration))
+        pick.update(start=start, end=end)
         return pick
     return None
 
@@ -381,7 +376,50 @@ def cut(ydl_opts, url, start, end, folder, words):
 
 # ---------- one video ----------
 
-def clip(url, who="the speaker", only_news=False):
+def _backup_pick(duration, words, chapters):
+    """A missing model verdict must not veto a clip. Prefer a complete spoken passage."""
+    skip = TEASER if duration > 600 else 0
+    candidates = [i for i, (t, word) in enumerate(words) if skip <= t <= duration - MIN_CLIP
+                  and (not i or _ends_sentence(words, i - 1)) and word.lower() not in CONNECTORS]
+    if candidates:
+        def score(i):
+            t = words[i][0]
+            text = " ".join(w for at, w in words[i:i + 190] if at - t < 55)
+            return len(set(re.findall(r"\b(?:ai|model|training|open.source|agent|cost|"
+                                      r"release|billion|million|first|\d[\d.,]*%?)\b", text.lower())))
+        i = max(candidates, key=score)
+        start = max(0, words[i][0] - 0.06)
+        end = snap_end(words, start, min(start + 60, duration))
+        why = "采访选段 · 按字幕选取"
+    else:
+        # No transcript: prefer a chapter boundary, not an invented quote.
+        start = skip
+        for chapter in chapters:
+            at = chapter.get("start_time") or 0
+            if at and skip <= at <= duration - MIN_CLIP and (chapter.get("end_time") or duration) - at >= MIN_CLIP:
+                start = at
+                break
+        end = start + 60
+        why = "采访选段 · 按时间截取"
+    return {"start": start, "end": min(duration, start + MAX_CLIP, max(start + MIN_CLIP, end)),
+            "quote": "", "why_zh": why}
+
+
+def _captions(ydl, info, url, options):
+    try:
+        words = words_of(ydl, info)
+        if words:
+            return words
+    except Exception as exc:
+        log("  captions unavailable:", getattr(exc, "code", type(exc).__name__))
+    try:
+        from .local_speech import words_for
+        return words_for(url, options)
+    except Exception as exc:
+        log("  local transcription failed:", type(exc).__name__)
+        return []
+
+def clip(url, who="the speaker", *, private=False):
     import yt_dlp
     from .notify import telegram_video
     base = {"quiet": True, "no_warnings": True, "noplaylist": True, "noprogress": True}
@@ -392,21 +430,24 @@ def clip(url, who="the speaker", only_news=False):
         info = ydl.extract_info(url, download=False)
         duration = info.get("duration") or 0
         title = info.get("title") or url
-        words = words_of(ydl, info)
+        if duration <= 0 or info.get("is_live"):
+            log("  waiting for the published recording")
+            return False
+        words = _captions(ydl, info, url, base)
     log("  %s (%ds, %d caption words)" % (title, duration, len(words)))
-    if duration <= SHORT:
+    if duration <= MAX_CLIP:
         pick = {"start": 0.0, "end": float(duration), "quote": "", "why_zh": "短视频，整段发"}
     else:
-        if not words:
-            log("  no English captions, cannot pick the minute")
-            return False
-        pick = choose(title, duration, words, who)
+        pick = None
+        if words:
+            try:
+                pick = choose(title, duration, words, who)
+            except Exception as exc:
+                log("  selector unavailable:", type(exc).__name__)
         if not pick:
-            log("  the model gave no usable pick")
-            return False
-        if only_news and pick.get("news") is False:
-            log("  no news in this video, not sent: %s" % pick.get("why_zh", ""))
-            return True   # handled: do not try again
+            pick = _backup_pick(duration, words, info.get("chapters") or [])
+    if not words:
+        pick["why_zh"] += "（无可用字幕）"
     log("  clip %d-%ds: %s" % (pick["start"], pick["end"], pick.get("quote", "")[:100]))
     with tempfile.TemporaryDirectory() as d:
         path = cut(base, url, pick["start"], pick["end"], d, words)
@@ -417,58 +458,71 @@ def clip(url, who="the speaker", only_news=False):
         caption = "🎬 %s\n%s%s\n%s" % (
             pick.get("why_zh", ""), ("“%s”\n" % pick["quote"]) if pick.get("quote") else "",
             title, link)
-        ok = telegram_video(path, caption)
+        ok = telegram_video(path, caption, private=private)
     log("  sent" if ok else "  not sent: Telegram settings missing")
     return ok
 
 
 # ---------- the regular check ----------
 
+def _save_state(seen):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(seen, f, ensure_ascii=False, indent=0)
+    os.replace(STATE + ".tmp", STATE)
+
+
 def check():
-    from . import config
     from .sources import interviews
     seen = {}
     if os.path.exists(STATE):
-        seen = json.load(open(STATE, encoding="utf-8"))
-    first = not seen
-    cur = {}
+        with open(STATE, encoding="utf-8") as f:
+            seen = json.load(f)
     try:
         cur = interviews.collect({})
-    finally:
-        # X has a separate opt-in and throttle; a YouTube outage must not block it.
-        if os.environ.get("X_BEARER_TOKEN") and os.environ.get("X_WATCH_ACCOUNTS"):
-            try:
-                from .resurfacing import check_x
-                check_x(os.path.dirname(STATE), cur.get("_watch", {}).get("samples", {}))
-            except Exception as exc:
-                log("X monitor unavailable:", type(exc).__name__)
-    known = set(seen.get("_people") or ["anthropic", "openai"])
+    except Exception as exc:
+        log("  feed unavailable, checking queued clips:", type(exc).__name__)
+        cur = {}
+    if os.environ.get("X_BEARER_TOKEN") and os.environ.get("X_WATCH_ACCOUNTS"):
+        try:
+            from .resurfacing import check_x
+            check_x(os.path.dirname(STATE), cur.get("_watch", {}).get("samples", {}))
+        except Exception as exc:
+            log("X monitor unavailable:", type(exc).__name__)
+
+    # Only a real send is final. Legacy baselines and failed entries may re-enter.
+    pending = seen.setdefault("_pending", {})
     for key, it in cur.items():
-        # a failed one (Gemini busy or out of quota, no network) is tried again, 12 times in all
-        failed = re.fullmatch(r"failed ?(\d*)", seen.get(key, ""))
-        tries = int(failed.group(1) or 1) if failed else 0
-        if not key.startswith("yt:") or (key in seen and not failed) or tries >= 12:
+        if key.startswith("yt:") and not it.get("silent") and seen.get(key) != "sent":
+            pending.setdefault(key, {"tries": 0, "after": 0})["item"] = it
+    _save_state(seen)  # a subsequent RSS outage or crash must not lose the queue
+    for key, job in list(pending.items()):
+        it = job["item"]
+        now = time.time()
+        published = datetime.fromisoformat(it["published"])
+        if seen.get(key) == "sent" or not interviews.in_window(published, datetime.fromtimestamp(now, timezone.utc)):
+            del pending[key]
             continue
-        old = (datetime.now(timezone.utc) - datetime.fromisoformat(it["published"])).days >= 3
-        if first or (not failed and old and not set(it.get("org", "").split()) <= known):
-            seen[key] = "baseline"   # someone just added to the list: start with the last 3 days
+        if now < job["after"]:
             continue
         log("new:", it["name"], "|", it["detail"])
         who = it.get("who") or it["title"].split("·")[-1].strip()
         try:
-            ok = clip(it["url"], who, only_news=True)
-        except Exception as e:
-            log("  failed:", str(e)[:300])
-            if "not a bot" in str(e):
+            ok = clip(it["url"], who)
+        except Exception as exc:
+            log("  failed:", type(exc).__name__, getattr(exc, "code", ""))
+            if "not a bot" in str(exc):
                 log("  " + BOT_HINT)
             ok = False
-        seen[key] = "sent" if ok else "failed %d" % (tries + 1)
-    seen.setdefault("_since", time.strftime("%Y-%m-%d %H:%M"))  # later runs are not "first"
-    seen["_people"] = sorted({o for _, o, _ in config.INTERVIEW_PEOPLE})
-    os.makedirs(os.path.dirname(STATE), exist_ok=True)
-    json.dump(seen, open(STATE, "w", encoding="utf-8"), indent=0)
-    if first:
-        log("first run: recorded %d videos already out, nothing sent" % (len(seen) - 1))
+        if ok:
+            seen[key] = "sent"
+            del pending[key]
+        else:
+            delay = min(3600, 600 * 2 ** min(3, job["tries"]))
+            job.update(tries=job["tries"] + 1, after=time.time() + delay)
+            log("  retry in %d minutes" % (delay // 60))
+        _save_state(seen)
+    _save_state(seen)
 
 
 BOT_HINT = ("YouTube 要求登录：把浏览器导出的 youtube.com_cookies.txt 放进 %s 再试" % ROOT)

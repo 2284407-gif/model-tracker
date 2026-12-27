@@ -255,7 +255,7 @@ INTERVIEW_PEOPLE = [
     ("Aidan Gomez", "cohere", r"\baidan gomez\b|\bcohere(?:'s)? ceo\b"),
 ]
 INTERVIEW_MIN_VIEWS = 10000
-INTERVIEW_MAX_AGE_DAYS = 4
+INTERVIEW_WINDOW_DAYS = 5  # [published, published + 120 hours), shared with the desktop clipper
 
 # A separate, link-only alert for old interviews. Never lower the new-video bar.
 REVIVAL_MIN_GAIN = 10_000

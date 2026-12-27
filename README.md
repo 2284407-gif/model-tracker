@@ -142,7 +142,11 @@ Vertex AI 各多少条，标准输入输出、缓存、Batch & Flex、Priority �
 
 盯 48 个 YouTube 频道、30 位人物（包括 David Sacks、Mira Murati、Fei-Fei Li、梁文锋等）。只匹配标题，播放满 1 万、发布未满 5 天才推新采访。谷歌 Release Notes 不限人名和播放量。名单、频道和门槛在 `tracker/config.py` 的 `INTERVIEW_` 几项里。
 频道和长视频订阅独立读取。主订阅故障时检查上传列表并退避重试；订阅全部异常时，尝试从公开节目页核对最多两个匹配视频的发布日期和播放量。仅有长视频订阅时日志标为 `long only`，不代表短视频也覆盖到了。读取失败不会当成零播放量。
-YouTube 不让 GitHub 的服务器下载，剪好的片段由电脑上的剪辑器发（`install-clipper.cmd`，改了名单要双击 `update-clipper.cmd`）。
+GitHub 发原片链接提示，不再另发未剪的原视频。电脑上的剪辑器每 10 分钟独立检查相同来源，使用同一个 `INTERVIEW_WINDOW_DAYS = 5`（从发布时间起 120 小时）。首次运行、新加人物和过去记作 baseline 的视频也按此窗口处理；已发送的不重发。每次成功立即记录，失败等 10、20、40 分钟，之后每小时重试，直到发送成功或视频过期。临时离开订阅列表的待剪视频也会重试。电脑须开机联网；本机检测范围可能与云端不同。
+
+每条入选采访都自动剪，模型只负责选段，不再因为不够新闻性而丢弃。长视频选 45–75 秒，短于或等于 75 秒保留整段。字幕接口故障时优先尝试本地转写；模型没有可用选段则按字幕选择，连转写也不可用才按章节或时间截取并标注。旧片回热不进入此队列。
+
+首次安装用 `install-clipper.cmd`，更新用 `update-clipper.cmd`。可选的本地英文转写使用 `%LOCALAPPDATA%\AnikaInterviewClipper\speech-base-en-v1`（可通过 `CLIPPER_SPEECH_DIR` 指定）。在此目录的 `speech-lib` 安装 Python 3.12 的 `faster-whisper` 及其依赖，`base.en` 放置对应 CTranslate2 模型（含分词器）。模型只在本地加载，不在定时任务中下载。
 
 ### 旧视频重新走热（只发 Telegram 私聊链接）
 

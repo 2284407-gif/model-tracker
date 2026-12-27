@@ -6,13 +6,17 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .. import config
 from ..util import BROWSER_UA
 
 NAME = "interviews"
 FEED = "https://www.youtube.com/feeds/videos.xml?"
+
+
+def in_window(published, now):
+    return timedelta(0) <= now - published < timedelta(days=config.INTERVIEW_WINDOW_DAYS)
 
 
 def _views(n):
@@ -128,7 +132,7 @@ def collect(prev):
             if published > now or views is None:
                 continue
             samples[vid] = dict(item, channel=label)
-            if views < config.INTERVIEW_MIN_VIEWS or (now - published).days > config.INTERVIEW_MAX_AGE_DAYS:
+            if views < config.INTERVIEW_MIN_VIEWS or not in_window(published, now):
                 continue
             org = " ".join(dict.fromkeys(o for _, o in who))
             person = " & ".join(n for n, _ in who[:3])
@@ -158,7 +162,7 @@ def collect(prev):
         for item in items:
             vid = item["vid"]
             published = datetime.fromisoformat(item["published"])
-            if published > now or (now - published).days > config.INTERVIEW_MAX_AGE_DAYS:
+            if not in_window(published, now):
                 continue
             cur["yt:" + vid] = {
                 "id": "interview " + org, "org": org, "group": "interviews", "always": True,

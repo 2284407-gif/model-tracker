@@ -31,7 +31,7 @@ def _old(item, now):
     dt = datetime.fromisoformat(item["published"])
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    return (now - dt.timestamp()) >= (config.INTERVIEW_MAX_AGE_DAYS + 1) * DAY
+    return (now - dt.timestamp()) >= config.INTERVIEW_WINDOW_DAYS * DAY
 
 
 def _refresh(archive, samples, now):
