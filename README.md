@@ -140,6 +140,15 @@ Vertex AI 各多少条，标准输入输出、缓存、Batch & Flex、Priority �
 
 ## 采访视频
 
-盯 48 个 YouTube 频道，标题里出现名单上的人（奥特曼、Dario、黄仁勋、马斯克、扎克伯格、哈萨比斯、皮查伊、纳德拉、Suleyman、
-Ilya、Karpathy、Brockman），播放满 1 万、发布 5 天以内就推链接。谷歌的 Release Notes 节目每期一出就推，不看人名和播放量（`INTERVIEW_SHOWS`）。名单、频道和门槛在 `tracker/config.py` 的 `INTERVIEW_` 几项里。
+盯 48 个 YouTube 频道、30 位人物（包括 David Sacks、Mira Murati、Fei-Fei Li、梁文锋等）。只匹配标题，播放满 1 万、发布未满 5 天才推新采访。谷歌 Release Notes 不限人名和播放量。名单、频道和门槛在 `tracker/config.py` 的 `INTERVIEW_` 几项里。
+频道和长视频订阅独立读取。主订阅故障时检查上传列表并退避重试；订阅全部异常时，尝试从公开节目页核对最多两个匹配视频的发布日期和播放量。仅有长视频订阅时日志标为 `long only`，不代表短视频也覆盖到了。读取失败不会当成零播放量。
 YouTube 不让 GitHub 的服务器下载，剪好的片段由电脑上的剪辑器发（`install-clipper.cmd`，改了名单要双击 `update-clipper.cmd`）。
+
+### 旧视频重新走热（只发 Telegram 私聊链接）
+
+- GitHub Actions 从匹配的采访中保留最近 100 条和 `INTERVIEW_ARCHIVE` 指定的原片。视频满 5 天后才记录回热基线；24 小时内新增至少 1 万播放且涨幅至少 20%，或直接增加 5 万，才提醒。脱离订阅列表的旧片轮询补查，每半小时最多 4 条。首次观测、数据过期或计数回落不触发。不是全站历史搜索。
+- 提醒标出原日期和热度，同一来源同一视频成功推送后冷却 7 天。旧片不走新采访的下载、剪辑或群发流程。
+- **可选的 X 提醒**由现有 Windows 剪辑器运行，默认关闭。若决定使用可能计费的 [X 官方近期搜索](https://docs.x.com/x-api/posts/search-recent-posts)，在本机 `clipper.env` 中同时配置 `X_BEARER_TOKEN` 和 `X_WATCH_ACCOUNTS`（逗号分隔的公开用户名，不含 @，建议少量）。不是 xAI 的 key。不要把密钥提交到仓库。移除任一项即停用。
+- X 最多每小时取一页最近 24 小时的 25 条候选；AI 相关视频帖达到 5 万曝光或 1000 赞才提醒。引用旧视频帖、链接命中已知原片时给出日期；仅文案相似时标疑似，不能证实的标待核。不会把 X 发帖时间当作原片发布时间，也不自动发帖。
+
+离线测试（不发送通知）：`python -m unittest discover -s tests`。

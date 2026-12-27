@@ -431,7 +431,17 @@ def check():
     if os.path.exists(STATE):
         seen = json.load(open(STATE, encoding="utf-8"))
     first = not seen
-    cur = interviews.collect({})
+    cur = {}
+    try:
+        cur = interviews.collect({})
+    finally:
+        # X has a separate opt-in and throttle; a YouTube outage must not block it.
+        if os.environ.get("X_BEARER_TOKEN") and os.environ.get("X_WATCH_ACCOUNTS"):
+            try:
+                from .resurfacing import check_x
+                check_x(os.path.dirname(STATE), cur.get("_watch", {}).get("samples", {}))
+            except Exception as exc:
+                log("X monitor unavailable:", type(exc).__name__)
     known = set(seen.get("_people") or ["anthropic", "openai"])
     for key, it in cur.items():
         # a failed one (Gemini busy or out of quota, no network) is tried again, 12 times in all

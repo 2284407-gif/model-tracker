@@ -235,9 +235,41 @@ INTERVIEW_PEOPLE = [
     ("Mustafa Suleyman", "microsoft", r"\bsuleyman\b"),
     ("Ilya Sutskever", "sutskever", r"\bsutskever\b|\bilya\b"),
     ("Andrej Karpathy", "karpathy", r"\bkarpathy\b"),
+    ("David Sacks", "sacks", r"\bdavid\s+sacks\b|\bai (?:czar|tsar) sacks\b"),
+    ("Clément Delangue", "huggingface", r"\bdelangue\b|\bhugging face(?:'s)? (?:co-founder (?:and |& ))?ceo\b"),
+    ("Mira Murati", "thinkingmachines", r"\bmurati\b"),
+    ("Daniela Amodei", "anthropic", r"\bdaniela amodei\b"),
+    ("Yann LeCun", "lecun", r"\blecun\b"),
+    ("Geoffrey Hinton", "hinton", r"\bgeoff(?:rey)? hinton\b"),
+    ("Yoshua Bengio", "bengio", r"\byoshua bengio\b"),
+    ("Fei-Fei Li", "worldlabs", r"\bfei[- ]?fei li\b|李飞飞"),
+    ("Andrew Ng", "deeplearning", r"\bandrew ng\b|吴恩达"),
+    ("Noam Shazeer", "google", r"\bshazeer\b"),
+    ("Jeff Dean", "google", r"\bjeff(?:rey)? dean\b"),
+    ("François Chollet", "chollet", r"\bchollet\b"),
+    ("Arthur Mensch", "mistral", r"\barthur mensch\b|\bmistral(?: ai)?(?:'s)? ceo\b"),
+    ("Aravind Srinivas", "perplexity", r"\baravind srinivas\b|\bperplexity(?:'s)? ceo\b"),
+    ("Alexandr Wang", "wang", r"\balexandr wang\b"),
+    ("Liang Wenfeng", "deepseek", r"\b(?:liang wenfeng|wenfeng liang)\b|梁文锋"),
+    ("Lisa Su", "amd", r"\blisa su\b|\bamd(?:'s)? ceo\b"),
+    ("Aidan Gomez", "cohere", r"\baidan gomez\b|\bcohere(?:'s)? ceo\b"),
 ]
 INTERVIEW_MIN_VIEWS = 10000
 INTERVIEW_MAX_AGE_DAYS = 4
+
+# A separate, link-only alert for old interviews. Never lower the new-video bar.
+REVIVAL_MIN_GAIN = 10_000
+REVIVAL_COOLDOWN_DAYS = 7
+# Optional public originals that have already fallen out of the latest 15 uploads.
+# A phrase is only a search hint, not proof that a re-upload is the same video.
+INTERVIEW_ARCHIVE = {
+    "rXox_xc-ddM": {
+        "channel": "All-In Podcast", "published": "2026-07-25",
+        "title": "David Sacks: Anthropic Wants to Kill Open Source AI in America",
+        "phrase": "put a dagger through the heart of the entire American open source ecosystem",
+    },
+}
+
 # Whole shows: every new episode counts, whoever is on it and from the first view.
 # (name, YouTube playlist, word that gives the company, who speaks)
 INTERVIEW_SHOWS = [

@@ -301,6 +301,15 @@ def main(argv=None):
                 seen_core |= filters.cores_of(name, v)
         if not a.dry:
             save(name, merged)
+        if name == "interviews" and not a.dry:
+            # Keep rolling view counts separate from the permanent new-video IDs.
+            try:
+                from . import resurfacing
+                history = load("interview_history") or {}
+                resurfacing.youtube(history, cur["_watch"]["samples"], quiet=quiet or prev is None)
+                save("interview_history", history)
+            except Exception:
+                traceback.print_exc()
     if not a.dry:
         save("_health", health)
         save("_seen_ids", sorted(seen))
