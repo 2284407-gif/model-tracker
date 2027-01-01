@@ -18,14 +18,14 @@ from . import config, filters, groups, notify
 from .util import company_of, fmt_et
 
 SOURCES = ["arena", "openrouter", "modelsdev", "apis", "gcp_billing", "huggingface",
-           "github_prs", "sync_notes", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "api_probe", "gcp_quotas", "apps", "interviews",
+           "github_prs", "sync_notes", "sdk_files", "npm_packages", "web_pages", "catalogs", "web_apps", "news", "help_centers", "api_probe", "gcp_quotas", "apps", "interviews",
            "clips"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 OUT = os.path.join(ROOT, "out")
 FAIL_ALERT_AFTER = 6
 # A source that hangs is stopped after this many seconds so the others still run.
-SOURCE_TIMEOUT = {"apps": 15 * 60, "clips": 8 * 60}
+SOURCE_TIMEOUT = {"apps": 15 * 60, "clips": 8 * 60, "help_centers": 8 * 60}
 DEFAULT_TIMEOUT = 5 * 60
 
 
@@ -53,6 +53,7 @@ SOURCE_LABEL = {
     "apps": "app download",
     "web_apps": "web app code",
     "news": "official blog",
+    "help_centers": "help centre",
     "api_probe": "official API",
     "gcp_quotas": "Google Cloud quotas",
     "interviews": "YouTube",

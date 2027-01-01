@@ -21,6 +21,7 @@
 | 客户端和插件 | Cursor、Windsurf、Antigravity（桌面版、IDE、命令行版 agy）、Kiro、ChatGPT Mac 版，以及 Claude Code、Codex、Copilot、Gemini Code Assist、Cline、Kilo、通义灵码、MarsCode、Amazon Q、腾讯云 CodeBuddy、Qwen Code 的 VS Code 插件。每出新版就下载下来扫一遍模型名 | `tracker/sources/apps.py` |
 | 网页版前端代码 | ChatGPT、Gemini、AI Studio、Grok、Copilot、智谱 Z.ai、Kimi、MiniMax、豆包、元宝的网页代码。每次上线新版本，只下载新文件，找新出现的模型名和新的英文界面文字（新功能还没打开前，按钮和提示文字往往已经在代码里了） | `tracker/sources/web_apps.py` |
 | 官方博客和更新日志 | OpenAI、ChatGPT 更新日志、Anthropic、Claude 更新日志、Google AI、DeepMind、Google 开发者博客、xAI、Mistral、DeepSeek、Qwen、MiniMax、字节 Seed、Hugging Face，Claude Code、Codex、Gemini CLI 的版本发布，Cursor 更新日志 | `tracker/sources/news.py` |
+| 帮助中心文章 | Claude、ChatGPT、Gemini 帮助中心的每一篇英文文章，轮流重读（Claude、Gemini 约一小时一轮，ChatGPT 约两小时），新文章和新增的句子都推 | `tracker/sources/help_centers.py` |
 
 需要你自己的 key 的（填了哪家查哪家，没填自动跳过）：
 
@@ -96,6 +97,7 @@ python -m tracker.run --test --dry # 只生成一张测试卡片
 - LMArena 的匿名代号、OpenRouter 的隐身模型一律推。
 - **开源权重单独推一次**：官方账号第一次放出某个模型的权重，就算这个模型已经在别处报过，也会再发一张 OPEN WEIGHTS 卡。仓库里真有权重文件才发，还没传完就下一轮再看。INT4、GGUF 这类压缩版和别家转载的不算。
 - GitHub 改动只推“新增某个没见过的模型”，修 bug、调性能、加显卡支持的不推。
+- 帮助中心：年龄验证、额度、套餐、数据共享这类规则常常只改帮助文章、不写进更新日志，所以单独盯。新文章推标题；老文章多了句子就推“Help article updated”，附上新增的前两句。只删字、改排版、“Updated 6 days ago”这种自己会变的字不推。刚加进来的帮助中心第一轮只记底，不推。
 - 官方博客只推带新模型名或发布字眼（Introducing、launch、now available、preview 等）的文章；Claude Code、Codex、Gemini CLI 的版本更新只在提到新模型时推。
 - 网页版新文字只推像新功能的：带产品名或功能名，或者带 new、beta、agent、mode 这类词的。
 

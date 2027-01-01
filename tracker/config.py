@@ -220,6 +220,23 @@ NEWS = [
 ]
 
 
+# Help centres: every article is re-read in turn (see sources/help_centers.py).
+HELP_CENTERS = [
+    {"label": "Claude help center", "org": "anthropic",
+     "start": "https://support.claude.com/sitemap.xml",
+     "articles": r"^https://support\.claude\.com/en/articles/\d"},
+    {"label": "ChatGPT help center", "org": "openai",
+     "start": "https://help.openai.com/en/",
+     "articles": r"^https://help\.openai\.com/en/articles/\d",
+     "lists": r"^https://help\.openai\.com/en/collections/\d",
+     "delay": 1, "per_run": 25},  # robots.txt asks for one second between requests
+    {"label": "Gemini help center", "org": "google",
+     "start": "https://support.google.com/gemini/?hl=en",
+     "articles": r"^https://support\.google\.com/gemini/answer/\d+$",
+     "lists": r"^https://support\.google\.com/gemini/topic/\d+$", "query": "?hl=en"},
+]
+HELP_ARTICLES_PER_RUN = 40  # per help centre; about an hour for a full round
+
 # ---------- interviews: videos with AI leaders taking off on YouTube ----------
 # (name on the card, word that gives the company, pattern in the title)
 INTERVIEW_PEOPLE = [

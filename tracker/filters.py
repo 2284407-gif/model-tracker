@@ -165,6 +165,8 @@ def useful(source, it, seen):
         return not (_QUOTA_NOISE.search(it.get("id", "")) or mixed)
     if source == "gcp_billing":
         return bool(cores) and _novel(cores, seen)
+    if source == "help_centers":
+        return True  # new help articles and added sentences are news by themselves
     if source == "news":
         if it.get("group", "").endswith("releases"):
             return bool(cores) and _novel(cores, seen)  # app updates: only new model names
