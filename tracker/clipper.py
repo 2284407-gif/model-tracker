@@ -52,12 +52,21 @@ def cookies_file():
 # ---------- captions ----------
 
 def _caption_track(info):
-    for key in ("subtitles", "automatic_captions"):
-        tracks = info.get(key) or {}
-        for lang in ("en", "en-US", "en-orig", "en-GB"):
-            for t in tracks.get(lang) or []:
-                if t.get("ext") == "json3":
-                    return t["url"]
+    """Human English captions first, then YouTube's auto captions of the ORIGINAL audio (en-orig).
+    Plain auto "en" is often a machine translation of another track (it turned "an agent driven
+    attack" into "client-led attack"), so it is only used when the video itself is in English."""
+    def json3(tracks):
+        for t in tracks or []:
+            if t.get("ext") == "json3":
+                return t["url"]
+    manual, auto = info.get("subtitles") or {}, info.get("automatic_captions") or {}
+    for lang in ("en", "en-US", "en-GB"):
+        if json3(manual.get(lang)):
+            return json3(manual[lang])
+    if json3(auto.get("en-orig")):
+        return json3(auto["en-orig"])
+    if (info.get("language") or "en").lower().startswith("en") and not any(k.endswith("-orig") for k in auto):
+        return json3(auto.get("en"))
     return None
 
 
@@ -99,7 +108,11 @@ def parse_json3(data):
                 words = words[k:]
                 break
         out += words
-    out.sort(key=lambda x: x[0])
+    # keep spoken order (re-sorting by time shuffled ">> Yeah. >> Does Sam call you?" into
+    # "Does Sam Yeah"): only make the times non-decreasing
+    for i in range(1, len(out)):
+        if out[i][0] < out[i - 1][0]:
+            out[i] = (out[i - 1][0], out[i][1])
     return out
 
 
@@ -245,6 +258,71 @@ def snap_end(words, start, end):
     return end
 
 
+FILLERS = {"uh", "um", "uhm", "erm", "mm", "hmm"}
+LONG_TURN = 45      # words; a longer turn is a monologue: keep only its first sentence
+MAX_WITH_ANSWER = MAX_CLIP + 45   # a clip may run this long when it would otherwise end on a question
+
+
+def _turns(words, a, b):
+    """[(first_index, last_index)] speaker turns (split at ">>") between word indexes a..b."""
+    out, i0 = [], a
+    for i in range(a, b + 1):
+        if i > i0 and words[i][1].startswith(">>"):
+            out.append((i0, i - 1))
+            i0 = i
+    out.append((i0, b))
+    return out
+
+
+def finish_exchange(words, start, end, limit=MAX_WITH_ANSWER):
+    """If the clip stops on a question (or right where the host cuts in with one), carry on
+    through the answer: short back-and-forth turns are kept whole, a long monologue only up to
+    its first full sentence. Never past start + limit."""
+    idx = [i for i, (t, _) in enumerate(words) if start <= t < end]
+    if not idx:
+        return end
+    j = idx[-1]
+    def full_stop(i):
+        return words[i][1].rstrip('"\u201d)').endswith((".", "?", "!"))
+    def asks(i0, i1):
+        return any(words[k][1].rstrip('"\u201d)').endswith("?") for k in range(i0, i1 + 1))
+    # is a question pending? the last turn in the clip asks one, or the next turn does
+    last_turn = _turns(words, idx[0], j)[-1]
+    k = j + 1
+    nxt = None
+    if k < len(words) and words[k][1].startswith(">>"):
+        n1 = k
+        while n1 + 1 < len(words) and not words[n1 + 1][1].startswith(">>"):
+            n1 += 1
+        nxt = (k, n1)
+    pending = (last_turn[0] > idx[0] and asks(*last_turn)) or (nxt and asks(*nxt))
+    if not pending:
+        return end
+    if nxt and asks(*nxt):
+        j = nxt[1]
+    while j + 1 < len(words):
+        k0 = j + 1
+        k1 = k0
+        while k1 + 1 < len(words) and not words[k1 + 1][1].startswith(">>"):
+            k1 += 1
+        n = sum(1 for k in range(k0, k1 + 1) if _norm(words[k][1]) not in FILLERS and _norm(words[k][1]))
+        if n > LONG_TURN:
+            e = k0
+            while e < k1 and not full_stop(e):
+                e += 1
+            if words[e][0] - start <= limit:
+                j = e
+            break
+        if words[k1][0] - start > limit:
+            break
+        j = k1
+        if not asks(k0, k1) and j + 1 < len(words) and words[j + 1][0] - words[j][0] > 1.5:
+            break   # the answer is done and nobody follows up
+    t = words[j][0]
+    nxt_t = words[j + 1][0] if j + 1 < len(words) else t + 2
+    return max(end, min(nxt_t - 0.05, t + 1.2))
+
+
 def choose(title, duration, words, who):
     """{start, end, quote, why_zh} picked by Gemini (free tier), or None."""
     import urllib.request
@@ -298,6 +376,7 @@ def choose(title, duration, words, who):
         start = snap_start(words, start, min(end, duration))
         end = snap_end(words, start, min(end, duration))
         end = min(end, start + MAX_CLIP, duration)
+        end = min(finish_exchange(words, start, end), duration)   # never stop on an unanswered question
         if end - start < MIN_CLIP or start > q0 + 0.5 or end < q1:
             log("  %s: cut %.1f-%.1f would miss the quote, not trusted" % (model, start, end))
             continue
@@ -314,16 +393,102 @@ def _ass_time(t):
     return "%d:%02d:%05.2f" % (t // 3600, t % 3600 // 60, t % 60)
 
 
-def write_ass(words, start, end, path):
-    seg = [(t - start, w) for t, w in words if start <= t < end]
-    cues, cur = [], []
-    for t, w in seg:
-        if cur and (len(" ".join(x for _, x in cur)) + len(w) > 42 or t - cur[0][0] > 3.2):
-            cues.append(cur)
+# stutters are dropped only on small words ("the the", "we've we've"); "pretty pretty" is emphasis
+_STUTTER = set("a an the to of in on at for from with and or but so that this it it's i i'm we we've "
+               "we're you he she they is was are be do does did have has had can will would just like "
+               "my your our their".split())
+# a line should not end on these ("...we got a / call from OpenAI")
+_WEAK_END = _STUTTER | {"his", "her", "its", "as", "if", "not", "no", "kind", "sort", "very", "really"}
+MAX_CHARS = 42
+
+
+def caption_words(words, start, end):
+    """[(time, word, turn)] for the clip: ">>" becomes a speaker change, uh/um and stutters go."""
+    out, turn = [], 0
+    for t, w in words:
+        if not start <= t < end:
+            continue
+        if w.startswith(">>"):
+            turn += 1
+            w = w[2:].strip()
+            if not w:
+                continue
+        n = _norm(w)
+        if not n:
+            continue
+        if n in FILLERS:
+            if out and w[-1] in ".?!" and out[-1][1][-1] not in ".?!,":
+                out[-1] = (out[-1][0], out[-1][1] + w[-1], out[-1][2])
+            continue
+        if out and out[-1][2] == turn and n == _norm(out[-1][1]) and n in _STUTTER \
+                and out[-1][1][-1] not in ",.?!":
+            out[-1] = (out[-1][0], w, turn)
+            continue
+        out.append((t - start, w, turn))
+    cap = True
+    for i, (t, w, turn) in enumerate(out):
+        if i and out[i - 1][2] != turn:
+            cap = True
+        if cap and w[:1].islower():
+            out[i] = (t, w[0].upper() + w[1:], turn)
+        cap = out[i][1].rstrip('"\u201d)').endswith((".", "?", "!"))
+    return out
+
+
+def caption_cues(cw, max_chars=MAX_CHARS, max_dur=3.2):
+    """Lines of at most max_chars: a new speaker or a new sentence always starts a new line, and
+    inside a sentence the breaks are balanced, prefer commas, and never leave one word alone or
+    end a line on "a", "the", "of"."""
+    import math
+    chunks, cur = [], []
+    for x in cw:
+        if cur and (x[2] != cur[-1][2] or cur[-1][1].rstrip('"\u201d)').endswith((".", "?", "!"))
+                    or x[0] - cur[-1][0] > 1.5):
+            chunks.append(cur)
             cur = []
-        cur.append((t, w))
+        cur.append(x)
     if cur:
-        cues.append(cur)
+        chunks.append(cur)
+    length = lambda seg: len(" ".join(w for _, w, _ in seg))
+    cues = []
+    for ch in chunks:
+        n = len(ch)
+        dur = ch[-1][0] - ch[0][0] + 0.4
+        lines = min(max(math.ceil(length(ch) / max_chars), math.ceil(dur / max_dur), 1), max(1, n // 2))
+        target = length(ch) / lines
+        best, back = [0.0] + [float("inf")] * n, [0] * (n + 1)
+        for j in range(1, n + 1):
+            for i in range(j):
+                seg = ch[i:j]
+                L = length(seg)
+                if L > max_chars and j - i > 1:
+                    continue
+                c = ((L - target) / target) ** 2 + 0.15
+                if j < n:
+                    last = _norm(seg[-1][1])
+                    c += 0.8 if last in _WEAK_END else 0
+                    c -= 0.25 if seg[-1][1].endswith((",", ";")) else 0
+                    c += 0.6 if seg[-1][0] - seg[0][0] > max_dur else 0
+                if j - i == 1 and n > 1:
+                    c += 1.2
+                if best[i] + c < best[j]:
+                    best[j], back[j] = best[i] + c, i
+        cuts, j = [], n
+        while j > 0:
+            cuts.append((back[j], j))
+            j = back[j]
+        for i, j in reversed(cuts):
+            seg = ch[i:j]
+            text = re.sub(r"\.$", "", " ".join(w for _, w, _ in seg))
+            cues.append([seg[0][0], seg[-1][0], text])
+    # a lone word flashing for a split second is noise
+    cues = [c for k, c in enumerate(cues)
+            if " " in c[2] or k + 1 == len(cues) or cues[k + 1][0] - c[0] >= 0.3]
+    return cues
+
+
+def write_ass(words, start, end, path):
+    cues = caption_cues(caption_words(words, start, end))
     lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1280", "PlayResY: 720", "",
              "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
@@ -332,12 +497,10 @@ def write_ass(words, start, end, path):
              "Style: Default,Inter SemiBold,42,&H00FFFFFF,&H00FFFFFF,&H4D000000,&H4D000000,"
              "0,0,0,0,100,100,0,0,3,9,0,2,70,70,40,1", "",
              "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-    for i, c in enumerate(cues):
-        a = c[0][0]
-        b = cues[i + 1][0][0] if i + 1 < len(cues) else end - start
-        b = min(b, c[-1][0] + 1.5)
-        lines.append("Dialogue: 0,%s,%s,Default,,0,0,0,,%s"
-                     % (_ass_time(a), _ass_time(b), " ".join(w for _, w in c)))
+    for i, (a, last, text) in enumerate(cues):
+        b = cues[i + 1][0] if i + 1 < len(cues) else end - start
+        b = min(b, max(last + 0.9, a + 0.7))
+        lines.append("Dialogue: 0,%s,%s,Default,,0,0,0,,%s" % (_ass_time(a), _ass_time(b), text))
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
@@ -419,6 +582,77 @@ def _captions(ydl, info, url, options):
         log("  local transcription failed:", type(exc).__name__)
         return []
 
+def _is_vertical(info, url):
+    w, h = info.get("width") or 0, info.get("height") or 0
+    return "/shorts/" in (url or "") or (w and h and h > w)
+
+
+def _locate(long_words, short_words):
+    """(start, end) seconds of a short's speech inside the full episode, or None. The whole short
+    is compared with each candidate stretch, so a teaser that repeats the opening line at the top
+    of the episode does not win, and jump cuts inside the short do not matter."""
+    import difflib
+    sw = [_norm(w.lstrip(">")) for _, w in short_words]
+    sw = [w for w in sw if w and w not in FILLERS]
+    if len(sw) < 12:
+        return None
+    lw = [_norm(w.lstrip(">")) for _, w in long_words]
+    def hits(q):
+        out = []
+        for i in range(len(lw) - len(q) + 1):
+            sc = sum(1 for k, x in enumerate(q) if lw[i + k] == x)
+            if sc >= len(q) * 0.6:
+                out.append(i)
+        return out
+    heads, tails = hits(sw[:10]), [i + 7 for i in hits(sw[-8:])]
+    best = None
+    for a in heads[:20]:
+        for b in tails[:20]:
+            if b <= a or long_words[b][0] - long_words[a][0] > 600:
+                continue
+            seg = [w for w in lw[a:b + 1] if w and w not in FILLERS]
+            got = sum(m.size for m in difflib.SequenceMatcher(None, sw, seg, autojunk=False).get_matching_blocks())
+            score = (got / len(sw), a - b)
+            if best is None or score > best[0]:
+                best = (score, a, b)
+    if not best or best[0][0] < 0.6:
+        return None
+    return long_words[best[1]][0], long_words[min(best[2], len(long_words) - 1)][0]
+
+
+def full_episode(info, short_words, base):
+    """A channel's vertical short is usually a cut-down excerpt of a longer episode, with its own
+    captions already burned in and often stopping mid-answer. Find that episode among the channel's
+    recent uploads and return (url, info, words, start, end) for the same moment, finished."""
+    import yt_dlp
+    chan = info.get("channel_url") or info.get("uploader_url")
+    if not chan or len(short_words) < 12:
+        return None
+    with yt_dlp.YoutubeDL(dict(base, extract_flat="in_playlist", playlistend=15)) as ydl:
+        listing = ydl.extract_info(chan.rstrip("/") + "/videos", download=False) or {}
+    for entry in listing.get("entries") or []:
+        vid = entry.get("id")
+        if not vid or vid == info.get("id") or (entry.get("duration") or 9999) < 300:
+            continue
+        url = "https://www.youtube.com/watch?v=%s" % vid
+        try:
+            with yt_dlp.YoutubeDL(base) as ydl:
+                einfo = ydl.extract_info(url, download=False)
+                ewords = words_of(ydl, einfo)
+        except Exception as exc:
+            log("  episode check failed:", type(exc).__name__)
+            continue
+        at = _locate(ewords, short_words) if ewords else None
+        if not at:
+            continue
+        start = snap_start(ewords, max(0.0, at[0] - 0.2), at[1])
+        end = finish_exchange(ewords, start, at[1] + 1.0, limit=(at[1] - start) + 45)
+        end = min(end, start + 180, einfo.get("duration") or end)
+        log("  short found in %s at %.1f-%.1f" % (url, start, end))
+        return url, einfo, ewords, start, end
+    return None
+
+
 def clip(url, who="the speaker", *, private=False):
     import yt_dlp
     from .notify import telegram_video
@@ -435,7 +669,22 @@ def clip(url, who="the speaker", *, private=False):
             return False
         words = _captions(ydl, info, url, base)
     log("  %s (%ds, %d caption words)" % (title, duration, len(words)))
-    if duration <= MAX_CLIP:
+    burn = True
+    episode = None
+    if _is_vertical(info, url):
+        try:
+            episode = full_episode(info, words, base)
+        except Exception as exc:
+            log("  episode search failed:", type(exc).__name__)
+        if episode:
+            url, info, words, s0, e0 = episode
+            title = info.get("title") or title
+            duration = info.get("duration") or duration
+        else:
+            burn = False   # a short already carries its own captions: a second layer overlaps it
+    if episode:
+        pick = {"start": s0, "end": e0, "quote": "", "why_zh": "短视频的完整原片（接上了后面的回答）"}
+    elif duration <= MAX_CLIP:
         pick = {"start": 0.0, "end": float(duration), "quote": "", "why_zh": "短视频，整段发"}
     else:
         pick = None
@@ -450,7 +699,7 @@ def clip(url, who="the speaker", *, private=False):
         pick["why_zh"] += "（无可用字幕）"
     log("  clip %d-%ds: %s" % (pick["start"], pick["end"], pick.get("quote", "")[:100]))
     with tempfile.TemporaryDirectory() as d:
-        path = cut(base, url, pick["start"], pick["end"], d, words)
+        path = cut(base, url, pick["start"], pick["end"], d, words if burn else [])
         if os.path.getsize(path) > 48 * 1024 * 1024:
             log("  clip over 48 MB, not sent")
             return False
