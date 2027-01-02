@@ -189,6 +189,21 @@ def telegram_video(path, caption, group_caption=None, *, private=False):
     return True
 
 
+def telegram_text(text):
+    """A plain note to the owner's private chat only. False without credentials."""
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not (tok and chat):
+        return False
+    body = json.dumps({"chat_id": chat, "text": text[:4000], "disable_web_page_preview": True}).encode()
+
+    def send_one():
+        if not json.loads(_post("%s/bot%s/sendMessage" % (groups.API, tok), body, "application/json")).get("ok"):
+            raise RuntimeError("Telegram did not confirm the message")
+
+    _retry(send_one)
+    return True
+
+
 def discord(alert, png):
     hook = os.environ.get("DISCORD_WEBHOOK_URL")
     if not hook or alert.get("private") or alert.get("group_only"):

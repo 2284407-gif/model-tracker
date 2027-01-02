@@ -99,6 +99,20 @@ class ClipperQueueTest(unittest.TestCase):
         self.assertEqual(self.clip.call_count, 13)
         self.assertEqual(state[A], "sent")
 
+    def test_noted_is_final_and_a_stuck_video_is_told_once(self):
+        tell = self.enterContext(patch.object(notify, "telegram_text", return_value=True))
+        self.clip.side_effect = ["noted"]
+        state = self.check({A: interview(A)})
+        self.assertEqual(state[A], "noted")
+        self.check({A: interview(A)}, elapsed=2 * 3600)
+        self.clip.assert_called_once()
+        self.clip.side_effect = clipper.Busy("Gemini 正忙")
+        for hour in range(3, 9):
+            self.check({B: interview(B)}, elapsed=hour * 3600)
+        tell.assert_called_once()
+        self.assertIn("Gemini 正忙", tell.call_args.args[0])
+        self.assertIn("不是没有好内容", tell.call_args.args[0])
+
 
 class PrivateBackfillTest(unittest.TestCase):
     def test_backfill_sends_to_owner_not_connected_group(self):
